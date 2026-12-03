@@ -979,6 +979,7 @@
           "name": "Client",
           "country": "Country",
           "taxId": "Tax ID",
+          "code": "Entity code",
           "vehicles": "Vehicles",
           "errors": "With errors",
           "actions": "Actions",
@@ -990,8 +991,8 @@
           "title": "Add client",
           "name": "Name",
           "country": "Country",
-          "taxId": "Tax ID (with country prefix)",
-          "taxIdHint": "e.g. RO18273641",
+          "taxId": "Tax ID: VAT number (with country prefix) or personal identification number (13 digits, no prefix)",
+          "taxIdHint": "e.g. RO18273641 (company) or 1850101123456 (individual)",
           "eu": "European Union",
           "otherEurope": "Other European countries",
           "save": "Save client",
@@ -1000,17 +1001,33 @@
             "nameTooLong": "Maximum 200 characters",
             "countryRequired": "Choose the country",
             "taxIdRequired": "Tax ID is required",
-            "taxIdFormat": "Format: country prefix + code, e.g. RO18273641",
+            "taxIdFormat": "Format: country prefix + VAT number, e.g. RO18273641, or a 13-digit personal identification number, e.g. 1850101123456",
             "duplicate": "A client with this tax ID already exists.",
             "server": "The client could not be saved. Please try again.",
             "tooMany": "Too many requests. Wait a moment and try again.",
             "invalidField": "A field was not accepted. Check the marked field.",
             "checkField": "Check this field.",
-            "phoneTooLong": "Maximum 50 characters"
+            "phoneTooLong": "Maximum 50 characters",
+            "phoneRequired": "Phone is required",
+            "emailRequired": "E-mail is required",
+            "emailFormat": "Invalid e-mail address",
+            "emailTooLong": "Maximum 255 characters",
+            "cityRequired": "City is required",
+            "cityTooLong": "Maximum 100 characters",
+            "countyRequired": "County / region is required",
+            "countyTooLong": "Maximum 100 characters",
+            "addressRequired": "Address is required",
+            "addressTooLong": "Maximum 500 characters"
           },
           "titleEdit": "Edit client",
           "phone": "Phone",
-          "phoneHint": "e.g. +40721234567"
+          "phoneHint": "e.g. +40721234567",
+          "email": "E-mail",
+          "emailHint": "e.g. office@company.ro",
+          "city": "City",
+          "county": "County / region",
+          "address": "Address",
+          "addressHint": "Street, number, building etc."
         },
         "edit": "Edit",
         "requestSent": "Request sent: client {{name}} will show in the list in a moment.",
@@ -1041,7 +1058,11 @@
           "ACTIVE": "Active",
           "INACTIVE": "Inactive"
         },
-        "phone": "Phone"
+        "phone": "Phone",
+        "email": "E-mail",
+        "city": "City",
+        "county": "County / region",
+        "address": "Address"
       },
       "vehicles": {
         "title": "Vehicles",
@@ -3048,7 +3069,8 @@
           "periods": "Periods",
           "reconciliation": "Reconciliation",
           "commercial": "Commercial MDP",
-          "invoices": "Invoices"
+          "invoices": "Invoices",
+          "config": "Config"
         },
         "kpi": {
           "currentPeriod": "Current period",
@@ -3062,7 +3084,9 @@
           "allocatedHint": "differences under review are not allocated",
           "toInvoice": "3 · To invoice to MDP",
           "toInvoiceHint": "allocated cost + markup",
-          "currentPeriodReconciled": "reconciliation {{pct}}%"
+          "currentPeriodReconciled": "reconciliation {{pct}}%",
+          "unallocatedHint": "unallocated: {{amount}}",
+          "markupHint": "of which markup: {{amount}}"
         },
         "periods": {
           "title": "Settlement periods with CNAIR",
@@ -3074,7 +3098,8 @@
           "subtitle": "the CNAIR → CargoTrack commission is separate from the markup and is not shown to MDP",
           "empty": "Nothing to reconcile yet.",
           "differences": "Vehicles with differences (not allocated until clarified):",
-          "noDifferences": "No vehicles with differences."
+          "noDifferences": "No vehicles with differences.",
+          "invoice": "Reconciled invoice"
         },
         "pab": {
           "title": "PAB by MDP (commercial)",
@@ -3119,12 +3144,121 @@
           "markupInternal": "Markup (internal)",
           "paymentTerm": "Payment term",
           "number": "No.",
-          "calculated": "To invoice (calculated)"
+          "calculated": "To invoice (calculated)",
+          "invoice": "CNAIR invoice",
+          "obu": "OBU",
+          "category": "Category · norm"
         },
         "periodStatus": {
           "OPEN": "OPEN",
           "RECONCILING": "RECONCILING",
           "CLOSED": "CLOSED"
+        },
+        "superAdminOnly": "CNAIR's SETRE invoices and their reconciliation are visible to the Super Admin only.",
+        "loadError": "The SETRE invoices could not be loaded.",
+        "documents": {
+          "title": "CNAIR documents",
+          "subtitle": "The SETRE invoice and its annexes, as PDFs issued by CNAIR.",
+          "invoice": "Invoice",
+          "annex": "Annex",
+          "downloadFailed": "The file could not be downloaded."
+        },
+        "cause": {
+          "NO_VEHICLE_DATA": "CNAIR sent no OBU or plate",
+          "VEHICLE_NOT_FOUND": "Vehicle unknown to the hub"
+        },
+        "config": {
+          "loadError": "The invoice template could not be loaded.",
+          "company": {
+            "title": "Issuing company",
+            "subtitle": "CargoTrack's data as SETRE supplier, printed on the invoices to the MDPs' clients"
+          },
+          "invoice": {
+            "title": "Invoice settings",
+            "subtitle": "Next invoice: {{next}} (series and number are changed in System variables: invoice_serial, invoice_number)"
+          },
+          "html": {
+            "title": "HTML template",
+            "subtitle": "The invoice page, with [$name] variables replaced at invoicing; the lines table comes ready made in [$invoiceLinesTable]. Images (logo, stamp) go in as data: URIs.",
+            "insert": "Insert at the cursor",
+            "required": "The HTML template is required."
+          },
+          "groups": {
+            "company": "Issuer",
+            "client": "Client",
+            "invoice": "Invoice"
+          },
+          "preview": {
+            "title": "Preview",
+            "subtitle": "The template as edited, filled with example data or with a client's invoice for a SETRE invoice (CNAIR cost + the MDP's markup)",
+            "setreInvoice": "SETRE invoice",
+            "client": "Client",
+            "example": "Example data",
+            "pdf": "Open PDF",
+            "failed": "The preview could not be generated.",
+            "missing": "Variables without a value (left empty): {{names}}"
+          },
+          "save": "Save",
+          "saved": "The invoice template was saved.",
+          "saveFailed": "The template could not be saved.",
+          "invalid": "Invalid data: check the IBAN, country, currency and VAT rate.",
+          "pdfFailed": "The PDF could not be generated.",
+          "savedBy": "Saved by {{user}} at {{at}} · version {{version}}",
+          "notSaved": "Not saved yet: starting template",
+          "unsaved": "unsaved changes",
+          "fields": {
+            "company_name": "Company name",
+            "company_tax_id": "Tax ID (CUI)",
+            "company_trade_register": "Trade register no.",
+            "company_vat_payer": "VAT payer",
+            "company_address": "Address",
+            "company_city": "City",
+            "company_county": "County",
+            "company_country": "Country (ISO code)",
+            "company_postal_code": "Postal code",
+            "company_share_capital": "Share capital",
+            "company_bank": "Bank",
+            "company_iban": "IBAN",
+            "company_email": "E-mail",
+            "company_phone": "Phone",
+            "company_website": "Website",
+            "invoice_title": "Invoice title",
+            "vat_rate": "VAT rate (%)",
+            "payment_term_days": "Payment term (days)",
+            "currency": "Currency",
+            "accent_color": "Table colour",
+            "notes": "Notes (printed on the invoice)"
+          }
+        },
+        "clientInvoices": {
+          "title": "Invoices issued to the MDPs' clients",
+          "subtitle": "The fiscal invoices CargoTrack issues, as SETRE supplier, to the MDPs' clients: one per client for each SETRE invoice (CNAIR cost + the MDP's markup)",
+          "issue": "Generate the clients' invoices",
+          "issueHint": "Choose the SETRE invoice; each client with vehicles on it gets one invoice.",
+          "issued": "{{count}} invoices issued.",
+          "empty": "No invoice issued yet.",
+          "loadError": "The invoices could not be loaded.",
+          "issuedOn": "Issued",
+          "total": "Total incl. VAT",
+          "count": "{{shown}} of {{total}} invoices",
+          "dialog": {
+            "title": "Generate the clients' invoices",
+            "intro": "Choose the SETRE (CNAIR) invoice to issue the invoices from. Only the SETRE invoices whose clients were not invoiced yet are listed.",
+            "none": "No SETRE invoice left to invoice: all have their clients' invoices.",
+            "choose": "SETRE invoice",
+            "allocated": "allocated to clients: {{amount}}",
+            "clients": "One invoice is issued to each client:",
+            "vehicles": "{{n}} vehicles",
+            "total": "Total ({{n}} invoices)",
+            "submit": "Issue the invoices"
+          },
+          "expert": "Expert",
+          "sendToExpert": "Send to Expert",
+          "sentToExpert": "Invoice {{number}} sent to Expert.",
+          "exportedOn": "Sent to Expert on {{date}}",
+          "expertFailed": "Not sent to Expert: {{reason}}",
+          "notExported": "Not sent",
+          "actions": "Actions"
         }
       },
       "now": {

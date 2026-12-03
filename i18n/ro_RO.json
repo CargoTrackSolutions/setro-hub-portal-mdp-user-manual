@@ -979,6 +979,7 @@
           "name": "Client",
           "country": "Țară",
           "taxId": "Cod fiscal",
+          "code": "Cod entitate",
           "vehicles": "Vehicule",
           "errors": "Cu erori",
           "actions": "Acțiuni",
@@ -990,8 +991,8 @@
           "title": "Adaugă client",
           "name": "Nume",
           "country": "Țara",
-          "taxId": "Cod fiscal (cu prefixul țării)",
-          "taxIdHint": "ex. RO18273641",
+          "taxId": "Cod fiscal: CUI (cu prefixul țării) sau CNP (13 cifre, fără prefix)",
+          "taxIdHint": "ex. RO18273641 (firmă) sau 1850101123456 (persoană fizică)",
           "eu": "Uniunea Europeană",
           "otherEurope": "Alte țări europene",
           "save": "Salvează clientul",
@@ -1000,17 +1001,33 @@
             "nameTooLong": "Maximum 200 de caractere",
             "countryRequired": "Alege țara",
             "taxIdRequired": "Codul fiscal este obligatoriu",
-            "taxIdFormat": "Format: prefixul țării + cod, ex. RO18273641",
+            "taxIdFormat": "Format: prefixul țării + CUI, ex. RO18273641, sau CNP din 13 cifre, ex. 1850101123456",
             "duplicate": "Există deja un client cu acest cod fiscal.",
             "server": "Clientul nu a putut fi salvat. Încearcă din nou.",
             "tooMany": "Prea multe cereri. Așteaptă puțin și încearcă din nou.",
             "invalidField": "Un câmp nu a fost acceptat. Verifică câmpul marcat.",
             "checkField": "Verifică acest câmp.",
-            "phoneTooLong": "Maximum 50 de caractere"
+            "phoneTooLong": "Maximum 50 de caractere",
+            "phoneRequired": "Telefonul este obligatoriu",
+            "emailRequired": "E-mailul este obligatoriu",
+            "emailFormat": "Adresă de e-mail invalidă",
+            "emailTooLong": "Maximum 255 de caractere",
+            "cityRequired": "Localitatea este obligatorie",
+            "cityTooLong": "Maximum 100 de caractere",
+            "countyRequired": "Județul / regiunea este obligatorie",
+            "countyTooLong": "Maximum 100 de caractere",
+            "addressRequired": "Adresa este obligatorie",
+            "addressTooLong": "Maximum 500 de caractere"
           },
           "titleEdit": "Editează clientul",
           "phone": "Telefon",
-          "phoneHint": "ex. +40721234567"
+          "phoneHint": "ex. +40721234567",
+          "email": "E-mail",
+          "emailHint": "ex. office@firma.ro",
+          "city": "Localitate",
+          "county": "Județ / regiune",
+          "address": "Adresă",
+          "addressHint": "Stradă, număr, bloc etc."
         },
         "edit": "Editează",
         "requestSent": "Cererea a fost trimisă: clientul {{name}} apare în listă într-un moment.",
@@ -1041,7 +1058,11 @@
           "ACTIVE": "Activ",
           "INACTIVE": "Inactiv"
         },
-        "phone": "Telefon"
+        "phone": "Telefon",
+        "email": "E-mail",
+        "city": "Localitate",
+        "county": "Județ / regiune",
+        "address": "Adresă"
       },
       "vehicles": {
         "title": "Vehicule",
@@ -3048,7 +3069,8 @@
           "periods": "Perioade",
           "reconciliation": "Reconciliere",
           "commercial": "Comercial MDP",
-          "invoices": "Facturi"
+          "invoices": "Facturi",
+          "config": "Config"
         },
         "kpi": {
           "currentPeriod": "Perioada curentă",
@@ -3062,7 +3084,9 @@
           "allocatedHint": "diferențele în analiză nu se alocă",
           "toInvoice": "3 · De facturat MDPilor",
           "toInvoiceHint": "cost alocat + adaos",
-          "currentPeriodReconciled": "reconciliere {{pct}}%"
+          "currentPeriodReconciled": "reconciliere {{pct}}%",
+          "unallocatedHint": "nealocat: {{amount}}",
+          "markupHint": "din care adaos: {{amount}}"
         },
         "periods": {
           "title": "Perioade de decontare cu CNAIR",
@@ -3074,7 +3098,8 @@
           "subtitle": "comisionul CNAIR → CargoTrack este separat de adaos și nu se arată MDPilor",
           "empty": "Nimic de reconciliat încă.",
           "differences": "Vehicule cu diferențe (nealocate până la clarificare):",
-          "noDifferences": "Niciun vehicul cu diferențe."
+          "noDifferences": "Niciun vehicul cu diferențe.",
+          "invoice": "Factura reconciliată"
         },
         "pab": {
           "title": "PAB pe MDP (comercial)",
@@ -3119,12 +3144,121 @@
           "markupInternal": "Adaos (intern)",
           "paymentTerm": "Termen de plată",
           "number": "Nr.",
-          "calculated": "De facturat (calculat)"
+          "calculated": "De facturat (calculat)",
+          "invoice": "Factură CNAIR",
+          "obu": "OBU",
+          "category": "Categorie · normă"
         },
         "periodStatus": {
           "OPEN": "DESCHISĂ",
           "RECONCILING": "ÎN RECONCILIERE",
           "CLOSED": "ÎNCHISĂ"
+        },
+        "superAdminOnly": "Facturile SETRE de la CNAIR și reconcilierea lor sunt vizibile doar pentru Super Admin.",
+        "loadError": "Facturile SETRE nu au putut fi încărcate.",
+        "documents": {
+          "title": "Documente CNAIR",
+          "subtitle": "Factura SETRE și anexele ei, în PDF, așa cum le-a emis CNAIR.",
+          "invoice": "Factură",
+          "annex": "Anexă",
+          "downloadFailed": "Fișierul nu a putut fi descărcat."
+        },
+        "cause": {
+          "NO_VEHICLE_DATA": "CNAIR nu a trimis OBU sau număr",
+          "VEHICLE_NOT_FOUND": "Vehicul necunoscut în hub"
+        },
+        "config": {
+          "loadError": "Template-ul de factură nu a putut fi încărcat.",
+          "company": {
+            "title": "Firma emitentă",
+            "subtitle": "Datele CargoTrack ca furnizor SETRE, tipărite pe facturile către clienții MDP-ilor"
+          },
+          "invoice": {
+            "title": "Setări factură",
+            "subtitle": "Următoarea factură: {{next}} (seria și numărul se schimbă din Variabile de sistem: invoice_serial, invoice_number)"
+          },
+          "html": {
+            "title": "Template HTML",
+            "subtitle": "Pagina facturii, cu variabile [$nume] înlocuite la facturare; tabelul de linii vine gata randat în [$invoiceLinesTable]. Imaginile (logo, ștampilă) se pun ca data: URI.",
+            "insert": "Inserează la cursor",
+            "required": "Template-ul HTML este obligatoriu."
+          },
+          "groups": {
+            "company": "Emitent",
+            "client": "Client",
+            "invoice": "Factură"
+          },
+          "preview": {
+            "title": "Previzualizare",
+            "subtitle": "Template-ul așa cum e editat, completat cu date de exemplu sau cu factura unui client pentru o factură SETRE (cost CNAIR + adaosul MDP-ului)",
+            "setreInvoice": "Factură SETRE",
+            "client": "Client",
+            "example": "Date de exemplu",
+            "pdf": "Deschide PDF",
+            "failed": "Previzualizarea nu a putut fi generată.",
+            "missing": "Variabile fără valoare (rămân goale): {{names}}"
+          },
+          "save": "Salvează",
+          "saved": "Template-ul de factură a fost salvat.",
+          "saveFailed": "Template-ul nu a putut fi salvat.",
+          "invalid": "Date invalide: verifică IBAN-ul, țara, moneda și cota TVA.",
+          "pdfFailed": "PDF-ul nu a putut fi generat.",
+          "savedBy": "Salvat de {{user}} la {{at}} · versiunea {{version}}",
+          "notSaved": "Nesalvat încă: template de pornire",
+          "unsaved": "modificări nesalvate",
+          "fields": {
+            "company_name": "Denumire firmă",
+            "company_tax_id": "CUI",
+            "company_trade_register": "Nr. Reg. Com.",
+            "company_vat_payer": "Plătitor de TVA",
+            "company_address": "Adresă",
+            "company_city": "Localitate",
+            "company_county": "Județ",
+            "company_country": "Țară (cod ISO)",
+            "company_postal_code": "Cod poștal",
+            "company_share_capital": "Capital social",
+            "company_bank": "Bancă",
+            "company_iban": "IBAN",
+            "company_email": "E-mail",
+            "company_phone": "Telefon",
+            "company_website": "Website",
+            "invoice_title": "Titlul facturii",
+            "vat_rate": "Cota TVA (%)",
+            "payment_term_days": "Termen de plată (zile)",
+            "currency": "Monedă",
+            "accent_color": "Culoare tabele",
+            "notes": "Mențiuni (apar pe factură)"
+          }
+        },
+        "clientInvoices": {
+          "title": "Facturi emise clienților MDP-ilor",
+          "subtitle": "Facturile fiscale emise de CargoTrack, ca furnizor SETRE, clienților MDP-ilor: câte una pe client pentru fiecare factură SETRE (cost CNAIR + adaosul MDP-ului)",
+          "issue": "Generează facturile clienților",
+          "issueHint": "Alegi factura SETRE; se emite câte o factură fiecărui client cu vehicule pe ea.",
+          "issued": "{{count}} facturi emise.",
+          "empty": "Nicio factură emisă încă.",
+          "loadError": "Facturile nu au putut fi încărcate.",
+          "issuedOn": "Emisă",
+          "total": "Total cu TVA",
+          "count": "{{shown}} din {{total}} facturi",
+          "dialog": {
+            "title": "Generează facturile clienților",
+            "intro": "Alege factura SETRE (CNAIR) pe baza căreia se emit facturile. Apar doar facturile SETRE pentru care nu s-au emis încă facturi clienților.",
+            "none": "Nicio factură SETRE de facturat: toate au facturile clienților emise.",
+            "choose": "Factura SETRE",
+            "allocated": "alocat clienților: {{amount}}",
+            "clients": "Se emite câte o factură fiecărui client:",
+            "vehicles": "{{n}} vehicule",
+            "total": "Total ({{n}} facturi)",
+            "submit": "Emite facturile"
+          },
+          "expert": "Expert",
+          "sendToExpert": "Trimite în Expert",
+          "sentToExpert": "Factura {{number}} a fost trimisă în Expert.",
+          "exportedOn": "Trimisă în Expert la {{date}}",
+          "expertFailed": "Netrimisă în Expert: {{reason}}",
+          "notExported": "Netrimisă",
+          "actions": "Acțiuni"
         }
       },
       "now": {

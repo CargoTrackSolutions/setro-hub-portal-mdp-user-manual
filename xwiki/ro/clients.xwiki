@@ -1,6 +1,6 @@
 = Clienți =
 
-**Clienții** tăi sunt firmele (clienții finali) ale căror vehicule le înregistrezi în SETRo Hub. Fiecare vehicul aparține unui singur client, deci adaugi mai întâi clientul și apoi vehiculele lui.
+**Clienții** tăi sunt firmele sau persoanele fizice (clienții finali) ale căror vehicule le înregistrezi în SETRo Hub. Fiecare vehicul aparține unui singur client, deci adaugi mai întâi clientul și apoi vehiculele lui.
 
 {{toc depth="2"/}}
 
@@ -11,7 +11,8 @@ Deschide **Clienți** din meniu (grupul **Flotă și clienți**). Lista arată t
 |=Coloană|=Semnificație
 |Client|Numele clientului. Apasă pe el pentru a deschide pagina clientului.
 |Țară|Țara clientului.
-|Cod fiscal|Codul de identificare fiscală, cu prefixul țării (ex. RO18273641).
+|Cod fiscal|CUI-ul cu prefixul țării (ex. RO18273641) sau, pentru o persoană fizică, CNP-ul din 13 cifre.
+|Cod entitate|Codul de entitate al clientului; //–// dacă nu are.
 |Vehicule|Câte vehicule are clientul.
 |Cu erori|Câte dintre vehiculele lui au o eroare care cere atenția ta.
 |Stare|**Activ** sau **Inactiv** (șters).
@@ -34,8 +35,11 @@ Scrie o parte din nume, din codul fiscal sau țara în câmpul **Filtrează** de
 1. Completează formularul:
 1*. **Nume** (obligatoriu, maximum 200 de caractere).
 1*. **Țara** (obligatoriu). Lista arată mai întâi țările din Uniunea Europeană, apoi celelalte țări europene.
-1*. **Cod fiscal (cu prefixul țării)** (obligatoriu), de exemplu //RO18273641//.
-1*. **Telefon** (opțional, maximum 50 de caractere), de exemplu //+40721234567//.
+1*. **Cod fiscal** (obligatoriu): CUI-ul cu prefixul țării, de exemplu //RO18273641//, sau, pentru o persoană fizică, CNP-ul din 13 cifre fără prefix, de exemplu //1850101123456//.
+1*. **Telefon** (obligatoriu), de exemplu //+40721234567//.
+1*. **E-mail** (obligatoriu, maximum 255 de caractere), de exemplu //office@firma.ro//.
+1*. **Localitate** și **Județ / regiune** (obligatorii, maximum 100 de caractere fiecare).
+1*. **Adresă** (obligatoriu, maximum 500 de caractere): stradă, număr, bloc etc.
 1. Apasă **Salvează clientul**.
 
 [[image:clients-add-form.ro.png||alt="Formularul Adaugă client" width="560"]]
@@ -51,7 +55,7 @@ Un cod fiscal poate aparține unui singur client activ al MDP-ului tău. Dacă a
 Apasă pe numele unui client din listă. Pagina clientului arată:
 
 * **contoarele** vehiculelor lui: **Vehicule**, **Active**, **În înregistrare** (inclusiv cele în validare) și **Cu erori**;
-* **Date client**: nume, cod fiscal, țară, telefon, data de când este clientul tău (**Client din**) și **MDP**-ul;
+* **Date client**: nume, cod fiscal, cod entitate, țară, telefon, e-mail, adresă, localitate, județ / regiune, data de când este clientul tău (**Client din**) și **MDP**-ul;
 * **Vehiculele clientului**: lista vehiculelor acestui client, cu filtru propriu, export **CSV** și butonul **+ Adaugă vehicul**. Apasă pe un număr de înmatriculare pentru a deschide vehiculul; **Editează** și **Documente** sunt pe fiecare rând. Vezi capitolul [[Vehicule>>Vehicule]].
 
 [[image:clients-details.ro.png||alt="Pagina clientului" width="900"]]
@@ -61,7 +65,7 @@ Apasă **Toți clienții** (stânga sus) pentru a reveni la listă.
 == Editează un client ==
 
 1. Deschide pagina clientului și apasă **Editează** (dreapta sus), sau apasă **Editează** pe rândul clientului din listă.
-1. Modifică **Nume**, **Țara**, **Cod fiscal** sau **Telefon**. Pentru a elimina numărul de telefon, golește câmpul.
+1. Modifică oricare dintre câmpuri; toate rămân obligatorii.
 1. Apasă **Salvează clientul**.
 
 [[image:clients-edit-form.ro.png||alt="Formularul Editează clientul" width="560"]]
@@ -85,8 +89,9 @@ Clientul dispare din lista ta. Nu se pierde: bifează **Arată eliminații** pen
 == Mesaje ==
 
 |=Mesaj|=Ce faci
-|Numele este obligatoriu / Alege țara / Codul fiscal este obligatoriu|Completează câmpul marcat.
-|Format: prefixul țării + cod, ex. RO18273641|Introdu codul fiscal cu prefixul de două litere al țării, fără spații.
+|Numele este obligatoriu / Alege țara / Codul fiscal este obligatoriu / Telefonul este obligatoriu / E-mailul este obligatoriu / Localitatea este obligatorie / Județul / regiunea este obligatorie / Adresa este obligatorie|Completează câmpul marcat.
+|Adresă de e-mail invalidă|Verifică adresa de e-mail (de exemplu office@firma.ro).
+|Format: prefixul țării + CUI, ex. RO18273641, sau CNP din 13 cifre, ex. 1850101123456|Introdu CUI-ul cu prefixul de două litere al țării sau cele 13 cifre ale CNP-ului, fără spații.
 |Există deja un client cu acest cod fiscal.|Codul fiscal este deja folosit de unul dintre clienții tăi. Caută-l în listă.
 |Radiază mai întâi toate vehiculele acestui client.|Clientul are încă vehicule care nu sunt radiate. Radiază-le, apoi șterge clientul.
 |Prea multe cereri. Așteaptă puțin și încearcă din nou.|Așteaptă câteva secunde, apoi salvează din nou.

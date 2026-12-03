@@ -13,11 +13,11 @@ export default {
     await rows.first().waitFor();
     await shot('list', { area: 'window', highlight: page.getByRole('button', { name: T('add') }).or(page.getByRole('link', { name: T('add') })) });
 
-    // pick a client with a few vehicles and no errors (columns: name, country, tax id, vehicles, with errors, status)
+    // pick a client with a few vehicles and no errors (columns: name, country, tax id, entity code, vehicles, with errors, status)
     const pick = await rows.evaluateAll(trs => {
       for (const [i, tr] of trs.entries()) {
         const c = [...tr.querySelectorAll('td, [role=cell]')].map(x => x.innerText.trim());
-        if (+c[3] >= 3 && +c[3] <= 10 && c[4] === '0') return { i, name: c[0] };
+        if (+c[4] >= 3 && +c[4] <= 10 && c[5] === '0') return { i, name: c[0] };
       }
       return { i: 0, name: trs[0].querySelector('td,[role=cell]').innerText.trim() };
     });
@@ -37,6 +37,10 @@ export default {
     await dialog.getByLabel(T('form.name')).fill('EXEMPLU TRANSPORT DEMO SRL');
     await dialog.getByLabel(new RegExp(T('form.taxId').replace(/[()]/g, '.'))).fill('RO18273641');
     await dialog.getByLabel(T('form.phone')).fill('+40721234567').catch(() => {});
+    // required since build PFQCGDLS
+    for (const [k, v] of [['form.email', 'office@exemplu-transport.ro'], ['form.city', 'Brașov'], ['form.county', 'Brașov'], ['form.address', 'Str. Exemplu nr. 10']])
+      await dialog.getByLabel(new RegExp(`^${T(k).replace(/[/()]/g, '.')}`)).first().fill(v).catch(e => console.log(`  (${k} not filled: ${e.message.split('\n')[0]})`));
+    await page.evaluate(() => document.activeElement?.blur());
     await shot('add-form', { target: dialog });
     await closeDialog();
 
@@ -64,7 +68,7 @@ export default {
     // 6) delete dialog (opened, NOT confirmed) – on a client without vehicles
     await go('/mdp/clients');
     await rows.first().waitFor();
-    const empty = await rows.evaluateAll(trs => trs.findIndex(tr => [...tr.querySelectorAll('td, [role=cell]')][3]?.innerText.trim() === '0'));
+    const empty = await rows.evaluateAll(trs => trs.findIndex(tr => [...tr.querySelectorAll('td, [role=cell]')][4]?.innerText.trim() === '0'));
     await rows.nth(Math.max(empty, 0)).locator('a').first().click();
     await page.waitForURL(/\/mdp\/clients\/[0-9a-f-]{36}/);
     await page.getByText(T('details'), { exact: true }).first().waitFor();

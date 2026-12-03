@@ -1,6 +1,6 @@
 = Clients =
 
-Your **clients** are the companies (end clients) whose vehicles you register in SETRo Hub. Every vehicle belongs to exactly one client, so you add the client first and then its vehicles.
+Your **clients** are the companies or individuals (end clients) whose vehicles you register in SETRo Hub. Every vehicle belongs to exactly one client, so you add the client first and then its vehicles.
 
 {{toc depth="2"/}}
 
@@ -11,7 +11,8 @@ Open **Clients** in the menu (**Fleet & clients** group). The list shows every a
 |=Column|=Meaning
 |Client|The client's name. Click it to open the client's page.
 |Country|The country of the client.
-|Tax ID|The tax identification code, with the country prefix (e.g. RO18273641).
+|Tax ID|The VAT number with the country prefix (e.g. RO18273641), or, for an individual, the 13-digit personal identification number.
+|Entity code|The client's entity code; //–// when there is none.
 |Vehicles|How many vehicles the client has.
 |With errors|How many of its vehicles have an error that needs your attention.
 |Status|**Active** or **Inactive** (deleted).
@@ -34,8 +35,11 @@ Type part of the name, the tax ID or the country in the **Filter** field above t
 1. Fill in the form:
 1*. **Name** (required, at most 200 characters).
 1*. **Country** (required). The list shows the European Union countries first, then the other European countries.
-1*. **Tax ID (with country prefix)** (required), for example //RO18273641//.
-1*. **Phone** (optional, at most 50 characters), for example //+40721234567//.
+1*. **Tax ID** (required): the VAT number with the country prefix, for example //RO18273641//, or, for an individual, the 13-digit personal identification number without prefix, for example //1850101123456//.
+1*. **Phone** (required), for example //+40721234567//.
+1*. **E-mail** (required, at most 255 characters), for example //office@company.ro//.
+1*. **City** and **County / region** (required, at most 100 characters each).
+1*. **Address** (required, at most 500 characters): street, number, building etc.
 1. Click **Save client**.
 
 [[image:clients-add-form.en.png||alt="Add client form" width="560"]]
@@ -51,7 +55,7 @@ A tax ID can belong to only one active client of your MDP. If you see //A client
 Click a client's name in the list. The client's page shows:
 
 * **counters** of its vehicles: **Vehicles**, **Active**, **Registering** (including the ones being validated) and **With errors**;
-* **Client details**: name, tax ID, country, phone, the date since it is your client (**Client since**) and the **MDP**;
+* **Client details**: name, tax ID, entity code, country, phone, e-mail, address, city, county / region, the date since it is your client (**Client since**) and the **MDP**;
 * **Client's vehicles**: the vehicle list of this client, with its own filter, a **CSV** export and the **+ Add vehicle** button. Click a plate to open the vehicle; **Edit** and **Documents** are on each row. See the chapter [[Vehicles>>Vehicles]].
 
 [[image:clients-details.en.png||alt="Client page" width="900"]]
@@ -61,7 +65,7 @@ Click **All Clients** (top left) to return to the list.
 == Edit a client ==
 
 1. Open the client's page and click **Edit** (top right), or click **Edit** on the client's row in the list.
-1. Change the **Name**, **Country**, **Tax ID** or **Phone**. To remove the phone number, empty the field.
+1. Change any of the fields; all of them stay required.
 1. Click **Save client**.
 
 [[image:clients-edit-form.en.png||alt="Edit client form" width="560"]]
@@ -85,8 +89,9 @@ The client leaves your list. It is not lost: tick **Show removed** to see it, wi
 == Messages ==
 
 |=Message|=What to do
-|Name is required / Choose the country / Tax ID is required|Fill in the marked field.
-|Format: country prefix + code, e.g. RO18273641|Enter the tax ID with the two-letter country prefix, without spaces.
+|Name is required / Choose the country / Tax ID is required / Phone is required / E-mail is required / City is required / County / region is required / Address is required|Fill in the marked field.
+|Invalid e-mail address|Check the e-mail address (for example office@company.ro).
+|Format: country prefix + VAT number, e.g. RO18273641, or a 13-digit personal identification number, e.g. 1850101123456|Enter the VAT number with the two-letter country prefix, or the 13 digits of the personal identification number, without spaces.
 |A client with this tax ID already exists.|The tax ID is already used by one of your clients. Search for it in the list.
 |Deregister all the vehicles of this client first.|The client still has vehicles that are not deregistered. Deregister them, then delete the client.
 |Too many requests. Wait a moment and try again.|Wait a few seconds, then save again.
