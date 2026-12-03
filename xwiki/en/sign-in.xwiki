@@ -1,0 +1,49 @@
+= Signing in =
+
+You use the SETRo Hub portal with your personal user account. Signing in takes two steps: your **username and password**, then a **6-digit verification code** from an authenticator app on your phone.
+
+{{info}}
+API users (technical accounts) cannot sign in to the portal. They access SETRo Hub only through the API.
+{{/info}}
+
+== Sign in with your username and password ==
+
+1. Open the SETRo Hub portal in your browser.
+1. Enter your **Username** and **Password**. To check what you typed, click the eye icon in the password field (**Show password**).
+1. Click **Sign in**.
+
+[[image:sign-in-form.en.png||alt="SETRo Hub sign-in page" width="440"]]
+
+== Enter the verification code ==
+
+After the password, the portal asks for the **Verification code**:
+
+1. Open your authenticator app (FreeOTP, Passbolt, Google Authenticator, ...).
+1. Enter the 6-digit code it shows for SETRo Hub.
+1. Click **Verify code**.
+
+The code changes every 30 seconds. If you see //Wrong or expired code//, enter the current code or sign in again.
+
+=== First sign-in: set up the authenticator app ===
+
+The first time you sign in, the portal shows a QR code:
+
+1. Scan the QR code with your authenticator app. If you cannot scan it, enter the key shown under the QR code in the app manually.
+1. Enter the 6-digit code the app shows and click **Verify code**.
+
+== Forgot your password? ==
+
+1. On the sign-in page, click **Forgot your password?**
+1. Enter the **E-mail** address of your account and click **Send link**.
+1. Open the e-mail you receive and follow the link to **Set a new password**. The link is valid for a limited time; if it has expired, click **Request a new link**.
+
+[[image:sign-in-forgot-password.en.png||alt="Forgot password page" width="440"]]
+
+== Error messages ==
+
+|=Message|=What to do
+|Wrong username or password.|Check your username and password (keyboard layout, Caps Lock) and try again.
+|Wrong username or password, or your user is blocked.|If you are sure the data is correct, ask your administrator to check your user.
+|Too many failed attempts. Try again in a few minutes.|Wait a few minutes before you try again.
+|API users cannot sign in to the portal.|You used the credentials of a technical account. Sign in with your personal user.
+|The server is not responding. Try again.|Try again later. If the problem persists, contact support.

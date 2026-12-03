@@ -1,0 +1,49 @@
+= Autentificarea =
+
+Folosești portalul SETRo Hub cu contul tău personal de utilizator. Autentificarea are doi pași: **utilizatorul și parola**, apoi un **cod de verificare din 6 cifre** generat de o aplicație de autentificare de pe telefon.
+
+{{info}}
+Utilizatorii API (conturile tehnice) nu se pot autentifica în portal. Ei accesează SETRo Hub doar prin API.
+{{/info}}
+
+== Autentificarea cu utilizator și parolă ==
+
+1. Deschide portalul SETRo Hub în browser.
+1. Introdu **Utilizator** și **Parolă**. Pentru a verifica ce ai tastat, apasă pictograma ochi din câmpul parolei (**Arată parola**).
+1. Apasă **Autentificare**.
+
+[[image:sign-in-form.ro.png||alt="Pagina de autentificare SETRo Hub" width="440"]]
+
+== Introdu codul de verificare ==
+
+După parolă, portalul cere **Cod de verificare**:
+
+1. Deschide aplicația de autentificare (FreeOTP, Passbolt, Google Authenticator, ...).
+1. Introdu codul din 6 cifre afișat pentru SETRo Hub.
+1. Apasă **Verifică codul**.
+
+Codul se schimbă la fiecare 30 de secunde. Dacă apare mesajul //Cod greșit sau expirat//, introdu codul curent sau reia autentificarea.
+
+=== Prima autentificare: configurarea aplicației de autentificare ===
+
+La prima autentificare, portalul afișează un cod QR:
+
+1. Scanează codul QR cu aplicația de autentificare. Dacă nu poți scana, introdu manual în aplicație cheia afișată sub codul QR.
+1. Introdu codul din 6 cifre afișat de aplicație și apasă **Verifică codul**.
+
+== Ai uitat parola? ==
+
+1. Pe pagina de autentificare, apasă **Ai uitat parola?**
+1. Introdu adresa de **Email** a contului și apasă **Trimite linkul**.
+1. Deschide emailul primit și urmează linkul pentru a seta o parolă nouă (**Setează o parolă nouă**). Linkul este valabil o perioadă limitată; dacă a expirat, apasă **Cere un link nou**.
+
+[[image:sign-in-forgot-password.ro.png||alt="Pagina Ai uitat parola" width="440"]]
+
+== Mesaje de eroare ==
+
+|=Mesaj|=Ce faci
+|Utilizator sau parolă greșite.|Verifică utilizatorul și parola (aranjamentul tastaturii, Caps Lock) și încearcă din nou.
+|Utilizator sau parolă greșită, sau utilizatorul tău este blocat.|Dacă ești sigur că datele sunt corecte, cere administratorului să îți verifice utilizatorul.
+|Prea multe încercări nereușite. Încearcă din nou peste câteva minute.|Așteaptă câteva minute înainte să încerci din nou.
+|Utilizatorii API nu se pot autentifica în portal.|Ai folosit datele unui cont tehnic. Autentifică-te cu utilizatorul tău personal.
+|Serverul nu răspunde. Încearcă din nou.|Încearcă mai târziu. Dacă problema persistă, contactează suportul.

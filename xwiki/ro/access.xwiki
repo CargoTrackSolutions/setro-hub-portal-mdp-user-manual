@@ -1,0 +1,106 @@
+= Acces și clienți API =
+
+**Acces și clienți API** arată cum ajung sistemele tale la SETRo Hub: tunelul tău de ingestie securizată și IP-urile permise, încercările refuzate de Hub și cheile API cu care sistemele tale trimit pozițiile.
+
+{{toc depth="2"/}}
+
+== Pagina Acces și clienți API ==
+
+Deschide **Acces și clienți API** din meniu (grupul **Cont**).
+
+[[image:access-page.ro.png||alt="Acces și clienți API" width="900"]]
+
+Pagina are trei părți: **Ingestie securizată**, **Încercări de ingestie blocate** și **Chei API**.
+
+== Ingestie securizată ==
+
+Pozițiile tale intră doar prin **tunelul tău**, cu un **certificat de client** și de pe un **IP permis**. Cardul arată:
+
+|=Câmp|=Semnificație
+|Nume și stare|Compania ta și starea tunelului (dreapta sus).
+|Certificatul expiră|Când expiră certificatul tău de client.
+|Certificate|Deschide lista certificatelor tale de client.
+|IP-uri permise|Adresele și rețelele care au voie să trimită, fiecare cu data adăugării.
+
+API-ul de poziții acceptă un pachet doar cu un certificat valid al companiei tale; un certificat revocat este refuzat în 30 de secunde.
+
+{{warning}}
+Reînnoiește certificatul la timp: lista de sarcini din **Acasă** te avertizează când expiră în mai puțin de 30 de zile. O cerere de pe un IP care nu este în listă este refuzată (vezi mai jos).
+{{/warning}}
+
+Nu poți schimba singur tunelul sau IP-urile: cere modificarea de la CargoTrack. Cererile de schimbare IP apar în **Onboarding și cereri**.
+
+== Încercări de ingestie blocate ==
+
+Tabelul listează cererile refuzate de Hub în **ultimele 7 zile**, grupate pe IP, motiv și oră, cele mai noi primele. **CSV** îl descarcă.
+
+|=Coloană|=Semnificație
+|Ora|Ora încercărilor.
+|IP|Adresa de pe care au venit cererile.
+|Motiv|De ce au fost refuzate (vezi mai jos).
+|Încercări|Câte cereri au fost refuzate în acea oră.
+|Partener|Compania ta.
+
+|=Motiv|=Ce faci
+|IP nepermis|Cererea a venit de pe o adresă care nu este în listă. Trimite de pe un IP permis sau cere de la CargoTrack adăugarea adresei.
+|Cheie API invalidă|Cheia este necunoscută, revocată sau expirată. Folosește o cheie validă.
+|Certificat lipsă / invalid / expirat / revocat|Trimite cu un certificat de client valid al companiei tale.
+|Transmisie în așteptare / în carantină / aruncată|CargoTrack ți-a oprit datele (vezi **Control**).
+|MDP suspendat|Etapa ta este suspendată. Contactează CargoTrack.
+
+Când nu a fost refuzată nicio cerere, tabelul arată //Nicio încercare blocată.//
+
+{{info}}
+Încercările blocate din captură sunt exemple; în portal vezi încercările tale.
+{{/info}}
+
+== Chei API ==
+
+Sistemele tale trimit pozițiile către API-ul de poziții cu o **cheie API** (în antetul ##X-API-Key##). Tabelul listează cheile tale; bifează **Arată revocate** ca să le vezi și pe cele revocate. **CSV** descarcă lista.
+
+|=Coloană|=Semnificație
+|Nume|Pentru ce este cheia.
+|Cheie|Primele caractere ale cheii. Cheia întreagă nu mai este afișată după creare.
+|Scope-uri|Ce are voie să facă cheia (de exemplu ##positions:write##).
+|Creată / Ultima utilizare / Expiră|Când a fost creată cheia, când a fost folosită ultima dată (//niciodată// dacă încă nu) și când expiră.
+|Stare|**Activă**, **Nefolosită de 30+ zile**, **Expirată** sau **Revocată**.
+
+O cheie este valabilă **12 luni**; lista de sarcini din **Acasă** te avertizează înainte să expire.
+
+=== Crearea unei chei ===
+
+1. Apasă **+ Cheie nouă**.
+1. La **Pentru ce este cheia?**, introdu un nume (1–60 de caractere, unic printre cheile active), de exemplu sistemul care o va folosi.
+1. Apasă **Creează**.
+1. Cheia se afișează **o singură dată**. Apasă **Copiază**, păstreaz-o în siguranță (de exemplu în depozitul de secrete al sistemelor tale), apoi apasă **Gata**.
+
+[[image:access-new-key.ro.png||alt="Creează o cheie API" width="600"]]
+
+{{warning}}
+Cheia se afișează o singură dată. Dacă o pierzi, revoc-o și creează alta. Poți avea cel mult **5 chei active**.
+{{/warning}}
+
+=== Înlocuirea și revocarea unei chei ===
+
+Pentru a înlocui o cheie (de exemplu înainte să expire): creează o cheie nouă, treci sistemele pe ea, apoi revocă cheia veche.
+
+1. Pe rândul cheii, apasă **Revocă**.
+1. Completează **Motiv** (obligatoriu; se înregistrează în jurnal).
+1. Apasă **Confirmă**.
+
+[[image:access-revoke.ro.png||alt="Revocă cheia" width="600"]]
+
+Sistemele care folosesc cheia sunt refuzate **imediat**. O cheie revocată nu poate fi reactivată.
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Ai deja 5 chei active sau numele este luat. Revocă o cheie sau alege alt nume.|Revocă o cheie pe care nu o mai folosești sau alege alt nume.
+|Doar un partener comercial are chei API.|Compania ta nu are încă un contract comercial. Contactează CargoTrack.
+|Cheia este deja revocată.|Nu e nimic de făcut.
+|Cheile nu au putut fi încărcate. / Cheia nu a putut fi creată / revocată. Încearcă din nou.|Încearcă din nou; dacă persistă, deschide un tichet.
+|Serviciul este ocupat. Încearcă din nou în scurt timp.|Încearcă din nou puțin mai târziu.
+
+{{info}}
+**Pentru integratori:** ##GET /access/tunnels## (tunel, IP-uri permise, expirarea certificatului, schimbările de IP care așteaptă aprobarea) și ##GET /access/blocked-attempts## necesită ##access:read##; ##GET /api-keys## necesită ##api_clients:read##, ##POST /api-keys/{id}/revoke## necesită ##api_clients:write##. Pentru a apela API-ul SETRo Hub, sistemele tale folosesc un **cont tehnic** (vezi capitolul **Conturi tehnice**).
+{{/info}}

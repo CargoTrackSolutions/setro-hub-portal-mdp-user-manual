@@ -1,0 +1,3978 @@
+{
+  "Common": {
+    "signIn": "Autentificare",
+    "signOut": "Deconectare",
+    "signedInAs": "Autentificat ca",
+    "backToStart": "Înapoi la început",
+    "language": "Limbă",
+    "openMenu": "Deschide meniul",
+    "cancel": "Anulează",
+    "close": "Închide",
+    "retry": "Reîncearcă",
+    "confirm": "Confirmă",
+    "reasonRequired": "Motiv (obligatoriu, înregistrat în jurnal)",
+    "reasonLetter": "Motivul trebuie să conțină cel puțin o literă",
+    "serverError": "A apărut o eroare. Încearcă din nou.",
+    "table": {
+      "filter": "Filtrează…",
+      "rows": "{{n}} rânduri",
+      "exportCsv": "⬇ CSV",
+      "csv": "CSV",
+      "nothingToExport": "Nimic de exportat",
+      "empty": "Nimic de afișat.",
+      "noMatch": "Niciun rând nu se potrivește filtrului.",
+      "previous": "Pagina anterioară",
+      "next": "Pagina următoare",
+      "pager": "Pagini",
+      "prev": "Pagina anterioară",
+      "rowsOne": "{{n}} rând"
+    },
+    "combo": {
+      "search": "Caută…",
+      "noMatches": "Niciun rezultat."
+    },
+    "paginator": {
+      "itemsPerPage": "Elemente pe pagină:",
+      "next": "Pagina următoare",
+      "previous": "Pagina anterioară",
+      "first": "Prima pagină",
+      "last": "Ultima pagină",
+      "range": "{{start}} – {{end}} din {{length}}",
+      "rangeEmpty": "0 din {{length}}"
+    },
+    "date": {
+      "time": "Ora",
+      "clear": "Golește",
+      "today": "Azi"
+    }
+  },
+  "Shell": {
+    "api": {
+      "switch": "Schimbă versiunea API",
+      "vnext": "vnext (în dezvoltare)",
+      "production": "producție"
+    },
+    "mainNav": "Main",
+    "subtitle": {
+      "platform": "Centrul de operațiuni CargoTrack",
+      "mdp": "Portalul furnizorului"
+    },
+    "status": {
+      "strr": "Conexiunea STRR (CNAIR)",
+      "hsm": "HSM (cheile de semnare)",
+      "dr": "Site DR și replicare",
+      "lag": "întârziere {{s}} s",
+      "open": "Starea sistemului: deschide Platform",
+      "env": {
+        "local": "Local",
+        "development": "Test",
+        "production": "Producție"
+      },
+      "tone": {
+        "OK": "funcționează",
+        "WARN": "degradat",
+        "BAD": "căzut",
+        "UNKNOWN": "fără date"
+      }
+    }
+  },
+  "Nav": {
+    "groups": {
+      "operations": "Operațiuni",
+      "commercial": "Comercial",
+      "control": "Control și securitate",
+      "audit": "Audit și platformă",
+      "overview": "Prezentare",
+      "fleet": "Flotă și clienți",
+      "support": "Suport și bani",
+      "account": "Cont"
+    },
+    "platform": {
+      "now": {
+        "label": "Acum",
+        "description": "Ce necesită atenția ta, pe urgență; fiecare element duce direct la acțiune"
+      },
+      "flow": {
+        "label": "Flux live",
+        "description": "Ingestie → validare → transmisie → răspuns CNAIR → bani, cu latențe"
+      },
+      "mdps": {
+        "label": "MDP",
+        "description": "Un card de sănătate per MDP; SLA, vehicule, respingeri, acces, control, comercial"
+      },
+      "sla": {
+        "label": "SLA",
+        "description": "Agregat către CNAIR și per MDP"
+      },
+      "vehicles": {
+        "label": "Vehicule",
+        "description": "Flota fiecărui MDP: OBU, registrul TollRo, stare în hub și taxe"
+      },
+      "traceability": {
+        "label": "Trasabilitate",
+        "description": "Cronologia completă a unui vehicul sau a unei declarații"
+      },
+      "finance": {
+        "label": "Financiar",
+        "description": "Reconciliere cu CNAIR, facturi și limite MDP"
+      },
+      "tickets": {
+        "label": "Tichete MDP",
+        "description": "Tichetele MDP către CargoTrack: preluare, răspuns, rezolvare, SLA"
+      },
+      "fines": {
+        "label": "Amenzi și dispute",
+        "description": "Amenzi verificate automat față de date; dispute cu flux ghidat"
+      },
+      "onboarding": {
+        "label": "Onboarding MDP",
+        "description": "Cerere, due diligence, contract, integrare tehnică, scorecard automat"
+      },
+      "control": {
+        "label": "Control",
+        "description": "Kill switch general și per MDP, operații pe vehicule, aprobări four-eyes"
+      },
+      "access": {
+        "label": "Acces și tuneluri",
+        "description": "Tuneluri de ingestie, allowlist IP, încercări blocate, chei"
+      },
+      "users": {
+        "label": "Utilizatori și roluri",
+        "description": "Cine se poate autentifica și cu ce rol; rolurile privilegiate cer aprobare four-eyes"
+      },
+      "audit": {
+        "label": "Jurnal de audit & AI",
+        "description": "Tot ce fac operatorii, cu analiza tiparelor prin AI"
+      },
+      "evidence": {
+        "label": "Probe",
+        "description": "Pachete de probe sigilate, utilizabile în instanță"
+      },
+      "platform": {
+        "label": "Platformă",
+        "description": "Stare DR, sănătatea componentelor, versiuni"
+      },
+      "systemVariables": {
+        "label": "Variabile de sistem",
+        "description": "Variabilele de configurare ale platformei: vezi, modifică și adaugă"
+      },
+      "documentTemplates": {
+        "label": "Șabloane de documente",
+        "description": "Șabloanele documentelor generate pentru MDP-uri și categoriile lor"
+      },
+      "declarations": {
+        "label": "Declarații",
+        "description": "Declarațiile de taxare trimise la CNAIR și verdictele lor"
+      }
+    },
+    "mdp": {
+      "home": {
+        "label": "Acasă",
+        "description": "Ce ai de făcut acum și cum stai"
+      },
+      "flow": {
+        "label": "Fluxul meu",
+        "description": "Datele tale de la primire până la verdictul CNAIR și de ce a fost respins ceva"
+      },
+      "clients": {
+        "label": "Clienți",
+        "description": "Clienții tăi finali; deschide un client pentru vehiculele lui"
+      },
+      "vehicles": {
+        "label": "Vehicule",
+        "description": "Toată flota ta, pentru toți clienții"
+      },
+      "traceability": {
+        "label": "Trasabilitate",
+        "description": "Cronologia unui vehicul sau a unei declarații"
+      },
+      "tickets": {
+        "label": "Tichete",
+        "description": "Cereri și probleme către CargoTrack, cu răspunsuri și stare"
+      },
+      "finance": {
+        "label": "Poziție financiară",
+        "description": "Facturi CargoTrack, expunere, limite și exporturi"
+      },
+      "fines": {
+        "label": "Amenzi și dispute",
+        "description": "Disputele care te privesc; o singură contestare permisă"
+      },
+      "control": {
+        "label": "Control",
+        "description": "Starea acceptării datelor tale și opririle impuse de CargoTrack"
+      },
+      "onboarding": {
+        "label": "Onboarding și cereri",
+        "description": "Scorecard și cereri către CargoTrack"
+      },
+      "contracts": {
+        "label": "Contracte",
+        "description": "Contractul tău, GDPR și termenii și condițiile cu CargoTrack"
+      },
+      "access": {
+        "label": "Acces și clienți API",
+        "description": "Tunelul tău, IP-uri și clienții OAuth pentru utilizatorii API"
+      },
+      "technicalAccounts": {
+        "label": "Conturi tehnice",
+        "description": "Accesul sistemelor voastre la API, de la mașină la mașină"
+      },
+      "users": {
+        "label": "Utilizatori",
+        "description": "Utilizatorii companiei tale și rolurile lor"
+      },
+      "audit": {
+        "label": "Jurnal",
+        "description": "Acțiunile utilizatorilor tăi"
+      },
+      "evidence": {
+        "label": "Probe",
+        "description": "Exportul propriilor date"
+      },
+      "declarations": {
+        "label": "Declarații",
+        "description": "Declarațiile dvs. de taxare trimise la CNAIR și verdictele lor"
+      }
+    }
+  },
+  "Auth": {
+    "backToLogin": "Înapoi la autentificare",
+    "login": {
+      "intro": "Autentifică-te cu utilizatorul și parola contului SETRo Hub.",
+      "username": "Utilizator",
+      "password": "Parolă",
+      "forgot": "Ai uitat parola?",
+      "errors": {
+        "usernameRequired": "Introdu utilizatorul",
+        "passwordRequired": "Introdu parola",
+        "invalid": "Utilizator sau parolă greșite.",
+        "locked": "Utilizator sau parolă greșită, sau utilizatorul tău este blocat.",
+        "tooManyAttempts": "Prea multe încercări nereușite. Încearcă din nou peste câteva minute.",
+        "apiUser": "Utilizatorii API nu se pot autentifica în portal.",
+        "unavailable": "Serverul nu răspunde. Încearcă din nou."
+      }
+    },
+    "unavailable": {
+      "title": "Serverul nu răspunde",
+      "text": "Nu ne-am putut conecta la hub-api ({{api}}). Verifică dacă rulează, apoi reîncearcă.",
+      "localHint": "Pe local fără hub-api: npm run start:mock"
+    },
+    "password": {
+      "show": "Arată parola",
+      "hide": "Ascunde parola",
+      "current": "Parola actuală",
+      "new": "Parola nouă",
+      "confirm": "Confirmă parola nouă",
+      "policy": "Minimum {{min}} caractere.",
+      "errors": {
+        "currentRequired": "Introdu parola actuală",
+        "newRequired": "Introdu parola nouă",
+        "tooShort": "Parola trebuie să aibă cel puțin {{min}} caractere",
+        "mismatch": "Parolele nu coincid",
+        "wrongCurrent": "Parola actuală este greșită.",
+        "weak": "Parola nu respectă politica de securitate. Alege alta.",
+        "server": "A apărut o eroare. Încearcă din nou."
+      }
+    },
+    "forgot": {
+      "title": "Ai uitat parola",
+      "text": "Introdu adresa de email a contului. Îți trimitem un link pentru setarea unei parole noi.",
+      "email": "Email",
+      "submit": "Trimite linkul",
+      "sent": "Dacă adresa aparține unui cont, vei primi în câteva minute un email cu linkul de resetare. Linkul este valabil o perioadă limitată.",
+      "errors": {
+        "emailRequired": "Introdu adresa de email",
+        "emailInvalid": "Adresa de email nu este validă"
+      }
+    },
+    "reset": {
+      "title": "Setează o parolă nouă",
+      "submit": "Salvează parola",
+      "done": "Parola a fost schimbată. Te poți autentifica.",
+      "invalidLink": "Linkul de resetare a expirat sau nu este valid.",
+      "requestNew": "Cere un link nou"
+    },
+    "change": {
+      "title": "Schimbă parola",
+      "forced": "Parola a expirat sau a fost setată de un administrator. Alege o parolă nouă pentru a continua.",
+      "submit": "Schimbă parola",
+      "done": "Parola a fost schimbată.",
+      "back": "Înapoi"
+    },
+    "mfa": {
+      "setupIntro": "Configurează o aplicație de autentificare (FreeOTP, Passbolt, Google Authenticator, ...): scanează acest cod QR cu ea.",
+      "qrLabel": "Cod QR pentru aplicația de autentificare",
+      "secretHint": "Nu poți scana? Introdu această cheie în aplicație:",
+      "setupCode": "Apoi introdu codul din 6 cifre afișat de aplicație.",
+      "introTotp": "Introdu codul din 6 cifre din aplicația de autentificare.",
+      "code": "Cod de verificare",
+      "verify": "Verifică codul",
+      "back": "Înapoi",
+      "errors": {
+        "required": "Introdu codul",
+        "format": "Codul are exact 6 cifre",
+        "invalid": "Cod greșit sau expirat. Încearcă codul curent sau reia autentificarea."
+      }
+    }
+  },
+  "Errors": {
+    "forbidden": {
+      "title": "Acces interzis",
+      "text": "Rolul tău nu are acces la această zonă."
+    },
+    "notFound": {
+      "title": "Pagina nu există"
+    }
+  },
+  "Placeholder": {
+    "text": "Nu este implementat încă. Vezi docs/04-module-functionale.md și ecranul corespunzător din mockup."
+  },
+  "Roles": {
+    "PLATFORM_ADMIN": "Super Admin",
+    "PLATFORM_APPROVER": "Aprobator",
+    "PLATFORM_FINANCE": "Financiar",
+    "PLATFORM_NOC": "Operator NOC",
+    "PLATFORM_REGISTRY": "Registru",
+    "PLATFORM_SECURITY": "Securitate",
+    "PLATFORM_AUDITOR": "Auditor",
+    "PLATFORM_MDP_MANAGER": "Administrare MDPi",
+    "MDP_ADMIN": "Admin MDP",
+    "MDP_FINANCE": "Financiar MDP",
+    "MDP_USER": "Utilizator MDP",
+    "MDP_API": "Utilizator API"
+  },
+  "Users": {
+    "inviteUser": "+ Invită utilizator",
+    "list": {
+      "title": "Utilizatori",
+      "subtitle": "Personal CargoTrack și utilizatori MDP; adminii MDP își pot gestiona și singuri utilizatorii",
+      "subtitleMdp": "Utilizatorii MDP-ului tău: invită, schimbă rolul, blochează sau elimină"
+    },
+    "filter": "Caută după nume sau e-mail",
+    "organisation": "Organizație",
+    "allOrganisations": "Toate organizațiile",
+    "cargotrack": "CargoTrack",
+    "showRemoved": "Arată eliminații",
+    "count": "{{n}} utilizatori",
+    "loadError": "Utilizatorii nu au putut fi încărcați.",
+    "noMatch": "Niciun utilizator nu corespunde filtrelor.",
+    "empty": "Încă nu există utilizatori.",
+    "col": {
+      "name": "Nume",
+      "organisation": "Organizație",
+      "role": "Rol",
+      "status": "Stare",
+      "mfa": "MFA",
+      "lastLogin": "Ultima autentificare",
+      "actions": "Acțiuni",
+      "email": "E-mail",
+      "createdAt": "Creat la"
+    },
+    "changeRoleOf": "Schimbă rolul pentru {{name}}",
+    "mfaNotSet": "nesetat",
+    "never": "niciodată",
+    "you": "tu",
+    "fourEyes": "four-eyes",
+    "status": {
+      "ACTIVE": "Activ",
+      "INVITED": "Invitat",
+      "PENDING_APPROVAL": "Așteaptă aprobare",
+      "BLOCKED": "Blocat",
+      "REMOVED": "Eliminat"
+    },
+    "actions": {
+      "block": "Blochează",
+      "unblock": "Deblochează",
+      "resetAccess": "Resetează accesul",
+      "resendInvite": "Retrimite invitația",
+      "remove": "Elimină",
+      "approve": "Aprobă",
+      "reject": "Respinge",
+      "resetMfa": "Resetează autentificatorul"
+    },
+    "confirm": {
+      "roleTitle": "Schimbă rolul pentru {{name}}",
+      "roleText": "{{from}} → {{to}}",
+      "roleTextPrivileged": "{{from}} → {{to}}. Rol privilegiat: necesită aprobarea unei a doua persoane.",
+      "blockTitle": "Blochează {{name}}",
+      "unblockTitle": "Deblochează {{name}}",
+      "blockText": "Utilizatorul nu se poate autentifica până la deblocare.",
+      "removeTitle": "Elimină {{name}}",
+      "removeText": "Utilizatorul pierde accesul imediat; contul rămâne în jurnal.",
+      "resetMfaTitle": "Resetează autentificatorul pentru {{name}}",
+      "resetMfaText": "Folosește când telefonul sau aplicația s-au pierdut. Utilizatorul este deconectat și configurează o aplicație nouă la următoarea autentificare.",
+      "resetAccessTitle": "Resetează accesul pentru {{name}}",
+      "resetAccessText": "Utilizatorul este deconectat imediat, aplicația de autentificare îi este ștearsă și primește pe e-mail un link de resetare a parolei, valabil 60 de minute. La următoarea autentificare își alege o parolă nouă și configurează din nou aplicația."
+    },
+    "reason": {
+      "label": "Motiv",
+      "hint": "Se salvează în jurnalul de audit",
+      "required": "Motivul este obligatoriu",
+      "tooLong": "Maximum 500 de caractere"
+    },
+    "messages": {
+      "invited": "Invitație trimisă",
+      "invitePending": "Trimis spre aprobare: invitația pleacă după ce o a doua persoană o aprobă",
+      "roleChanged": "Rol schimbat",
+      "rolePending": "Schimbarea de rol a fost trimisă spre aprobare four-eyes",
+      "blocked": "Utilizator blocat",
+      "unblocked": "Utilizator deblocat",
+      "inviteResent": "Invitație retrimisă",
+      "accessReset": "Acces resetat: utilizatorul a fost deconectat și a primit linkul de resetare",
+      "removed": "Utilizator eliminat",
+      "lastAdmin": "Nepermis: fiecare MDP trebuie să păstreze cel puțin un MDP Admin activ.",
+      "failed": "Modificarea nu a putut fi salvată. Încearcă din nou.",
+      "approved": "Aprobat",
+      "rejected": "Respins",
+      "fourEyesRequired": "Nepermis: aprobarea trebuie dată de o altă persoană decât cea care a cerut modificarea.",
+      "selfChange": "Nepermis: nu îți poți modifica propriul cont.",
+      "roleScope": "Nepermis: rolul nu se potrivește cu organizația utilizatorului (rol CargoTrack vs. MDP).",
+      "mfaReset": "Autentificator resetat. Utilizatorul configurează unul nou la următoarea autentificare.",
+      "tooOften": "Un link a fost trimis acum câteva momente; încearcă din nou peste 5 minute."
+    },
+    "invite": {
+      "title": "Invită utilizator",
+      "subtitle": "Rolurile privilegiate (Super Admin, Approver, Security) necesită aprobarea unei a doua persoane",
+      "fullName": "Nume complet",
+      "email": "E-mail",
+      "organisation": "Organizație",
+      "role": "Rol",
+      "privilegedNote": "Rolul este privilegiat: invitația se trimite doar după ce o a doua persoană o aprobă în Control → Aprobări four-eyes.",
+      "send": "Trimite invitația",
+      "sendForApproval": "Trimite spre aprobare",
+      "errors": {
+        "nameRequired": "Numele este obligatoriu",
+        "nameTooLong": "Maximum 255 de caractere",
+        "emailRequired": "E-mailul este obligatoriu",
+        "emailFormat": "Este necesar un e-mail valid",
+        "roleRequired": "Rolul este obligatoriu",
+        "duplicate": "Există deja un utilizator cu acest e-mail",
+        "server": "Invitația nu a putut fi trimisă. Încearcă din nou.",
+        "roleScope": "Rolul nu se potrivește cu organizația aleasă.",
+        "roleForbidden": "Nu poți acorda un rol cu drepturi pe care nu le ai tu."
+      },
+      "subtitleMdp": "Persoana invitată primește un e-mail pentru a-și seta parola"
+    },
+    "roles": {
+      "title": "Roluri",
+      "subtitle": "Roluri CargoTrack (stânga) și roluri MDP (dreapta)",
+      "loadError": "Catalogul de roluri nu a putut fi încărcat.",
+      "subtitleMdp": "Rolurile pe care le poți atribui utilizatorilor tăi"
+    },
+    "roleDescription": {
+      "PLATFORM_ADMIN": "Tot, inclusiv utilizatorii și acțiunile de platformă",
+      "PLATFORM_APPROVER": "A doua persoană pentru aprobările four-eyes",
+      "PLATFORM_NOC": "Flux live, opriri, tichete MDP, amenzi și reclamații până la Rezolvat",
+      "PLATFORM_REGISTRY": "Vehicule, OBU-uri, propuneri de radiere",
+      "PLATFORM_SECURITY": "Tuneluri, IP allowlist, chei, carantină",
+      "PLATFORM_AUDITOR": "Acces doar în citire la tot, probe",
+      "PLATFORM_FINANCE": "Decontare, limite, facturi; reclamații de la Rezolvat (rambursare)",
+      "MDP_ADMIN": "Tot pentru MDP, inclusiv utilizatorii și cheile API",
+      "MDP_FINANCE": "Poziție financiară, facturi și exporturi, tichete financiare; citește clienții și vehiculele",
+      "MDP_USER": "Clienți, vehicule, taxe și tichete (fără financiar, fără setări)"
+    },
+    "pendingRole": "Așteaptă aprobare: {{role}}",
+    "mfaMethod": {
+      "totp": "aplicație"
+    },
+    "csv": {
+      "export": "CSV",
+      "exportAria": "Exportă utilizatorii în CSV",
+      "disabledLoading": "Se încarcă lista – exportul nu e disponibil încă",
+      "disabledEmpty": "Nu există utilizatori de exportat",
+      "failed": "Exportul CSV a eșuat. Încearcă din nou."
+    },
+    "kpi": {
+      "title": "KPI-uri (ultimele {{days}} zile) — roluri CargoTrack",
+      "subtitle": "calculate din jurnalul de audit; afișate doar pentru rolurile proprii CargoTrack — nu setăm KPI-uri pentru personalul unui MDP",
+      "filter": "Caută după nume",
+      "exportAria": "Exportă KPI-urile în CSV",
+      "loadError": "KPI-urile nu au putut fi încărcate.",
+      "empty": "Nu există utilizatori CargoTrack.",
+      "noMatch": "Niciun utilizator nu corespunde filtrului.",
+      "unavailable": "Indisponibil încă: modulul care îl produce nu este construit",
+      "col": {
+        "user": "Utilizator",
+        "metric1": "Indicator 1",
+        "metric2": "Indicator 2",
+        "value1": "Valoare 1",
+        "value2": "Valoare 2"
+      },
+      "metric": {
+        "four_eyes_requests": "Cereri four-eyes inițiate",
+        "users_invited": "Utilizatori invitați",
+        "four_eyes_decisions": "Decizii four-eyes luate",
+        "approved": "Aprobate",
+        "users_blocked": "Utilizatori blocați",
+        "actions_logged": "Acțiuni înregistrate",
+        "tickets_taken": "Tichete preluate",
+        "registry_actions": "Acțiuni registru (stare OBU, radiere)",
+        "limits_fines_contracts": "Limite, amenzi și contracte tratate",
+        "evidence_packages": "Pachete de dovezi generate"
+      }
+    }
+  },
+  "Notifications": {
+    "title": "Notificări",
+    "markAll": "Marchează toate ca citite",
+    "empty": "Nicio notificare.",
+    "kind": {
+      "ticket_reply": "CargoTrack a răspuns la tichetul TK-{{number}}.",
+      "ticket_status": "Tichetul TK-{{number}} este acum: {{status}}.",
+      "ticket_taken": "CargoTrack a preluat tichetul TK-{{number}}.",
+      "fine_created": "Amendă nouă FN-{{number}} pentru {{plate}}: {{amount}} RON.",
+      "claim_opened": "S-a deschis reclamația CLM-{{number}} (amenda FN-{{fine_number}}).",
+      "claim_updated": "Reclamația CLM-{{number}} a trecut la: {{status}}.",
+      "vehicle_error": "Vehiculul {{plate}}: {{reason}}",
+      "mdp_created": "{{name}} a fost creat din onboarding.",
+      "positions_alert": "{{outcome}} ({{plate}})",
+      "api_key_revoked": "Cheia „{{name}}” a fost revocată de CargoTrack.",
+      "vehicle_registering": "Vehiculul {{plate}} a fost trimis spre înregistrare (OBU {{obu_no}}).",
+      "vehicle_active": "Vehiculul {{plate}} este înregistrat și activ (OBU {{obu_no}}).",
+      "ip_added": "CargoTrack a permis IP-ul {{cidr}}.",
+      "ip_removed": "CargoTrack a eliminat IP-ul {{cidr}}.",
+      "transmission_stopped": "CargoTrack ți-a oprit transmisia ({{mode}}).",
+      "transmission_resumed": "Transmisia ta rulează din nou.",
+      "positions_alert_rule": "{{outcome}} – regula {{rule_code}} ({{plate}})"
+    },
+    "ticketStatus": {
+      "NEW": "Nou",
+      "IN_PROGRESS": "În lucru",
+      "AWAITING_MDP": "Așteaptă răspunsul tău",
+      "RESOLVED": "Rezolvat",
+      "CLOSED": "Închis"
+    },
+    "claimStage": {
+      "OPEN": "Deschisă",
+      "EVIDENCE": "Dovezi",
+      "SUBMITTED": "Depusă",
+      "RESOLVED": "Rezolvată",
+      "REGULARIZED": "Regularizată",
+      "CLOSED": "Închisă"
+    },
+    "outcome": {
+      "holding": "Pozițiile tale sunt în așteptare (hold)",
+      "sales_partner_quarantined": "Pozițiile tale sunt în carantină",
+      "sales_partner_dropped": "Pozițiile tale sunt respinse",
+      "vehicles_suspended": "Vehiculul este suspendat",
+      "declaration_rejected": "O declarație a fost respinsă",
+      "declaration_send_failed": "O declarație nu a putut fi trimisă",
+      "declaration_timed_out": "O declarație nu a primit răspuns la timp",
+      "positions_not_chronological": "Pozițiile nu erau în ordine cronologică",
+      "invalid_position_values": "Poziții cu valori invalide",
+      "position_rejected": "O poziție a fost respinsă",
+      "position_outside_romania": "Poziții în afara României",
+      "position_warning": "O poziție a fost păstrată cu avertisment",
+      "position_redundant": "O poziție GNSS slabă a fost eliminată",
+      "ip_not_allowed": "O cerere a venit de la o adresă nepermisă",
+      "client_certificate_invalid": "O cerere nu avea un certificat client valid",
+      "sales_partner_suspended": "Pozițiile dvs. sunt refuzate: suspendat",
+      "rate_limited": "Pachetele peste limita de debit au fost refuzate",
+      "declaration_send_retrying": "O declarație este retrimisă",
+      "declaration_poll_retrying": "Un verdict este citit din nou",
+      "declaration_held": "Declarațiile sunt reținute de oprirea generală",
+      "declaration_dropped": "Declarațiile din coadă au fost eliminate"
+    }
+  },
+  "Flow": {
+    "period": {
+      "label": "Perioadă",
+      "today": "Azi",
+      "24h": "Ultimele 24 h",
+      "7d": "Ultimele 7 zile"
+    },
+    "mdp": "MDP",
+    "allMdps": "Toate MDP-urile",
+    "note": {
+      "today": "Numărătorile acoperă ziua de azi de la 00:00 (ora României).",
+      "24h": "Cifrele acoperă ultimele 24 h.",
+      "7d": "Cifrele acoperă ultimele 7 zile, pe zile."
+    },
+    "loadError": "Fluxul nu a putut fi încărcat.",
+    "empty": "Nimic în această perioadă.",
+    "unknownKey": "Cheie API necunoscută",
+    "byMdp": "Ingestie pe MDP",
+    "unit": {
+      "positions": "poziții",
+      "declarations": "declarații",
+      "km": "km valizi"
+    },
+    "col": {
+      "outcome": "Rezultat",
+      "what": "Ce înseamnă",
+      "fix": "Cum se rezolvă",
+      "count": "Număr",
+      "mdp": "MDP",
+      "received": "Poziții primite",
+      "refused": "Refuzate la intrare",
+      "rule": "Regulă",
+      "effect": "Efect",
+      "positions": "Poziții",
+      "declarations": "Declarații",
+      "vehicles": "Vehicule afectate",
+      "freshness": "Prospețime p50 / p95"
+    },
+    "step": {
+      "INGEST": {
+        "label": "Ingestie",
+        "sub": "tunel mTLS + IP-uri permise",
+        "stopped": "refuzate la intrare",
+        "title": "Ingestie securizată",
+        "hint": "Fiecare MDP intră doar prin tunelul lui, cu certificat de client și IP permis",
+        "attention": "necesită atenție"
+      },
+      "VALIDATION": {
+        "label": "Validare",
+        "sub": "merg mai departe doar datele valide",
+        "stopped": "respinse",
+        "title": "De ce au fost respinse pozițiile",
+        "hint": "Datele brute se păstrează; la CNAIR ajunge doar ce a trecut validarea",
+        "attention": "păstrate cu avertisment"
+      },
+      "TRANSMISSION": {
+        "label": "Transmisie",
+        "sub": "POST declarații → STRR",
+        "stopped": "netrimise",
+        "title": "Declarații trimise la STRR",
+        "hint": "Declarații construite din pozițiile valide, trimise sistemului de taxare CNAIR",
+        "attention": "reținute, reîncercate sau doar validate"
+      },
+      "CNAIR": {
+        "label": "Răspuns CNAIR",
+        "sub": "AckAdu 2 / 3 / 4",
+        "stopped": "respinse / fără verdict",
+        "title": "Verdicte CNAIR",
+        "hint": "Răspunsurile la declarații",
+        "attention": "necesită atenție"
+      },
+      "FINANCE": {
+        "label": "Financiar",
+        "sub": "km valizi → taxă estimată",
+        "stopped": "",
+        "attention": "",
+        "title": "De la km valizi la bani",
+        "hint": "CNAIR calculează taxa; aceasta este doar estimarea noastră pentru reconciliere"
+      }
+    },
+    "outcome": {
+      "received": {
+        "what": "Pachet acceptat la intrare",
+        "fix": "—",
+        "effect": "merge la validare"
+      },
+      "holding": {
+        "what": "Refuzat: transmisia MDP-ului este suspendată (hold)",
+        "fix": "Reia transmisia din Control",
+        "effect": "refuzat la intrare"
+      },
+      "invalid_api_key": {
+        "what": "Cheie API necunoscută sau revocată",
+        "fix": "Folosește o cheie API validă (Access & tunnels)",
+        "effect": "refuzat la intrare"
+      },
+      "invalid_request": {
+        "what": "Corp ilizibil sau invalid",
+        "fix": "Trimite pachetul în formatul documentat",
+        "effect": "refuzat la intrare"
+      },
+      "sales_partner_quarantined": {
+        "what": "MDP în carantină",
+        "fix": "Ridică carantina din Control",
+        "effect": "refuzat la intrare"
+      },
+      "sales_partner_dropped": {
+        "what": "Transmisia MDP-ului e oprită (drop)",
+        "fix": "Reia transmisia din Control",
+        "effect": "refuzat la intrare"
+      },
+      "vehicles_suspended": {
+        "what": "Vehicul suspendat în TollRo",
+        "fix": "Rezolvă problema de registru a vehiculului",
+        "effect": "refuzat pentru vehicul"
+      },
+      "positions_out_of_order": {
+        "what": "Poziții mai vechi decât ultima primită",
+        "fix": "Trimite pozițiile în ordinea timpului",
+        "effect": "refuzat la intrare"
+      },
+      "event_bus_unavailable": {
+        "what": "Hub-ul nu a putut pune pachetul în coadă",
+        "fix": "Retrimite mai târziu; nu se păstrează",
+        "effect": "refuzat; MDP-ul retrimite"
+      },
+      "validated": {
+        "what": "Poziții care au trecut validarea",
+        "fix": "—",
+        "effect": "trimis mai departe la CNAIR"
+      },
+      "positions_not_chronological": {
+        "what": "Poziții care nu sunt în ordine cronologică",
+        "fix": "Ordonează pozițiile după timp",
+        "effect": "respins, netrimis la CNAIR"
+      },
+      "invalid_position_values": {
+        "what": "Valori invalide (coordonate, viteză, timp)",
+        "fix": "Verifică datele GNSS ale dispozitivului",
+        "effect": "respins, netrimis la CNAIR"
+      },
+      "position_outside_romania": {
+        "what": "Poziție în afara României",
+        "fix": "Se taxează doar pozițiile din România",
+        "effect": "respins, netrimis la CNAIR"
+      },
+      "declaration_sent": {
+        "what": "Declarație trimisă la STRR",
+        "fix": "—",
+        "effect": "așteaptă verdictul CNAIR"
+      },
+      "declaration_send_failed": {
+        "what": "Declarația nu a putut fi trimisă la STRR",
+        "fix": "Se reîncearcă automat; verifică STRR",
+        "effect": "se reîncearcă cu pauze"
+      },
+      "declaration_accepted": {
+        "what": "Declarație acceptată de CNAIR (AckAdu 2)",
+        "fix": "—",
+        "effect": "taxat de CNAIR"
+      },
+      "declaration_rejected": {
+        "what": "Declarație respinsă de CNAIR (AckAdu 3 / 4)",
+        "fix": "Verifică codul 10xxx în Traceability",
+        "effect": "netaxat; cere corectură"
+      },
+      "declaration_timed_out": {
+        "what": "Fără verdict CNAIR la timp",
+        "fix": "Escaladează la CNAIR",
+        "effect": "interogat; escaladat după 60 min"
+      },
+      "sales_partner_suspended": {
+        "what": "MDP suspendat (etapa sa)",
+        "fix": "Schimbați etapa MDP-ului",
+        "effect": "refuzat la intrare"
+      },
+      "ip_not_allowed": {
+        "what": "Adresă în afara listei de IP-uri a MDP-ului",
+        "fix": "Adăugați IP-ul în Acces și tuneluri (patru ochi)",
+        "effect": "refuzat la intrare (403)"
+      },
+      "client_certificate_invalid": {
+        "what": "Certificat client lipsă, necunoscut, expirat sau revocat",
+        "fix": "Emiteți un certificat în Acces și tuneluri",
+        "effect": "refuzat la intrare (403)"
+      },
+      "rate_limited": {
+        "what": "Peste limita de debit a MDP-ului",
+        "fix": "Trimiteți mai rar sau măriți limita pe pagina MDP-ului",
+        "effect": "refuzat (429), retrimis mai târziu"
+      },
+      "position_rejected": {
+        "what": "Poziție respinsă de o regulă de validare",
+        "fix": "Vedeți regula mai jos",
+        "effect": "respinsă, netrimisă la CNAIR"
+      },
+      "position_redundant": {
+        "what": "Poziție GNSS slabă lângă una bună",
+        "fix": "Îmbunătățiți recepția GNSS a dispozitivului",
+        "effect": "eliminată (se păstrează cea bună)"
+      },
+      "position_warning": {
+        "what": "Poziție păstrată cu avertisment de regulă",
+        "fix": "Vedeți regula mai jos",
+        "effect": "păstrată, trimisă la CNAIR"
+      },
+      "validated_only": {
+        "what": "Doar validat: MDP-ul nu este încă în producție",
+        "fix": "Finalizați onboarding-ul (producție limitată)",
+        "effect": "stocat și evaluat, netrimis la CNAIR"
+      },
+      "declaration_send_retrying": {
+        "what": "STRR nu acceptă încă declarația",
+        "fix": "Reîncercat automat; verificați STRR",
+        "effect": "reîncercat cu așteptare"
+      },
+      "declaration_poll_retrying": {
+        "what": "Verdictul CNAIR nu poate fi citit încă",
+        "fix": "Reîncercat automat; verificați STRR",
+        "effect": "interogat din nou"
+      },
+      "declaration_held": {
+        "what": "Reținută de oprirea generală",
+        "fix": "Reluați comutatorul general în Control (patru ochi)",
+        "effect": "așteaptă; trimisă în ordine la reluare"
+      },
+      "declaration_dropped": {
+        "what": "Eliminată de oprirea MDP-ului",
+        "fix": "Reluați MDP-ul în Control (patru ochi)",
+        "effect": "netrimisă la CNAIR"
+      }
+    },
+    "rules": {
+      "title": "Reguli de validare",
+      "subtitle": "De ce sunt respinse pozițiile, ce face Hub-ul și cum se rezolvă",
+      "loadError": "Regulile nu au putut fi încărcate.",
+      "empty": "Nicio regulă.",
+      "col": {
+        "code": "Regulă",
+        "meaning": "Semnificație",
+        "effect": "Efect",
+        "fix": "Cum se rezolvă",
+        "cnair": "Cod CNAIR",
+        "parameters": "Parametri"
+      },
+      "effect": {
+        "WARNING": "Avertisment",
+        "REJECTED": "Respinsă",
+        "QUARANTINE": "Carantină"
+      },
+      "version": "reguli v{{version}}",
+      "disabled": "Dezactivată",
+      "versions": "Versiuni publicate",
+      "inEffect": "în vigoare",
+      "effectiveFrom": "de la",
+      "change": {
+        "open": "Modifică",
+        "title": "Modifică regula {{code}} (patru ochi)",
+        "hint": "O a doua persoană o aprobă în Control; apoi se aplică drept următoarea versiune a regulilor, la scurt timp.",
+        "enabled": "Regula se aplică",
+        "fixed": "Această regulă nu poate fi dezactivată",
+        "submit": "Trimite la aprobare",
+        "sent": "Trimis la aprobare.",
+        "conflict": "Nu s-ar schimba nimic sau altă modificare a regulilor așteaptă aprobarea.",
+        "invalid": "Această modificare nu este permisă pentru regulă (sau o valoare nu este validă)."
+      }
+    },
+    "unavailable": "Serviciul de poziții nu este conectat: fluxul nu numără nimic.",
+    "finance": {
+      "declarations": "Declarații valide (AckAdu 2)",
+      "km": "Km valizi",
+      "estimate": "Taxă estimată",
+      "estimateTip": "Tarifele oficiale ale categoriilor și normelor EURO ale vehiculelor: de la tariful drumului național la cel de autostradă (hub-ul nu cunoaște tronsoanele). Valorile finale vin din extrasul CNAIR.",
+      "unknownKm": "km fără tarif cunoscut (EEV, vehicul necunoscut)",
+      "withoutKm": "Declarații fără km măsurați",
+      "note": "Km valizi se numără pe zilele întregi ale perioadei (ora României); sunt o estimare din poziții."
+    },
+    "codes": {
+      "ack": "Verdicte pe AckAdu",
+      "issues": "Coduri 10xxx primite",
+      "none": "Niciun cod.",
+      "declarations": "{{n}} declarații"
+    },
+    "code": {
+      "2": "validă",
+      "3": "invalidă",
+      "4": "respinsă",
+      "10102": "Marcaj de timp în viitor",
+      "10104": "Raportare întârziată",
+      "10105": "Contor necrescător",
+      "10202": "Zonă tampon",
+      "10300": "Viteză peste 200 km/h",
+      "10301": "Viteză inconsecventă",
+      "10400": "OBU necunoscut în registru",
+      "10401": "OBU suspendat",
+      "10402": "OBU inactiv",
+      "10405": "OBU pe mai multe vehicule",
+      "10500": "Negăsit în evidențe",
+      "10501": "Categoria diferă de evidențe",
+      "10502": "Norma de poluare diferă de evidențe",
+      "10503": "Categorie invalidă",
+      "10600": "Mai puțin de 4 sateliți"
+    },
+    "declarationsLink": "Fiecare declarație, cu starea și AckAdu"
+  },
+  "Search": {
+    "label": "Căutare",
+    "trigger": "Caută sau comandă…",
+    "shortcut": "Ctrl K",
+    "placeholder": "Număr, VIN, obuNo, APDU, claim, pagină…",
+    "empty": "Niciun rezultat.",
+    "searching": "Se caută…",
+    "kind": {
+      "PAGE": "Mergi la",
+      "WARNING": "Avertizare",
+      "VEHICLE": "Vehicul",
+      "DECLARATION": "Declarație",
+      "FINE": "Amendă",
+      "CLAIM": "Claim",
+      "MDP": "MDP"
+    }
+  },
+  "Tickets": {
+    "fine": {
+      "vehicle": "Vehicul",
+      "occurredAt": "Data",
+      "place": "Locul",
+      "amount": "Suma",
+      "notice": "Nr. proces-verbal",
+      "document": "Document",
+      "title": "Amendă raportată"
+    },
+    "noMessages": "Încă nu sunt mesaje."
+  },
+  "Declarations": {
+    "window": {
+      "label": "Interval",
+      "1h": "Ultima oră",
+      "24h": "Ultimele 24 h",
+      "3d": "Ultimele 3 zile",
+      "7d": "Ultimele 7 zile"
+    },
+    "allMdps": "Toate MDP-urile",
+    "allStatuses": "Toate",
+    "note": "După ora primei poziții; păstrate 35 de zile.",
+    "refresh": "Reîmprospătează",
+    "empty": "Nicio declarație în acest interval.",
+    "loadError": "Declarațiile nu au putut fi încărcate.",
+    "unavailable": "Serviciul de poziții nu este disponibil; încercați mai târziu.",
+    "status": {
+      "sent": "Trimisă",
+      "accepted": "Acceptată",
+      "rejected": "Respinsă",
+      "dropped": "Eliminată"
+    },
+    "col": {
+      "apdu": "APDU",
+      "plate": "Vehicul",
+      "mdp": "MDP",
+      "status": "Stare",
+      "ack": "AckAdu",
+      "positions": "Poziții",
+      "km": "Km valizi",
+      "first": "Prima poziție",
+      "sent": "Trimisă"
+    },
+    "detail": {
+      "title": "Declarația",
+      "loadError": "Declarația nu a putut fi încărcată.",
+      "positions": "Poziții",
+      "sent": "Trimisă la STRR",
+      "attempts": "{{n}} încercări",
+      "received": "Primită de CNAIR",
+      "verdict": "Verdict CNAIR",
+      "polls": "{{n}} interogări de stare",
+      "error": "Eroare",
+      "sha": "SHA-256 al plicului semnat",
+      "issues": "Coduri 10xxx",
+      "position": "poziția {{n}}",
+      "steps": "Pași",
+      "noSteps": "Niciun pas înregistrat (păstrați 30 de zile).",
+      "packages": "Din {{n}} pachete de poziții.",
+      "traceability": "Deschide în Trasabilitate"
+    }
+  },
+  "mdp": {
+    "Mdp": {
+      "clients": {
+        "add": "+ Adaugă client",
+        "filter": "Filtrează după nume, cod fiscal, țară",
+        "count": "{{n}} clienți",
+        "showRemoved": "Arată eliminații",
+        "loadError": "Clienții nu au putut fi încărcați.",
+        "empty": "Nu ai încă niciun client. Adaugă primul client.",
+        "noMatch": "Niciun client nu corespunde filtrului.",
+        "back": "toți clienții",
+        "notFound": "Clientul nu există sau nu ai acces la el.",
+        "details": "Date client",
+        "since": "Client din",
+        "mdp": "MDP",
+        "col": {
+          "name": "Client",
+          "country": "Țară",
+          "taxId": "Cod fiscal",
+          "vehicles": "Vehicule",
+          "errors": "Cu erori",
+          "actions": "Acțiuni",
+          "active": "Active",
+          "registering": "În înregistrare",
+          "status": "Stare"
+        },
+        "form": {
+          "title": "Adaugă client",
+          "name": "Nume",
+          "country": "Țara",
+          "taxId": "Cod fiscal (cu prefixul țării)",
+          "taxIdHint": "ex. RO18273641",
+          "eu": "Uniunea Europeană",
+          "otherEurope": "Alte țări europene",
+          "save": "Salvează clientul",
+          "errors": {
+            "nameRequired": "Numele este obligatoriu",
+            "nameTooLong": "Maximum 200 de caractere",
+            "countryRequired": "Alege țara",
+            "taxIdRequired": "Codul fiscal este obligatoriu",
+            "taxIdFormat": "Format: prefixul țării + cod, ex. RO18273641",
+            "duplicate": "Există deja un client cu acest cod fiscal.",
+            "server": "Clientul nu a putut fi salvat. Încearcă din nou.",
+            "tooMany": "Prea multe cereri. Așteaptă puțin și încearcă din nou.",
+            "invalidField": "Un câmp nu a fost acceptat. Verifică câmpul marcat.",
+            "checkField": "Verifică acest câmp.",
+            "phoneTooLong": "Maximum 50 de caractere"
+          },
+          "titleEdit": "Editează clientul",
+          "phone": "Telefon",
+          "phoneHint": "ex. +40721234567"
+        },
+        "edit": "Editează",
+        "requestSent": "Cererea a fost trimisă: clientul {{name}} apare în listă într-un moment.",
+        "changeSent": "Modificarea a fost trimisă: clientul {{name}} se actualizează într-un moment.",
+        "registeringHint": "include cele în validare",
+        "vehiclesWithErrors": "Vehicule cu erori",
+        "delete": {
+          "action": "Șterge",
+          "title": "Șterge clientul",
+          "question": "Ștergi clientul {{name}}?",
+          "warning": "Clientul dispare din lista ta. Codul fiscal poate fi adăugat din nou mai târziu.",
+          "confirm": "Șterge clientul",
+          "sent": "Cererea a fost trimisă: clientul {{name}} se șterge într-un moment.",
+          "hasVehicles": "Radiază mai întâi toate vehiculele acestui client.",
+          "errors": {
+            "conflict": "Clientul are încă vehicule care nu sunt radiate."
+          },
+          "reason": "Motiv",
+          "reasonHint": "Obligatoriu; se păstrează în jurnal."
+        },
+        "vehiclesTitle": "Vehiculele clientului",
+        "vehiclesSub": "click pe un vehicul pentru taxe și traseu; Edit și Documente sunt pe fiecare rând",
+        "addVehicle": "+ Adaugă vehicul",
+        "noVehicles": "Clientul nu are încă vehicule.",
+        "loadOneError": "Clientul nu a putut fi încărcat.",
+        "countOne": "{{n}} client",
+        "status": {
+          "ACTIVE": "Activ",
+          "INACTIVE": "Inactiv"
+        },
+        "phone": "Telefon"
+      },
+      "vehicles": {
+        "title": "Vehicule",
+        "count": "{{n}} vehicule",
+        "filter": "Filtrează după număr, VIN, număr OBU",
+        "loadError": "Vehiculele nu au putut fi încărcate.",
+        "empty": "Nu ai încă niciun vehicul.",
+        "noMatch": "Niciun vehicul nu corespunde filtrului.",
+        "col": {
+          "plate": "Număr",
+          "country": "Țară",
+          "vin": "VIN",
+          "client": "Client",
+          "category": "Categorie",
+          "euro": "Normă EURO",
+          "obu": "OBU",
+          "status": "Stare",
+          "actions": "Acțiuni",
+          "obuNo": "obuNo",
+          "obuModel": "Model OBU",
+          "vehicleStatus": "Stare vehicul",
+          "transmission": "Transmisie",
+          "lastCode": "Ultimul cod",
+          "standard": "Standard",
+          "documents": "Documente",
+          "lastPosition": "Ultima poziție"
+        },
+        "status": {
+          "VALIDATING": "În validare",
+          "REGISTERING": "În înregistrare",
+          "ACTIVE": "Activ",
+          "ERROR": "Eroare",
+          "SUSPENDED": "Suspendat",
+          "DEREGISTERED": "Șters",
+          "DUPLICATE": "Duplicat",
+          "INACTIVE": "Inactiv"
+        },
+        "category": {
+          "I": "I · 3,5–7,5 t",
+          "II": "II · 7,5–12 t",
+          "III": "III · ≥ 12 t"
+        },
+        "obuStatus": {
+          "ACTIVE": "Activ",
+          "INACTIVE": "Inactiv"
+        },
+        "tab": {
+          "all": "Toate",
+          "active": "Active",
+          "inProgress": "În curs",
+          "error": "Erori",
+          "suspended": "Suspendate",
+          "deregistered": "Deregistrate"
+        },
+        "edit": "Editează",
+        "requestSent": "Am preluat cererea de înregistrare a vehiculului. Îl vezi în listă și urmărești acolo statusul înregistrării la TollRo.",
+        "changeSent": "Modificarea a fost trimisă. Apare în listă în scurt timp.",
+        "form": {
+          "addTitle": "Adaugă vehicul",
+          "editTitle": "Editează vehiculul",
+          "lockedHint": "Numărul, VIN-ul și țara nu se pot modifica.",
+          "sectionVehicle": "Vehicul",
+          "sectionCertificate": "Certificat de înmatriculare",
+          "sectionObu": "Unitate de bord (OBU)",
+          "vinHint": "17 caractere, fără I, O și Q",
+          "mass": "Masa (kg)",
+          "certificate": "Seria certificatului",
+          "obuNo": "Număr OBU",
+          "obuModel": "Model OBU",
+          "obuValidUntil": "OBU valabil până la",
+          "reason": "Motivul modificării",
+          "send": "Trimite înregistrarea",
+          "saveChanges": "Trimite modificările",
+          "errors": {
+            "clientRequired": "Alege clientul",
+            "plateRequired": "Numărul este obligatoriu",
+            "plateFormat": "3–20 de litere și cifre (spațiile și cratimele se elimină)",
+            "countryRequired": "Alege țara",
+            "vinRequired": "VIN-ul este obligatoriu",
+            "vinFormat": "17 caractere, litere și cifre, fără I, O și Q",
+            "massRequired": "Masa este obligatorie",
+            "massRange": "Între 3500 și 100000 kg",
+            "categoryMass": "Categoria nu corespunde masei",
+            "certificateRequired": "Seria certificatului este obligatorie",
+            "obuNoRequired": "Numărul OBU este obligatoriu.",
+            "validityPast": "Data de valabilitate este în trecut",
+            "reasonRequired": "Motivul este obligatoriu (cel puțin o literă)",
+            "reasonTooLong": "Maximum 500 de caractere",
+            "tooLong": "Prea lung",
+            "nothingChanged": "Nu s-a modificat nimic",
+            "duplicate": "Există deja un vehicul cu acest VIN sau număr OBU.",
+            "conflictEdit": "Vehiculul nu poate fi editat: este deregistrat sau numărul OBU aparține altui vehicul.",
+            "invalid": "Unele câmpuri nu sunt valide.",
+            "busUnavailable": "Cererea nu a putut fi trimisă acum. Încearcă din nou.",
+            "server": "Ceva nu a mers. Încearcă din nou.",
+            "categoryRequired": "Alege categoria de taxare",
+            "euroRequired": "Alege norma de emisii",
+            "axlesRange": "Între 1 și 20",
+            "certificateNotSaved": "Vehiculul a fost înregistrat, dar certificatul de înmatriculare nu a fost salvat. Salvează din nou pentru a reîncerca încărcarea.",
+            "obuPrefix": "Numărul OBU trebuie să înceapă cu prefixul OBU al MDP-ului (sau MDP-ul nu are încă prefix: contactați CargoTrack)."
+          },
+          "obuNoHint": "Începe cu prefixul OBU al MDP-ului (primele 4 cifre, setat de CargoTrack).",
+          "addTitleFor": "Adaugă vehicul: {{name}}",
+          "subtitle": "datele necesare pentru înregistrarea vehiculului în TollRo",
+          "warning": "Numărul, VIN-ul și țara nu se mai pot corecta după înregistrare: o greșeală înseamnă ștergerea și reînregistrarea vehiculului.",
+          "foreignHint": "Vehicul străin: datele nu se verifică în registrele naționale, deci certificatul de înmatriculare este esențial.",
+          "nationalHint": "Vehicul românesc: datele se verifică automat în registrele naționale.",
+          "euroHint": "Se ia din certificatul de înmatriculare; dacă lipsește, se aplică tariful cel mai mare (EURO III–0).",
+          "chooseClient": "Alege clientul",
+          "sectionConfirm": "Document și confirmare",
+          "certificateFile": "Certificat de înmatriculare (PDF / imagine)",
+          "confirm": "Confirm că datele corespund certificatului de înmatriculare",
+          "missing": "Lipsă sau invalid: {{n}}",
+          "sectionRequired": "Obligatorii",
+          "plateLabel": "Număr de înmatriculare *",
+          "countryLabel": "Țara de înmatriculare *",
+          "vinLabel": "VIN * (17 caractere, fără I, O, Q)",
+          "externalId": "ID extern",
+          "externalIdLabel": "ID extern (identificator OBU)",
+          "categoryLabel": "Categorie de taxare * (după masa maximă)",
+          "euroLabel": "Norma de emisii (EURO) *",
+          "choose": "— alege —",
+          "additional": "Date suplimentare (opțional)",
+          "massLabel": "Masa maximă autorizată (kg)",
+          "axlesLabel": "Număr de axe",
+          "sendToTollro": "Trimite la TollRo"
+        },
+        "deregister": {
+          "action": "Deregistrează",
+          "obuActive": "OBU trebuie să fie inactiv înainte de deregistrarea vehiculului",
+          "title": "Deregistrează vehiculul",
+          "question": "Deregistrezi {{plate}}?",
+          "warning": "Vehiculul este șters din TollRo și rămâne în listă ca deregistrat. Acțiunea nu poate fi anulată.",
+          "confirm": "Deregistrează",
+          "sent": "Deregistrarea vehiculului {{plate}} a fost trimisă. Vehiculul apare deregistrat în scurt timp.",
+          "errors": {
+            "conflict": "Vehiculul este deja deregistrat sau OBU nu este inactiv."
+          }
+        },
+        "page": {
+          "back": "toate vehiculele",
+          "notFound": "Vehiculul nu există sau nu ai acces la el.",
+          "registration": "Date de înmatriculare",
+          "tollroId": "vehicleId (TollRo)",
+          "registered": "Înregistrat în hub",
+          "updated": "Ultima modificare",
+          "tabs": {
+            "details": "Detalii",
+            "documents": "Documente",
+            "route": "Taxe și traseu",
+            "edit": "Editare",
+            "documentsShort": "Documente"
+          },
+          "backToClient": "înapoi la {{name}}",
+          "openTicket": "Deschide tichet",
+          "summary": "{{client}} · obuNo {{obu}} · vehicleId {{id}} · {{category}} · {{euro}}",
+          "obuChip": "OBU {{status}}",
+          "tollCategory": "Categorie de taxare",
+          "emission": "Norma de emisii",
+          "maxMass": "Masă maximă",
+          "axlesSeats": "Axe / locuri",
+          "makeColour": "Marcă / culoare",
+          "obuModel": "Model OBU",
+          "obuValidity": "Valabilitate OBU",
+          "registeredTollro": "Înregistrat în TollRo",
+          "lastChange": "Ultima modificare",
+          "obuHistory": "Istoric OBU"
+        },
+        "documents": {
+          "title": "Documente",
+          "sub": "Documentele care susțin datele vehiculului, de ex. certificatul de înmatriculare.",
+          "loadError": "Documentele nu au putut fi încărcate.",
+          "empty": "Niciun document încărcat.",
+          "download": "Descarcă",
+          "uploadTitle": "Încarcă document",
+          "upload": "Încarcă",
+          "sent": "Documentul {{name}} a fost trimis. Apare în listă într-un moment.",
+          "col": {
+            "type": "Tip",
+            "file": "Fișier",
+            "uploaded": "Încărcat",
+            "by": "De",
+            "download": "Descarcă"
+          },
+          "type": {
+            "REGISTRATION_CERTIFICATE": "Certificat de înmatriculare",
+            "CONFORMITY_CERTIFICATE": "Certificat de conformitate (norma Euro)",
+            "LEASING_CONTRACT": "Contract de leasing / închiriere",
+            "OTHER": "Altele"
+          },
+          "errors": {
+            "tooLarge": "Fișierul este prea mare.",
+            "unsupported": "Se acceptă doar fișiere PDF sau imagini.",
+            "empty": "Fișierul este gol sau invalid.",
+            "lost": "Fișierul nu mai este în stocare. Contactează CargoTrack.",
+            "download": "Fișierul nu a putut fi descărcat. Încearcă din nou."
+          },
+          "chooseFile": "Alege fișier",
+          "noFile": "Niciun fișier ales",
+          "typeLabel": "Tip document",
+          "fileLabel": "Fișier (PDF / imagine)",
+          "uploadSub": "documentele susțin categoria și norma; vehiculele străine nu se verifică în registrele naționale"
+        },
+        "hub": {
+          "sent": "Modificarea a fost trimisă.",
+          "conflict": "Nu mai e posibil: vehiculul s-a schimbat sau o cerere e în așteptare.",
+          "ACTIVE": {
+            "action": "Activează",
+            "title": "Activează {{plate}}",
+            "text": "Reia taxarea pentru acest vehicul: Hub-ul procesează și trimite din nou datele."
+          },
+          "SUSPENDED": {
+            "action": "Suspendă",
+            "title": "Suspendă {{plate}}",
+            "text": "Oprește temporar taxarea pentru acest vehicul și trece OBU-ul în inactiv; declarațiile primesc un cod de respingere până la reactivare. Un vehicul suspendat poate fi șters."
+          },
+          "delete": {
+            "action": "Șterge",
+            "title": "Șterge {{plate}}",
+            "text": "O a doua persoană trebuie să aprobe; apoi vehiculul se șterge din TollRo.",
+            "sent": "Trimis spre aprobare.",
+            "needs": "Suspendă mai întâi vehiculul (OBU-ul devine inactiv). Dacă înregistrarea nu a ajuns la TollRo, îl poți șterge după o zi."
+          }
+        },
+        "categoryLong": {
+          "I": "I: masă maximă autorizată peste 3,5 t și până la 7,5 t",
+          "II": "II: masă maximă autorizată peste 7,5 t și sub 12 t",
+          "III": "III: masă maximă autorizată de 12 t sau mai mult (inclusiv cap tractor cu semiremorcă)"
+        },
+        "transmission": {
+          "RUNNING": "Activă",
+          "STOPPED": "Oprită",
+          "SUSPENDED": "Suspendată"
+        },
+        "list": {
+          "banner": "Aici vezi toată flota, la toți clienții. Un vehicul nou se adaugă din pagina clientului căruia îi aparține.",
+          "goClients": "Mergi la Clienți",
+          "showRemoved": "Arată radiate",
+          "cardTitle": "Toată flota",
+          "cardSub": "click pe un vehicul pentru taxe, traseu, editare și documente"
+        },
+        "editTab": {
+          "warning": "Numărul, VIN-ul și țara nu se pot modifica: vehiculul trebuie șters și reînregistrat. Masa, axele, marca și culoarea nu se pot modifica după înregistrare.",
+          "locked": "Nu se pot modifica",
+          "editable": "Se pot modifica",
+          "massAxles": "Masă / axe",
+          "obuNoReplace": "obuNo * (înlocuire OBU)",
+          "rate": "Tarif TollRo, categoria {{category}} (RON/km cu TVA; EURO VI / V–IV / III–0):",
+          "rateRoads": "autostradă și drum expres: {{motorway}} · drum național: {{national}}",
+          "rateBand": "Pentru {{band}}: {{motorway}} RON/km pe autostrăzi, {{national}} RON/km pe drumuri naționale",
+          "massNote": "Notă: o masă maximă autorizată de {{mass}} kg corespunde categoriei {{category}}.",
+          "source": "Sursa: Ordinul Ministerului Transporturilor nr. 1.925/2025.",
+          "readOnly": "Acest vehicul nu mai poate fi editat."
+        },
+        "tolls": {
+          "sessions": "Sesiuni de taxare",
+          "last30": "ultimele 30 de zile",
+          "km": "Km taxabili",
+          "estimate": "Estimare",
+          "rates": "tarife oficiale: cat. {{category}}, {{euro}}",
+          "final": "Valoare finală",
+          "closed": "perioade de facturare închise",
+          "title": "Taxare",
+          "sub": "click pe o sesiune pentru traseu și secțiuni",
+          "col": {
+            "start": "Început",
+            "route": "Traseu",
+            "road": "Drum",
+            "km": "km",
+            "estimate": "Estimare",
+            "final": "Valoare finală",
+            "status": "Stare",
+            "day": "Zi",
+            "declarations": "Declarații"
+          },
+          "empty": "Fără taxare încă: vehiculul nu e înregistrat sau nu a circulat pe drumuri cu taxă.",
+          "loadError": "Taxarea nu a putut fi încărcată.",
+          "daysSub": "pe zi: declarațiile acceptate de CNAIR și km valizi",
+          "withoutKm": "unele declarații ale zilei nu au km măsurați",
+          "note": "Km valizi sunt o estimare din poziții (segmente drepte); estimarea merge de la tariful drumului național la cel de autostradă. Extrasul CNAIR dă valoarea finală."
+        },
+        "duplicateReason": "Refuzat: numărul, VIN-ul sau OBU-ul este deja înregistrat la alt MDP. CargoTrack a fost anunțat.",
+        "duplicateShort": "Deja înregistrat la alt MDP",
+        "countOne": "{{n}} vehicul",
+        "code": {
+          "400": "Duplicat la înregistrare",
+          "10104": "Raportare întârziată",
+          "10202": "Zonă tampon",
+          "10300": "Viteză peste 200 km/h",
+          "10301": "Viteză incoerentă",
+          "10400": "OBU necunoscut în registru",
+          "10401": "OBU suspendat",
+          "10402": "OBU inactiv",
+          "10405": "OBU pe mai multe vehicule",
+          "10500": "Negăsit în evidențe (normal pentru vehicule străine)",
+          "10501": "Categoria diferă de evidențe",
+          "10502": "Norma de poluare diferă de evidențe",
+          "10503": "Categorie invalidă",
+          "10600": "Sub 4 sateliți"
+        },
+        "ack": {
+          "3": "Declarație invalidă",
+          "4": "Declarație respinsă"
+        }
+      },
+      "finance": {
+        "kpi": {
+          "status": "Stare",
+          "exposure": "Expunere",
+          "exposureHint": "{{pct}}% din limita de credit",
+          "creditLimit": "Limită de credit",
+          "creditLimitHint": "avertizare la {{amount}}",
+          "paymentTerm": "Termen de plată",
+          "days": "{{n}} zile"
+        },
+        "exposure": {
+          "title": "Expunere",
+          "subtitle": "facturi neplătite + consum în perioade închise, nefacturat + consum estimat în perioada curentă",
+          "bar": "Expunere față de limita de credit",
+          "unpaid": "Facturi neplătite",
+          "closedNotInvoiced": "Consum în perioade închise, nefacturat",
+          "estimatedCurrent": "Consum estimat, perioada curentă"
+        },
+        "invoices": {
+          "title": "Facturi CargoTrack",
+          "empty": "Nicio factură."
+        },
+        "exports": {
+          "title": "Exporturi pentru facturarea clienților tăi",
+          "subtitle": "pe client și vehicul; disponibile după închiderea perioadei de facturare (valori finale)",
+          "empty": "Nicio perioadă de facturare încă."
+        },
+        "col": {
+          "number": "Nr.",
+          "period": "Perioadă",
+          "amount": "Sumă",
+          "due": "Scadență",
+          "status": "Stare",
+          "billingPeriod": "Perioadă de facturare",
+          "files": "Fișiere (CSV / Excel)"
+        },
+        "loadError": "Situația financiară nu a putut fi încărcată.",
+        "status": {
+          "NEW": "Nou",
+          "ACTIVE": "Activ",
+          "WARNING_LIMIT": "Limită de avertizare",
+          "NOTICE_PERIOD": "Perioadă de preaviz",
+          "COMMERCIALLY_BLOCKED": "Blocat comercial"
+        },
+        "invoiceStatus": {
+          "ISSUED": "Emisă",
+          "PAID": "Plătită",
+          "OVERDUE": "Restantă"
+        }
+      },
+      "tickets": {
+        "new": "Tichet nou",
+        "kpi": {
+          "open": "Deschise",
+          "awaiting": "Așteaptă răspunsul tău",
+          "done": "Rezolvate / închise"
+        },
+        "tabsLabel": "Lista de tichete",
+        "tab": {
+          "open": "Deschise",
+          "done": "Rezolvate",
+          "all": "Toate"
+        },
+        "loadError": "Tichetele nu au putut fi încărcate.",
+        "empty": "Niciun tichet.",
+        "col": {
+          "ticket": "Tichet",
+          "category": "Categorie",
+          "priority": "Prioritate",
+          "status": "Stare",
+          "firstReply": "Primul răspuns",
+          "messages": "Mesaje",
+          "updated": "Actualizat"
+        },
+        "dueAt": "Primul răspuns până la {{date}}",
+        "sent": "Tichet trimis. CargoTrack răspunde până la {{date}}.",
+        "status": {
+          "NEW": "Nou",
+          "IN_PROGRESS": "În lucru",
+          "AWAITING_MDP": "Așteaptă răspunsul tău",
+          "RESOLVED": "Rezolvat",
+          "CLOSED": "Închis"
+        },
+        "priority": {
+          "URGENT": "Urgent",
+          "HIGH": "Ridicată",
+          "NORMAL": "Normală"
+        },
+        "category": {
+          "FINE": "Amendă",
+          "VEHICLE_REGISTRATION": "Înregistrare vehicul",
+          "TOLLING_AMOUNT": "Sumă de taxare",
+          "INVOICE_FINANCE": "Factură / financiar",
+          "TECHNICAL_API": "Tehnic / API",
+          "ACCOUNT_ACCESS": "Cont / acces",
+          "OTHER": "Altele"
+        },
+        "sla": {
+          "ON_TIME": "Răspuns la timp",
+          "LATE_REPLY": "Răspuns cu întârziere",
+          "OVERDUE": "Întârziat",
+          "RUNNING": "În așteptare",
+          "NONE": "–"
+        },
+        "side": {
+          "MDP": "Tu",
+          "CARGOTRACK": "CargoTrack",
+          "SYSTEM": "Sistem"
+        },
+        "form": {
+          "title": "Tichet nou către CargoTrack",
+          "category": "Categorie",
+          "priority": "Prioritate",
+          "priorityHint": "Primul răspuns: urgent 2 h, ridicată 8 h, normală 24 h",
+          "vehicle": "Vehicul",
+          "optional": "opțional",
+          "subject": "Subiect",
+          "subjectAuto": "Se completează automat dacă rămâne gol",
+          "body": "Descrie problema",
+          "bodyHint": "Cel puțin 10 caractere",
+          "attachments": "Atașamente",
+          "attachmentsHint": "PDF sau imagini, cel mult {{n}} fișiere",
+          "send": "Trimite tichetul",
+          "fine": {
+            "title": "Amenda raportată",
+            "amount": "Suma",
+            "notice": "Număr proces-verbal",
+            "occurredAt": "Data amenzii",
+            "location": "Locul",
+            "document": "Documentul amenzii (obligatoriu)",
+            "note": "Amendă primită de client: CargoTrack verifică datele cu procesul-verbal și o înregistrează în Amenzi și reclamații. Urmărești răspunsul aici."
+          },
+          "errors": {
+            "body": "Textul trebuie să aibă cel puțin 10 caractere.",
+            "title": "Subiectul este obligatoriu.",
+            "vehicle": "Alege unul dintre vehiculele tale.",
+            "fine": "Un tichet de amendă are nevoie de sumă și de documentul amenzii.",
+            "files": "Cel mult 5 fișiere, niciunul gol.",
+            "server": "Tichetul nu a putut fi trimis. Încearcă din nou.",
+            "tooLarge": "Un fișier este prea mare.",
+            "unsupported": "Se acceptă doar fișiere PDF sau imagini.",
+            "busUnavailable": "Serviciul este ocupat. Încearcă din nou într-un moment.",
+            "category": "Alege categoria",
+            "fineAmount": "Introdu suma amenzii: un număr mai mare decât 0.",
+            "fineDocument": "Atașează procesul-verbal al amenzii (PDF sau imagine)."
+          },
+          "firstReply": "timp de primă reacție: Urgent 2 h · Ridicată 8 h · Normală 24 h",
+          "choose": "— alege —",
+          "contact": "CargoTrack este singurul tău punct de contact pentru taxare, înregistrări de vehicule și facturi.",
+          "subjectOptional": "Subiect (opțional, completat automat)",
+          "subjectRequired": "Subiect *",
+          "bodyRequired": "Descriere *",
+          "notes": "Note (opțional)",
+          "attachmentsOptional": "Atașamente (opțional)"
+        },
+        "thread": {
+          "send": "Trimite",
+          "resolve": "Problemă rezolvată",
+          "closed": "Acest tichet este închis. Deschide un tichet nou dacă ai nevoie de ajutor.",
+          "readOnly": "Poți citi acest tichet, dar nu ai permisiunea de a răspunde sau de a-l marca rezolvat.",
+          "sent": "Răspuns trimis la {{number}}.",
+          "resolvedSent": "{{number}} marcat ca rezolvat.",
+          "errors": {
+            "download": "Fișierul nu a putut fi descărcat.",
+            "conflict": "Tichetul s-a schimbat între timp. Verifică starea și încearcă din nou.",
+            "invalid": "Răspunsul este gol sau un fișier nu este valid."
+          },
+          "details": "Detalii",
+          "replyPlaceholder": "Scrie un răspuns…",
+          "resolvedPlaceholder": "Ticketul este rezolvat; scrie dacă problema persistă (îl redeschide).",
+          "sendReopen": "Trimite și redeschide",
+          "closeWindow": "Închide fereastra",
+          "opened": "deschis {{date}}"
+        },
+        "source": {
+          "MDP": "Deschis de tine",
+          "AUTOMATIC": "Creat automat"
+        }
+      },
+      "fines": {
+        "loadError": "Amenzile și reclamațiile nu au putut fi încărcate.",
+        "finesTitle": "Amenzi primite",
+        "finesSub": "Amenzi pentru vehiculele tale. Le înregistrează CargoTrack (din tichetele tale după verificare, sau direct).",
+        "noFines": "Nicio amendă.",
+        "boardTitle": "Reclamații pe etape",
+        "noClaims": "Nicio reclamație.",
+        "fromFine": "din amenda {{n}}",
+        "deadlineIn": "{{n}} zile rămase",
+        "deadlineExceeded": "depășit",
+        "col": {
+          "id": "ID",
+          "vehicle": "Vehicul",
+          "route": "Traseu",
+          "date": "Data",
+          "amount": "Suma",
+          "source": "Sursa",
+          "status": "Stare",
+          "claim": "Reclamație"
+        },
+        "fineStatus": {
+          "NEW": "Nouă",
+          "CLAIM": "Reclamație deschisă",
+          "CLOSED": "Închisă"
+        },
+        "source": {
+          "TICKET": "Tichetul tău",
+          "MANUAL": "CargoTrack"
+        },
+        "stage": {
+          "OPEN": "Deschisă",
+          "EVIDENCE": "Dovezi",
+          "SUBMITTED": "Depusă",
+          "RESOLVED": "Rezolvată",
+          "REGULARIZED": "Regularizată",
+          "CLOSED": "Închisă"
+        },
+        "cause": {
+          "CNAIR": "CNAIR",
+          "HUB": "Hub",
+          "MDP": "MDP",
+          "CLIENT": "Client",
+          "OBU": "OBU"
+        },
+        "claim": {
+          "title": "Reclamație",
+          "subject": "Subiect",
+          "fine": "Amendă",
+          "amount": "Suma",
+          "deadline": "Termen de contestare",
+          "cause": "Cauza",
+          "notDetermined": "nedeterminată",
+          "contested": "Contestată de tine",
+          "yes": "da",
+          "no": "nu",
+          "reimbursed": "Rambursat către tine",
+          "evidence": "Dovezi",
+          "noEvidence": "Nicio dovadă încă.",
+          "byYou": "tu",
+          "byCargoTrack": "CargoTrack",
+          "addEvidence": "Adaugă dovadă",
+          "evidenceSent": "Dovadă trimisă. Apare într-un moment.",
+          "contest": "Contestă",
+          "contestReason": "De ce contești cauza?",
+          "contestOnce": "Poți contesta o singură dată.",
+          "contestSent": "Contestație trimisă. Reclamația revine la etapa de dovezi.",
+          "errors": {
+            "lost": "Fișierul nu mai este în stocare. Contactează CargoTrack.",
+            "download": "Fișierul nu a putut fi descărcat.",
+            "conflict": "Reclamația s-a schimbat între timp. Verifică etapa și încearcă din nou.",
+            "tooLarge": "Fișierul este prea mare.",
+            "unsupported": "Se acceptă doar fișiere PDF sau imagini.",
+            "invalid": "Fișierul este gol sau invalid.",
+            "busUnavailable": "Serviciul este ocupat. Încearcă din nou într-un moment.",
+            "server": "Cererea nu a putut fi trimisă. Încearcă din nou.",
+            "forbidden": "Nu ai permisiunea pentru acest pas."
+          },
+          "updated": "Modificarea a fost trimisă. Apare în scurt timp.",
+          "setCause": "Cauză",
+          "refundAmount": "Suma rambursată",
+          "recordRefund": "Înregistrează rambursarea",
+          "moveTo": "Mută la: {{stage}}",
+          "confirm": {
+            "title": "Confirmă modificarea",
+            "stage": "Reclamația {{n}} trece la etapa „{{stage}}”.",
+            "cause": "Cauza reclamației {{n}} devine „{{cause}}”.",
+            "refund": "Se înregistrează rambursarea de {{amount}} RON pentru {{n}}, iar reclamația trece la „{{stage}}”."
+          }
+        },
+        "kpi": {
+          "fines": "Amenzi primite",
+          "openClaims": "Reclamații în lucru",
+          "overdue": "Termen depășit",
+          "overdueHint": "reclamații peste termenul de contestare",
+          "inDispute": "Valoare în dispută"
+        },
+        "count": "{{n}} amenzi",
+        "boardSub": "Click pe o reclamație pentru detalii, dovezi și contestare",
+        "openClaim": "Deschide reclamație",
+        "register": {
+          "open": "Înregistrează amendă",
+          "title": "Înregistrează o amendă",
+          "partner": "Sursă (MDP)",
+          "plate": "Vehicul (număr de înmatriculare)",
+          "route": "Drum / locație",
+          "date": "Data amenzii",
+          "amount": "Sumă (RON)",
+          "notice": "Număr proces-verbal",
+          "save": "Creează amenda",
+          "errors": {
+            "invalid": "Unele valori nu sunt valide. Verifică-le și încearcă din nou.",
+            "plate": "Vehiculul este obligatoriu",
+            "date": "Data și ora sunt obligatorii",
+            "route": "Drumul / locația este obligatoriu",
+            "amount": "Suma este obligatorie",
+            "notice": "Numărul procesului-verbal este obligatoriu",
+            "partner": "Alege sursa",
+            "fieldInvalid": "Valoare respinsă de server. Verific-o."
+          },
+          "subtitle": "înregistrată de CargoTrack; verifică datele cu procesul-verbal",
+          "platePlaceholder": "ex. B-123-ABC",
+          "routePlaceholder": "ex. A1, km 45 sau DN1 Brașov",
+          "amountPlaceholder": "ex. 2500",
+          "noticePlaceholder": "ex. CNAIR-PV-123456"
+        },
+        "deadlineToday": "expiră azi",
+        "deadlineInOne": "1 zi rămasă",
+        "deadlineExceededBy": "depășit cu {{n}} zile",
+        "deadlineExceededOne": "depășit cu 1 zi",
+        "kind": {
+          "fineReceived": "Amendă primită"
+        },
+        "platform": {
+          "finesSub": "Amenzi pentru vehiculele MDP-urilor. Le înregistrează CargoTrack (din tichetele MDP după verificare, sau direct).",
+          "contested": "Contestată de MDP",
+          "reimbursed": "Rambursat către MDP",
+          "byMdp": "MDP"
+        }
+      },
+      "contracts": {
+        "title": "Contractul și anexele tale",
+        "sub": "Contractul comercial, GDPR, termenii și condițiile și orice alte documente trimise de CargoTrack.",
+        "loadError": "Contractele nu au putut fi încărcate.",
+        "empty": "Nimic trimis încă.",
+        "download": "Descarcă",
+        "upload": "Încarcă copia semnată",
+        "uploadAdminOnly": "Doar un Admin al companiei tale poate încărca copia semnată",
+        "uploading": "Se încarcă…",
+        "col": {
+          "category": "Categorie",
+          "document": "Document",
+          "status": "Stare",
+          "sent": "Trimis",
+          "signed": "Semnat",
+          "actions": "Acțiuni"
+        },
+        "category": {
+          "COMMERCIAL": "Contract comercial",
+          "GDPR": "GDPR",
+          "TERMS": "Termeni și condiții",
+          "OTHER": "Altele"
+        },
+        "status": {
+          "GENERATED": "Generat",
+          "SENT": "Așteaptă semnătura ta",
+          "SIGNED": "Semnat"
+        },
+        "errors": {
+          "fileMissing": "Fișierul nu mai este în stocare. Contactează CargoTrack.",
+          "download": "Fișierul nu a putut fi descărcat. Încearcă din nou.",
+          "upload": "Fișierul nu a putut fi încărcat. Încearcă din nou.",
+          "notPdf": "Se acceptă doar PDF.",
+          "tooLarge": "Fișierul este prea mare."
+        }
+      },
+      "audit": {
+        "title": "Acțiunile utilizatorilor tăi",
+        "sub": "Ce au modificat utilizatorii companiei tale, cele mai noi primele.",
+        "loadError": "Jurnalul nu a putut fi încărcat.",
+        "empty": "Nicio acțiune încă.",
+        "noMatch": "Nicio intrare nu corespunde filtrelor.",
+        "filter": {
+          "user": "Utilizator",
+          "entity": "Înregistrare",
+          "from": "De la",
+          "all": "Toate",
+          "clear": "Șterge filtrele"
+        },
+        "col": {
+          "when": "Când",
+          "user": "Utilizator",
+          "action": "Acțiune",
+          "object": "Înregistrare",
+          "detail": "Detalii"
+        },
+        "operation": {
+          "CREATED": "Creat",
+          "UPDATED": "Modificat",
+          "DELETED": "Șters",
+          "EXPORTED": "Exportat",
+          "REFUSED": "Refuzat"
+        },
+        "entity": {
+          "sales_partner_vehicles": "Vehicul",
+          "sales_partner_vehicle_documents": "Document vehicul",
+          "sales_partner_clients": "Client",
+          "sales_partner_tickets": "Tichet",
+          "sales_partner_fines": "Amendă",
+          "sales_partner_claims": "Reclamație",
+          "sales_partner_contracts": "Contract",
+          "users": "Utilizator",
+          "sales_partners": "Companie",
+          "sales_partner_commercial": "Condiții comerciale",
+          "sales_partner_requests": "Cerere"
+        },
+        "count": "{{n}} intrări"
+      },
+      "access": {
+        "title": "Chei API",
+        "sub": "Cheile cu care sistemele tale trimit datele. O cheie se afișează o singură dată, la creare.",
+        "add": "Cheie nouă",
+        "count": "{{n}} rânduri",
+        "csvAria": "Exportă cheile API în CSV",
+        "empty": "Nicio cheie încă.",
+        "never": "niciodată",
+        "loadError": "Cheile nu au putut fi încărcate.",
+        "col": {
+          "name": "Nume",
+          "key": "Cheie",
+          "created": "Creată",
+          "lastUsed": "Ultima utilizare",
+          "status": "Stare",
+          "actions": "Acțiuni",
+          "scopes": "Scope-uri",
+          "expires": "Expiră"
+        },
+        "status": {
+          "active": "Activă",
+          "revoked": "Revocată",
+          "idle": "Nefolosită de 30+ zile",
+          "expired": "Expirată"
+        },
+        "create": {
+          "title": "Creează o cheie API",
+          "name": "Pentru ce este cheia?",
+          "nameHint": "1–60 de caractere, unic printre cheile active",
+          "submit": "Creează",
+          "once": "Copiază cheia acum și păstreaz-o în siguranță. Nu va mai fi afișată; dacă o pierzi, revoc-o și creează alta.",
+          "copy": "Copiază",
+          "copied": "Copiat.",
+          "done": "Gata"
+        },
+        "revoke": {
+          "action": "Revocă",
+          "title": "Revocă cheia",
+          "question": "Revoci cheia „{{name}}”? Sistemele care o folosesc vor fi refuzate imediat. Acțiunea nu se poate anula: creează o cheie nouă în loc.",
+          "warning": "Sistemele care o folosesc vor fi refuzate de acum încolo. Acțiunea nu se poate anula: creează o cheie nouă în loc.",
+          "confirm": "Revocă"
+        },
+        "errors": {
+          "limit": "Ai deja 5 chei active sau numele este luat. Revocă o cheie sau alege alt nume.",
+          "busUnavailable": "Serviciul este ocupat. Încearcă din nou în scurt timp.",
+          "create": "Cheia nu a putut fi creată. Încearcă din nou.",
+          "revoke": "Cheia nu a putut fi revocată. Încearcă din nou.",
+          "alreadyRevoked": "Cheia este deja revocată.",
+          "notCommercial": "Doar un partener comercial are chei API."
+        },
+        "showRevoked": "Arată revocate ({{n}})",
+        "tunnelSub": "Tunelul tău și IP-urile permise; cere o modificare printr-o cerere către CargoTrack"
+      },
+      "traceability": {
+        "back": "Înapoi",
+        "placeholder": "Număr de înmatriculare, VIN sau număr OBU",
+        "search": "Urmărește",
+        "notFound": "„{{q}}” nu a fost găsit printre vehiculele tale.",
+        "recent": "Căutări recente",
+        "noRecent": "Nicio căutare încă.",
+        "problems": "Vehicule cu probleme acum",
+        "problemsSub": "erori, duplicate și suspendări",
+        "noProblems": "Niciun vehicul nu are probleme.",
+        "loadError": "Vehiculul nu a putut fi încărcat.",
+        "obuModel": "Model OBU",
+        "timeline": "Cronologie",
+        "timelineSub": "fiecare pas cu ora lui și latența față de pasul anterior; apasă o declarație de mai jos pentru a restrânge",
+        "positions": "{{n}} poziții",
+        "noSteps": "Niciun pas înregistrat încă.",
+        "declarations": "Toate declarațiile vehiculului",
+        "declarationsSub": "Apasă una pentru a vedea doar pașii ei.",
+        "noDeclarations": "Nicio declarație încă.",
+        "col": {
+          "declaration": "Declarație",
+          "outcome": "Ultimul pas",
+          "positions": "Poziții",
+          "first": "Început",
+          "last": "Ultima activitate"
+        },
+        "step": {
+          "received": "Poziții primite",
+          "validated": "Poziții validate",
+          "declaration_sent": "Declarație trimisă",
+          "declaration_accepted": "Declarație acceptată",
+          "declaration_rejected": "Declarație respinsă",
+          "declaration_send_failed": "Declarația nu a putut fi trimisă",
+          "declaration_timed_out": "Declarația nu a primit răspuns la timp",
+          "invalid_api_key": "Cheie API necunoscută",
+          "invalid_request": "Cerere invalidă",
+          "invalid_position_values": "Valori de poziție invalide",
+          "position_outside_romania": "Poziție în afara României",
+          "positions_out_of_order": "Poziții în ordine greșită",
+          "positions_not_chronological": "Poziții necronologice",
+          "holding": "Poziții în așteptare",
+          "sales_partner_quarantined": "Partener în carantină",
+          "sales_partner_dropped": "Pozițiile partenerului sunt aruncate",
+          "vehicles_suspended": "Vehicul suspendat",
+          "event_bus_unavailable": "Magistrala de evenimente indisponibilă",
+          "sales_partner_suspended": "MDP suspendat",
+          "ip_not_allowed": "IP nepermis",
+          "client_certificate_invalid": "Certificat nevalid",
+          "rate_limited": "Peste limita de debit",
+          "position_warning": "Păstrată cu avertisment",
+          "position_rejected": "Respinsă de o regulă",
+          "position_redundant": "Redundantă (GNSS slab)",
+          "validated_only": "Doar validată",
+          "declaration_held": "Reținută (oprire generală)",
+          "declaration_dropped": "Eliminată (oprire)",
+          "declaration_send_retrying": "Se retrimite",
+          "declaration_poll_retrying": "Verdict recitit"
+        },
+        "partner": "Partener de vânzări",
+        "rulesVersion": "reguli v{{version}}",
+        "client": "client {{name}}",
+        "details": "Detalii",
+        "categoryEuro": "Categorie / EURO",
+        "openVehicle": "Deschide pagina vehiculului",
+        "timelineOf": "Cronologie {{id}}",
+        "allSteps": "Toți pașii"
+      },
+      "control": {
+        "loadError": "Starea de control nu a putut fi încărcată.",
+        "kpi": {
+          "acceptance": "Acceptarea datelor tale",
+          "active": "activă",
+          "stopped": "oprită de CargoTrack"
+        },
+        "stop": {
+          "HOLD": "în așteptare",
+          "QUARANTINE": "în carantină",
+          "DROP": "aruncate"
+        },
+        "stoppedNotice": "CargoTrack a oprit acceptarea datelor tale ({{stop}}). Doar CargoTrack poate ridica oprirea; deschide un tichet pentru detalii.",
+        "own": {
+          "title": "Transmisia se oprește din propriul sistem",
+          "sub": "SETRo Hub nu are buton de oprire pentru parteneri",
+          "text": "Dacă trebuie să oprești trimiterea datelor (defecțiune la sursă, mentenanță, date suspecte), fă-o din propria platformă, cu mecanismul de oprire verificat la onboarding. Astfel controlul și dovada momentului opririi rămân la tine și nu depind de disponibilitatea hub-ului.",
+          "noteLabel": "Notă:",
+          "note": "cât timp nu trimiți date, vehiculele circulă netaxate prin CargoTrack. Riscul amenzilor pentru acea perioadă rămâne la partener, conform contractului.",
+          "tell": "Anunță CargoTrack înainte de o oprire planificată și imediat după una neplanificată, ca să știm că lipsa datelor este intenționată."
+        },
+        "announce": {
+          "action": "Anunță o oprire a transmisiei",
+          "ticketTitle": "Anunț de oprire a transmisiei",
+          "sent": "Tichet trimis. CargoTrack va răspunde aici."
+        },
+        "masterStopped": "CargoTrack a oprit momentan toată transmisia către CNAIR.",
+        "suspended": "Etapa dvs. este suspendată: pozițiile sunt refuzate.",
+        "validateOnly": "Doar validare: pozițiile sunt verificate, stocate și evaluate, dar nimic nu se declară la CNAIR înainte de producția limitată."
+      },
+      "onboarding": {
+        "loadError": "Onboarding-ul nu a putut fi încărcat.",
+        "journey": {
+          "title": "Parcursul tău de onboarding",
+          "sub": "Fiecare pas este auditat; „gata de integrare” se calculează automat din scorecard și se retrage automat dacă rezultatele scad.",
+          "manual": "Manual (pașii 1–4)",
+          "automatic": "Automat (pașii 5–10)",
+          "note": "Pașii finalizați (✓) sunt în urma ta. CargoTrack duce parcursul mai departe."
+        },
+        "scorecard": {
+          "title": "Scorecard automat",
+          "note": "„Gata de integrare” ≠ aprobarea CNAIR. Ziua {{n}}/7 de observare.",
+          "status": {
+            "NOT_STARTED": "Neînceput",
+            "NOT_READY": "Nu e gata",
+            "READY": "Gata de integrare"
+          },
+          "col": {
+            "criterion": "Criteriu",
+            "value": "Valoare",
+            "threshold": "Prag",
+            "result": "Rezultat"
+          },
+          "ok": "OK",
+          "missing": "Lipsește",
+          "yes": "da",
+          "no": "nu"
+        },
+        "requests": {
+          "title": "Cereri",
+          "sub": "Extindere cotă, schimbare IP, înrolare vehicul: partenerul cere, CargoTrack decide.",
+          "quota": "Cere extinderea cotei",
+          "onlyAdmin": "Doar administratorul partenerului.",
+          "onlyLimited": "Doar în producție limitată.",
+          "waiting": "O cerere de cotă este deja în așteptare.",
+          "empty": "Nicio cerere.",
+          "loadError": "Cererile nu au putut fi încărcate.",
+          "col": {
+            "id": "ID",
+            "type": "Tip",
+            "detail": "Detalii",
+            "requestedBy": "Cerută de",
+            "date": "Data",
+            "status": "Stare"
+          },
+          "type": {
+            "QUOTA_EXTENSION": "Extindere cotă",
+            "IP_CHANGE": "Schimbare IP",
+            "VEHICLE_ENROLMENT": "Înrolare vehicul"
+          },
+          "status": {
+            "PENDING": "În așteptare",
+            "FOR_APPROVAL": "Spre aprobare",
+            "APPROVED": "Aprobată",
+            "REJECTED": "Respinsă"
+          }
+        },
+        "quotaDialog": {
+          "title": "Cere extinderea cotei",
+          "current": "Cota curentă: {{n}} vehicule.",
+          "newQuota": "Cota nouă (vehicule)",
+          "reason": "De ce ai nevoie de ea?",
+          "send": "Trimite cererea",
+          "sent": "Cerere trimisă. Apare în scurt timp.",
+          "errors": {
+            "conflict": "O cerere de cotă este deja în așteptare sau nu mai ești în producție limitată.",
+            "notAbove": "Cota nouă trebuie să fie mai mare decât cea curentă.",
+            "busUnavailable": "Serviciul este ocupat. Încearcă din nou în scurt timp.",
+            "server": "Cererea nu a putut fi trimisă. Încearcă din nou."
+          }
+        },
+        "step": {
+          "candidate": "Candidat",
+          "dueDiligence": "Due diligence",
+          "contract": "Contract",
+          "techIntegration": "Integrare tehnică",
+          "observation": "Observare 7 zile",
+          "ready": "Gata de integrare",
+          "approved": "Aprobat (4 ochi)",
+          "cnairNotified": "CNAIR notificat",
+          "limitedProduction": "Producție limitată",
+          "production": "Producție"
+        },
+        "criterion": {
+          "vehicles": "Vehicule raportate",
+          "km": "Km taxabili",
+          "duration": "Zile de observare",
+          "completeness": "Completitudine",
+          "gnss": "Calitate GNSS",
+          "rejections": "Respingeri",
+          "freshness": "Prospețime (p95)",
+          "obu_events": "Evenimente OBU",
+          "registry": "Potrivire cu registrul",
+          "availability": "Disponibilitate",
+          "security": "Incidente de securitate",
+          "dossier": "Dosar complet"
+        }
+      },
+      "home": {
+        "loadError": "Lista de sarcini nu a putut fi încărcată.",
+        "todo": {
+          "title": "Ce ai de făcut acum",
+          "sub": "Lucrurile care cer atenția ta, cele mai urgente primele.",
+          "empty": "Nimic nu cere atenția ta.",
+          "stopped": {
+            "title": "CargoTrack a oprit acceptarea datelor tale ({{state}})",
+            "why": "Doar CargoTrack poate ridica oprirea. Deschide un tichet pentru detalii."
+          },
+          "duplicate": {
+            "title": "Vehiculul {{plate}}: OBU este deja înregistrat",
+            "why": "Datele vehiculului rămân în carantină până se rezolvă conflictul OBU."
+          },
+          "ticket": {
+            "title": "Tichetul TK-{{number}} așteaptă răspunsul tău",
+            "why": "CargoTrack a cerut mai multe informații."
+          },
+          "commercial": {
+            "WARNING_LIMIT": {
+              "title": "Expunerea ta a atins limita de avertizare ({{pct}}%)",
+              "why": "Plătește facturile deschise ca să rămâi sub limita de credit."
+            },
+            "NOTICE_PERIOD": {
+              "title": "Expunerea ta a depășit limita de credit ({{pct}}%)",
+              "why": "Rulează un preaviz; plătește facturile deschise ca să eviți blocarea comercială."
+            },
+            "COMMERCIALLY_BLOCKED": {
+              "title": "Contul tău este blocat comercial",
+              "why": "Plătește facturile restante; CargoTrack îl reactivează după plată."
+            }
+          },
+          "fine": {
+            "title": "Amendă nouă FN-{{number}} pentru {{plate}}",
+            "why": "CargoTrack a înregistrat-o; verific-o și cere deschiderea unui dosar dacă e nevoie."
+          },
+          "claim": {
+            "passed": "Dosarul CLM-{{number}}: termenul de contestare a trecut",
+            "soon": "Dosarul CLM-{{number}}: termenul de contestare se apropie",
+            "why": "Adaugă probele sau contestă cauza înainte de termen."
+          },
+          "key": {
+            "expired": "Cheia API „{{name}}” a expirat",
+            "expiring": "Cheia API „{{name}}” expiră în curând",
+            "why": "Creează o cheie nouă și treci sistemele tale pe ea."
+          },
+          "blocked": {
+            "title": "{{n}} încercări de ingestie refuzate în ultimele 24 h",
+            "why": "Verifică IP-urile permise și certificatul"
+          },
+          "certificate": {
+            "title": "Certificatul tău de ingestie expiră în 30 de zile",
+            "why": "Reînnoiește-l înainte să expire"
+          },
+          "suspended": {
+            "title": "Vehicul {{plate}}: OBU suspendat",
+            "why": "Datele nu se trimit până când devine activ din nou"
+          }
+        },
+        "cta": {
+          "control": "Deschide Control",
+          "vehicle": "Deschide vehiculul",
+          "tickets": "Deschide tichetele",
+          "finance": "Poziția financiară",
+          "fines": "Amenzi și dosare",
+          "access": "Deschide Acces"
+        },
+        "flow": {
+          "title": "Fluxul de date azi",
+          "sub": "De la recepție la răspunsul CNAIR. Apasă pentru detalii.",
+          "stopped": "{{n}} oprite",
+          "ok": "nimic oprit"
+        },
+        "card": {
+          "status": {
+            "RUNNING": "Acceptă date",
+            "HOLD": "În așteptare",
+            "QUARANTINE": "În carantină",
+            "DROP": "Date aruncate"
+          },
+          "stage": {
+            "CANDIDATE": "Candidat",
+            "OBSERVATION": "Observare",
+            "APPROVED": "Aprobat",
+            "CNAIR_NOTIFIED": "CNAIR notificat",
+            "LIMITED_PRODUCTION": "Producție limitată",
+            "PRODUCTION": "Producție",
+            "SUSPENDED": "Suspendat"
+          },
+          "accepted": "Acceptate intern",
+          "ackadu": "AckAdu 2",
+          "freshness": "Prospețime p95",
+          "noHealth": "Încă nu există cifre de calitate.",
+          "type": {
+            "TELEMATICS": "Furnizor de telematică",
+            "OBU_SUPPLIER": "Furnizor OBU",
+            "PLATFORM": "Platformă"
+          },
+          "issue": {
+            "stopped": "transmisie oprită",
+            "rejections": "respingeri peste prag",
+            "ackadu": "AckAdu 3/4 ridicat",
+            "freshness": "prospețime p95 > 5 min",
+            "collision": "coliziune ID OBU",
+            "certificate": "certificatul mTLS expiră curând"
+          },
+          "certExpires": "certificatul expiră în {{n}} zile"
+        },
+        "sla": {
+          "title": "SLA-ul meu",
+          "freshness": "Prospețime p95",
+          "threshold": "(prag {{n}} min)",
+          "penalty": "Penalitate"
+        },
+        "finance": {
+          "label": "Financiar",
+          "sub": "km valizi → taxă estimată",
+          "km": "km valizi",
+          "claims": "dosare / amenzi deschise"
+        }
+      },
+      "route": {
+        "title": "Traseu și poziții trimise",
+        "sub": "Pachetele de poziții trimise într-o zi și traseul pe hartă. Apasă un pachet pentru traseul lui.",
+        "day": "Ziua",
+        "today": "Azi",
+        "wholeDay": "Toată ziua",
+        "summary": "{{positions}} poziții · {{packages}} pachete",
+        "col": {
+          "time": "Ora",
+          "package": "Pachet",
+          "positions": "Poziții",
+          "speed": "Viteză medie / maximă (km/h)",
+          "status": "Stare"
+        },
+        "empty": "Nicio poziție în această zi.",
+        "loadError": "Traseul nu a putut fi încărcat.",
+        "sampled": "Traseul este rărit ca harta să rămână rapidă.",
+        "tollsPending": "Sesiunile de taxare, secțiunile de drum și taxele nu sunt disponibile încă.",
+        "state": {
+          "pending": "Nedeclarată încă",
+          "sent": "Trimisă, așteaptă răspuns",
+          "accepted": "Acceptată",
+          "rejected": "Respinsă"
+        },
+        "jump": "Salt (fără poziții, ≥ 5 km)"
+      },
+      "technical": {
+        "title": "Conturi tehnice",
+        "sub": "Sistemele voastre apelează API-ul SETRo Hub cu OAuth 2.0 client credentials și o cheie privată (private_key_jwt). Un cont tehnic are unul dintre rolurile utilizatorilor voștri și nu se autentifică niciodată în portal.",
+        "add": "Cont tehnic nou",
+        "count": "{{n}} conturi",
+        "showRevoked": "Arată revocate ({{n}})",
+        "loadError": "Conturile tehnice nu au putut fi încărcate.",
+        "empty": "Nu există încă conturi tehnice.",
+        "anyNetwork": "Orice rețea",
+        "activeKeys": "{{n}} chei active",
+        "never": "Niciodată",
+        "keysAction": "Chei",
+        "edit": "Editează",
+        "col": {
+          "name": "Nume / client ID",
+          "role": "Rol",
+          "networks": "Rețele permise",
+          "keys": "Chei",
+          "lastUsed": "Ultima utilizare",
+          "status": "Stare",
+          "actions": "Acțiuni"
+        },
+        "status": {
+          "active": "Activ",
+          "expired": "Expirat",
+          "revoked": "Revocat"
+        },
+        "revoke": {
+          "action": "Revocă",
+          "title": "Revocă contul tehnic",
+          "question": "Revoci {{name}}? Sistemul său pierde accesul imediat, cu toate cheile. Un cont revocat nu poate fi reactivat."
+        },
+        "form": {
+          "createTitle": "Cont tehnic nou",
+          "editTitle": "Editează contul tehnic",
+          "createSubtitle": "Alegeți un rol, ca pentru un utilizator, și lipiți cheia publică a perechii de chei generate de sistemul vostru. Cheia privată nu părăsește niciodată sistemul vostru.",
+          "editSubtitle": "Modificările se aplică la următorul apel al contului. Motivul este păstrat în jurnalul de audit.",
+          "name": "Nume",
+          "role": "Rol",
+          "networks": "Rețele permise",
+          "networksHint": "Adrese sau rețele IPv4 / IPv6, una pe linie; gol: orice rețea",
+          "create": "Creează contul",
+          "save": "Salvează"
+        },
+        "key": {
+          "title": "Cheile contului {{name}}",
+          "subtitle": "O cheie este valabilă 12 luni. Pentru rotire fără întrerupere: adăugați cheia nouă, treceți sistemul pe ea, apoi revocați cheia veche.",
+          "listAria": "Cheile contului",
+          "name": "Numele cheii",
+          "algorithmLabel": "Tipul cheii",
+          "algorithm": {
+            "EdDSA": "Ed25519 (EdDSA)",
+            "ES256": "P-256 (ES256)",
+            "RS256": "RSA 2048+ (RS256)"
+          },
+          "publicKey": "Cheia publică (PEM)",
+          "publicKeyHint": "Lipiți doar cheia publică (-----BEGIN PUBLIC KEY-----); cheia privată rămâne pe sistemul vostru.",
+          "created": "Creată",
+          "expires": "Expiră",
+          "lastUsed": "Ultima utilizare",
+          "revokedBecause": "Revocată: {{reason}}",
+          "revoke": "Revocă cheia",
+          "revokeTitle": "Revocă cheia",
+          "revokeQuestion": "Revoci cheia {{name}}? Aserțiunile semnate cu ea sunt refuzate imediat.",
+          "empty": "Nicio cheie.",
+          "add": "Adaugă cheie",
+          "limit": "Cel mult 2 chei active: revocați mai întâi una."
+        },
+        "created": {
+          "title": "Cont tehnic creat",
+          "text": "Configurați sistemul vostru cu aceste două valori; nu sunt secrete și rămân vizibile în listă.",
+          "clientId": "Client ID (iss / sub)",
+          "kid": "ID cheie (kid)",
+          "copy": "Copiază",
+          "copied": "Copiat",
+          "howTo": "Sistemul vostru semnează o aserțiune de client (un JWT) cu cheia privată și apelează POST /oauth/token cu grant_type=client_credentials; documentația API descrie pașii.",
+          "done": "Gata"
+        },
+        "errors": {
+          "nameRequired": "Dați un nume contului.",
+          "nameTooLong": "Cel mult 100 de caractere.",
+          "roleRequired": "Alegeți un rol.",
+          "network": "Nu este o adresă sau rețea IP: {{values}}",
+          "keyNameRequired": "Dați un nume cheii.",
+          "keyRequired": "Lipiți cheia publică.",
+          "privateKey": "Aceasta este o cheie PRIVATĂ: nu o trimiteți nicăieri. Lipiți cheia publică.",
+          "notPem": "Nu este o cheie publică în format PEM (-----BEGIN PUBLIC KEY-----).",
+          "reasonRequired": "Dați un motiv (cu cel puțin o literă).",
+          "roleRefused": "Acest rol nu poate fi dat unui cont tehnic.",
+          "roleForbidden": "Nu puteți da un rol cu permisiuni pe care nu le aveți.",
+          "conflict": "Numele este folosit, aveți deja 10 conturi, cheia este înregistrată sau rolul nu poate fi dat.",
+          "invalid": "Unele valori sunt invalide (de exemplu o cheie care nu este de tipul ales).",
+          "server": "Modificarea nu a putut fi salvată; încercați din nou.",
+          "roles": "Rolurile nu au putut fi încărcate.",
+          "keyConflict": "Contul are deja 2 chei active sau această cheie este înregistrată.",
+          "keyRevoked": "Cheia este deja revocată.",
+          "revoked": "Contul este deja revocat."
+        }
+      }
+    }
+  },
+  "platform": {
+    "Platform": {
+      "onboarding": {
+        "candidates": {
+          "title": "MDP în onboarding",
+          "subtitle": "alege MDP-ul urmărit sau înregistrează o cerere nouă",
+          "new": "+ Cerere nouă MDP",
+          "formOpen": "Formular deschis",
+          "loadError": "Cererile nu au putut fi încărcate.",
+          "pick": "MDP",
+          "empty": "Nicio cerere încă."
+        },
+        "state": {
+          "CANDIDATE": "Candidat",
+          "DUE_DILIGENCE": "Due diligence",
+          "CONTRACTED": "Contract",
+          "REQUEST_REJECTED": "Cerere respinsă",
+          "TECH_INTEGRATION": "Integrare tehnică"
+        },
+        "type": {
+          "TELEMATICS": "Telematică",
+          "OBU_SUPPLIER": "Furnizor OBU",
+          "PLATFORM": "Platformă"
+        },
+        "form": {
+          "name": "Nume",
+          "taxCode": "CUI",
+          "type": "Tip",
+          "contact": "Contact (nume, e-mail, telefon)",
+          "estimatedVehicles": "Vehicule estimate",
+          "estimatedVehiclesPlaceholder": "ex. 300",
+          "estimatedClients": "Clienți estimați",
+          "estimatedClientsPlaceholder": "ex. 10",
+          "save": "Înregistrează cererea",
+          "created": "Cererea MDP „{{name}}” a fost adăugată.",
+          "errors": {
+            "nameRequired": "Numele este obligatoriu",
+            "taxCodeRequired": "CUI-ul este obligatoriu",
+            "contactRequired": "Contactul este obligatoriu",
+            "tooLong": "Prea lung",
+            "wholeNumber": "Număr întreg",
+            "duplicate": "Acest CUI are deja o cerere deschisă sau este deja MDP.",
+            "server": "Cererea nu a putut fi salvată. Încearcă din nou.",
+            "adminEmailRequired": "E-mailul administratorului este obligatoriu",
+            "adminEmailFormat": "Adresa de e-mail nu este validă",
+            "adminEmailTaken": "Există deja un cont cu acest e-mail."
+          },
+          "adminEmail": "E-mail administrator MDP",
+          "adminEmailPlaceholder": "admin@firma.ro",
+          "adminEmailHint": "Primește invitația în portal ca administrator al MDP-ului și își creează apoi colegii."
+        },
+        "journey": {
+          "title": "{{name}}: parcurs de onboarding",
+          "subtitle": "pașii 1–4 se bifează manual și se înregistrează în jurnal; de la pasul 5 totul e automat",
+          "manual": "Manual (pașii 1–4)",
+          "automatic": "Automat (pașii 5–10)",
+          "viewOnly": "Pașii încheiați (✓) se deschid doar pentru vizualizare.",
+          "viewOnlyTag": "doar vizualizare",
+          "done": "Încheiat: click pentru vizualizare",
+          "current": "Pasul curent",
+          "notReached": "Neatins încă",
+          "noLog": "Nicio înregistrare în jurnal pentru acest pas.",
+          "step": {
+            "candidate": "Candidat",
+            "dueDiligence": "Due diligence",
+            "contract": "Contract",
+            "techIntegration": "Integrare tehnică",
+            "observation": "Observație 7 zile",
+            "ready": "Gata de integrare",
+            "approved": "Aprobat (four-eyes)",
+            "cnairNotified": "CNAIR notificat",
+            "limitedProduction": "Producție limitată",
+            "production": "Producție"
+          }
+        },
+        "step": {
+          "title": "Pasul {{n}} · {{name}}"
+        },
+        "step1": {
+          "name": "Cerere",
+          "subtitle": "cererea este înregistrată; decide dacă pornești due diligence",
+          "company": "Companie",
+          "contact": "Contact",
+          "estimate": "Estimare",
+          "estimateValue": "{{vehicles}} vehicule · {{clients}} clienți",
+          "received": "Primită",
+          "startDueDiligence": "Pornește due diligence",
+          "reject": "Respinge cererea",
+          "rejectTitle": "Respinge cererea {{name}}",
+          "rejectText": "Cererea se închide, iar motivul se înregistrează în jurnal; CUI-ul poate fi apoi cerut din nou.",
+          "conflict": "Între timp, cererea a trecut mai departe sau a fost respinsă: reîncarcă pagina."
+        },
+        "rejected": {
+          "title": "Cerere respinsă",
+          "text": "Cererea a fost respinsă; motivul este în jurnal."
+        },
+        "history": {
+          "title": "Istoric (jurnal)",
+          "empty": "Nicio acțiune încă.",
+          "recorded": "Cerere înregistrată",
+          "dueDiligence": "Due diligence pornit",
+          "rejected": "Cerere respinsă",
+          "moved": "Trecut la pasul {{step}}",
+          "dueDiligenceComplete": "Due diligence încheiat",
+          "contractSigned": "Contract semnat: MDP creat",
+          "observation": "Observare pornită",
+          "approved": "Aprobat (four-eyes)",
+          "cnairNotified": "CNAIR notificat",
+          "limitedProduction": "Producție limitată pornită",
+          "approvalRequested": "Aprobare cerută (four-eyes)",
+          "approvalRejected": "Aprobare respinsă"
+        },
+        "step2": {
+          "subtitle": "tehnic și financiar: fiecare verificare trebuie bifată",
+          "next": "Due diligence încheiat → Contract",
+          "incomplete": "Due diligence incomplet: bifează întâi toate verificările"
+        },
+        "checks": {
+          "dd_kyc": "Identificarea companiei și a beneficiarului real (KYC)",
+          "dd_tech": "Verificare tehnică: tipuri de OBU, platformă, capacitate de transmisie",
+          "dd_fin": "Verificare financiară: bonitate, situații financiare, garanție (dacă e nevoie)",
+          "owner": {
+            "SUPER_ADMIN": "Super Admin",
+            "FINANCE": "Financiar"
+          },
+          "ownerLabel": "Responsabil: {{owner}}",
+          "due": "termen {{date}}",
+          "attachFile": "Atașează fișier",
+          "replaceFile": "Înlocuiește fișierul",
+          "errors": {
+            "changed": "Între timp, cererea a trecut mai departe: reîncarcă pagina.",
+            "type": "Tipul de fișier nu este acceptat (PDF, imagini sau text).",
+            "tooLarge": "Fișierul este prea mare."
+          },
+          "ct_signed": "Contract CargoTrack – MDP semnat (partea tehnică și comercială)",
+          "ti_tunnel": "Tunel configurat (mTLS / IPsec)",
+          "ti_cert": "Certificat de client emis și valid",
+          "ti_allow": "Allowlist IP configurat",
+          "ti_admin": "Administratorul MDP invitat în portal",
+          "ti_staging": "Teste în staging trecute (formate, coduri 10xxx, retransmiteri)",
+          "ti_247": "Contact 24/7 și procedură de incident",
+          "ti_stop": "Mecanism propriu de oprire a transmisiei în sistemul MDP-ului, testat în staging",
+          "done": "Făcut",
+          "open": "Încă nefăcut"
+        },
+        "step3": {
+          "title": "Contract și termeni comerciali",
+          "subtitle": "limitele cer aprobare four-eyes (Financiarul sau Super Admin propune, Aprobatorul aprobă)",
+          "next": "Contract semnat → Integrare tehnică",
+          "incomplete": "Contractul nu e semnat sau termenii comerciali nu sunt aprobați"
+        },
+        "terms": {
+          "limits": "Limită de credit / avertizare",
+          "markup": "Adaos",
+          "paymentTerm": "Termen de plată",
+          "notice": "Perioadă de preaviz",
+          "days": "{{n}} zile",
+          "status": "Status",
+          "approved": "aprobați (four-eyes) ✓",
+          "pending": "în așteptarea aprobării (four-eyes)",
+          "proposedBy": "propuși de {{user}}",
+          "wasRejected": "Ultima propunere a fost respinsă de {{user}}: propune termeni noi.",
+          "none": "Niciun termen propus încă.",
+          "creditLabel": "Limită de credit (RON) *",
+          "warningLabel": "Limită de avertizare (RON), implicit 80%",
+          "markupLabel": "Adaos CargoTrack (%)",
+          "paymentTermLabel": "Termen de plată (zile)",
+          "noticeLabel": "Perioadă de preaviz (zile) *",
+          "propose": "Propune termenii (four-eyes)",
+          "errors": {
+            "credit": "Limita de credit este obligatorie (număr > 0)",
+            "warning": "Un număr peste 0, cel mult cât limita de credit",
+            "markup": "Un procent între 0 și 100",
+            "wholeNumber": "Număr întreg",
+            "notice": "Perioada de preaviz este obligatorie (număr întreg ≥ 1)",
+            "fourEyes": "Aprobă o a doua persoană: tu ai propus acești termeni.",
+            "changed": "Termenii s-au schimbat între timp: reîncarcă pagina."
+          }
+        },
+        "step4": {
+          "subtitle": "la final, MDP-ul intră în observația de 7 zile (scorecard automat)",
+          "next": "Pornește observația de 7 zile",
+          "incomplete": "Integrare tehnică incompletă: bifează întâi toate verificările"
+        },
+        "scorecard": {
+          "title": "Scorecard automat",
+          "status": {
+            "NOT_STARTED": "Nepornit",
+            "NOT_READY": "Nepregătit",
+            "READY": "Gata de integrare"
+          },
+          "criterion": {
+            "vehicles": "Vehicule în observare (zilnic)",
+            "km": "Km parcurși în fereastră",
+            "duration": "Durată (zile consecutive cu date)",
+            "completeness": "Completitudinea seriilor",
+            "gnss": "Calitate GNSS",
+            "rejections": "Respingeri la validare",
+            "freshness": "Prospețime p95",
+            "obu_events": "Evenimente OBU ≤ 15 min",
+            "registry": "Registru fără neconcordanțe",
+            "availability": "Disponibilitatea interfeței",
+            "security": "Securitate (constatări critice/mari)",
+            "dossier": "Dosar valid (pașii 2–4)"
+          },
+          "threshold": {
+            "vehicles": "≥ {{t}}",
+            "km": "≥ {{t}} km / 7 zile",
+            "duration": "{{t}} zile",
+            "completeness": "≥ {{t}}% la 30 s",
+            "gnss": "≥ {{t}}% fără avertisment",
+            "rejections": "≤ {{t}}%; zero ceas/ordine",
+            "freshness": "≤ {{t}} min",
+            "obu_events": "în scenariile de test",
+            "registry": "zero",
+            "availability": "≥ {{t}}%",
+            "security": "zero",
+            "dossier": "toate documentele valide"
+          },
+          "clockOrder": "ceas/ordine: {{n}}",
+          "ok": "OK",
+          "missing": "lipsă",
+          "yes": "da",
+          "no": "nu",
+          "footer": "„Gata de integrare” ≠ aprobarea CNAIR. Ziua {{day}}/7 de observare.",
+          "notStarted": "„Gata de integrare” ≠ aprobarea CNAIR. Observarea nu a pornit încă.",
+          "col": {
+            "criterion": "Criteriu",
+            "value": "Valoare măsurată",
+            "threshold": "Prag",
+            "result": "Rezultat"
+          }
+        },
+        "automatic": {
+          "text": "Pașii 5–6 se calculează din scorecard; apoi o a doua persoană aprobă, CNAIR este notificat (cu cel puțin 30 de zile înainte) și pornește producția limitată.",
+          "request": "Cere aprobare (four-eyes)",
+          "notify": "Marchează CNAIR ca notificat",
+          "limited": "Pornește producția limitată",
+          "done": "Pas deja făcut",
+          "awaitingApproval": "Se așteaptă aprobarea",
+          "scorecardIncomplete": "Scorecard incomplet",
+          "approvalFirst": "Întâi aprobarea",
+          "cnairFirst": "Întâi notificarea CNAIR",
+          "pending": "Aprobare cerută de {{user}} pe {{date}}: trebuie să aprobe o a doua persoană.",
+          "approved": "Aprobat",
+          "decided": "de {{user}} pe {{date}}",
+          "rejected": "Aprobare respinsă de {{user}} pe {{date}}: MDP-ul rămâne în observare.",
+          "errors": {
+            "fourEyes": "Tu ai cerut aprobarea: trebuie să aprobe o a doua persoană.",
+            "changed": "MDP-ul s-a schimbat între timp: reîncarcă pagina."
+          },
+          "skip": "Pasul 5: Observație 7 zile — Skip (necesită aprobator)",
+          "skipWaiting": "Se așteaptă aprobarea unei a doua persoane",
+          "skipReady": "MDP-ul e gata de integrare: cere aprobarea",
+          "skipPending": "Skip-ul pasului așteaptă aprobarea unei a doua persoane (Control → Aprobări four-eyes).",
+          "needsIp": "Permiteți mai întâi cel puțin un IP (sau *) în Acces și tuneluri",
+          "needsCertificate": "Emiteți mai întâi un certificat client în Acces și tuneluri",
+          "ipCheck": "IP permis (sau *)",
+          "certificateCheck": "Certificat client valid"
+        },
+        "requests": {
+          "title": "Cereri",
+          "subtitle": "extindere cotă, schimbare IP, înrolare vehicule: MDP-ul cere, CargoTrack decide",
+          "loadError": "Cererile nu au putut fi încărcate.",
+          "col": {
+            "id": "ID",
+            "mdp": "MDP",
+            "type": "Tip",
+            "detail": "Detaliu",
+            "requestedBy": "Cerut de",
+            "date": "Data",
+            "status": "Status"
+          },
+          "type": {
+            "QUOTA_EXTENSION": "Extindere cotă",
+            "IP_CHANGE": "Schimbare IP",
+            "VEHICLE_ENROLMENT": "Înrolare vehicul"
+          },
+          "status": {
+            "PENDING": "În așteptare",
+            "FOR_APPROVAL": "La aprobare",
+            "APPROVED": "Aprobată",
+            "REJECTED": "Respinsă"
+          },
+          "quota": "{{from}} → {{to}} vehicule",
+          "quotaDecided": "{{to}} vehicule",
+          "send": "Trimite la aprobare",
+          "errors": {
+            "fourEyes": "Tu ai trimis-o la aprobare: trebuie să aprobe o a doua persoană.",
+            "changed": "Cererea s-a schimbat între timp: reîncarcă pagina."
+          }
+        },
+        "decideInControl": "Decide în Control → Aprobări four-eyes"
+      },
+      "mdps": {
+        "internal": "MDP intern",
+        "noHealth": "Încă nu există date de sănătate.",
+        "healthy": "sănătos",
+        "loadError": "MDP nu au putut fi încărcați.",
+        "empty": "Niciun MDP încă.",
+        "kpi": {
+          "accepted": "acceptate intern",
+          "ackadu2": "AckAdu 2",
+          "freshness": "p95 prospețime"
+        },
+        "issue": {
+          "transmissionStopped": "transmisie oprită",
+          "rejections": "respingeri peste prag",
+          "ackadu": "AckAdu 3/4 ridicat",
+          "freshness": "p95 prospețime > 5 min",
+          "collision": "coliziune OBU ID",
+          "certificate": "certificatul mTLS expiră curând"
+        },
+        "badge": {
+          "certExpires": "certificatul expiră în {{n}} zile ({{date}})",
+          "noticeLeft": "preaviz: mai sunt {{n}} zile",
+          "noticeEnded": "preavizul s-a încheiat acum {{n}} zile"
+        },
+        "stage": {
+          "CANDIDATE": "Candidat",
+          "OBSERVATION": "Observație",
+          "LIMITED_PRODUCTION": "Producție limitată",
+          "PRODUCTION": "Producție",
+          "SUSPENDED": "Suspendat",
+          "APPROVED": "Aprobat",
+          "CNAIR_NOTIFIED": "CNAIR notificat"
+        },
+        "status": {
+          "RUNNING": "Activ",
+          "HOLD": "În așteptare",
+          "QUARANTINE": "Carantină",
+          "DROP": "Respins",
+          "VALIDATE_ONLY": "Doar validare",
+          "SUSPENDED": "Suspendat"
+        },
+        "type": {
+          "TELEMATICS": "telematică",
+          "OBU_SUPPLIER": "furnizor OBU",
+          "PLATFORM": "platformă"
+        },
+        "commercial": {
+          "NEW": "Nou",
+          "ACTIVE": "Activ",
+          "WARNING_LIMIT": "Limită de avertizare",
+          "NOTICE_PERIOD": "Perioadă de preaviz",
+          "COMMERCIALLY_BLOCKED": "Blocat comercial"
+        },
+        "limits": {
+          "title": "Limitele de credit ale MDP",
+          "subtitle": "expunere = facturat neîncasat + confirmat de CNAIR nefacturat + estimat neconfirmat; schimbarea limitelor necesită aprobare four-eyes (Finance sau Super Admin propune, Approver aprobă)",
+          "filter": "Filtru…",
+          "count": "{{n}} rânduri",
+          "csv": "CSV",
+          "loadError": "Limitele de credit nu au putut fi încărcate.",
+          "empty": "Nu există date în tabel.",
+          "internal": "MDP intern: clienți direcți, fără limită",
+          "days": "{{n}} zile",
+          "edit": "Editează limita",
+          "pendingLimits": "limite în așteptarea aprobării",
+          "pendingBlock": "blocare în așteptarea aprobării",
+          "col": {
+            "name": "MDP",
+            "status": "Status comercial",
+            "exposure": "Expunere",
+            "utilization": "Utilizare",
+            "limits": "Limită avertizare / credit",
+            "warningLimit": "Limită avertizare",
+            "creditLimit": "Limită credit",
+            "markup": "Adaos (intern)",
+            "term": "Termen de plată"
+          }
+        },
+        "limitForm": {
+          "title": "Limită de credit · {{name}}",
+          "subtitle": "limitele de credit și de avertizare se aplică după aprobarea unei a doua persoane (four-eyes); adaosul, termenul de plată și preavizul se salvează direct și se înregistrează în jurnal",
+          "status": "Status",
+          "exposureNow": "Expunere acum",
+          "ofCurrent": "{{n}}% din limita actuală",
+          "withNew": "Cu noua limită",
+          "stillOver": "tot peste limită",
+          "atWarning": "la avertizare",
+          "subWarning": "sub avertizare",
+          "credit": "Limită de credit (RON)",
+          "warning": "Limită de avertizare (RON), implicit 80%",
+          "markup": "Adaos CargoTrack (%)",
+          "paymentTerm": "Termen de plată (zile)",
+          "notice": "Perioadă de preaviz (zile)",
+          "reason": "Motivul schimbării limitei (intră în cererea four-eyes și în jurnal)",
+          "save": "Salvează",
+          "sendForApproval": "Trimite spre aprobare (four-eyes)",
+          "requested": "Schimbarea limitei pentru „{{name}}” a fost trimisă spre aprobare (four-eyes).",
+          "saved": "Termenii comerciali pentru „{{name}}” au fost salvați.",
+          "errors": {
+            "creditRequired": "Limita de credit este obligatorie (număr > 0)",
+            "warning": "Limita de avertizare trebuie să fie mai mică decât limita de credit",
+            "number": "Număr, cel mult 2 zecimale",
+            "wholeNumber": "Număr întreg",
+            "noticeRequired": "Perioada de preaviz este obligatorie",
+            "reason": "Pentru cererea de aprobare este obligatoriu un motiv cu cel puțin o literă",
+            "pending": "Există deja o cerere de schimbare a limitei în așteptare",
+            "server": "Modificările nu au putut fi salvate. Încearcă din nou."
+          }
+        },
+        "tabs": {
+          "health": "Sănătate & SLA",
+          "vehicles": "Vehicule",
+          "rejections": "Respingeri și motive",
+          "access": "Acces și tunel",
+          "control": "Control",
+          "commercial": "Comercial",
+          "contracts": "Contracte",
+          "pushes": "Push-uri"
+        },
+        "detail": {
+          "back": "toți MDP",
+          "notFound": "MDP-ul nu a fost găsit.",
+          "loadError": "MDP-ul nu a putut fi încărcat.",
+          "accessText": "Accesul și tunelurile se administrează pe pagina globală. Deschide-o filtrată pentru {{name}}.",
+          "controlText": "Controlul transmisiei se administrează pe pagina globală Control. Deschide-o pentru {{name}}.",
+          "open": "Deschide",
+          "comingSoon": "Acest tab vine într-un pas următor."
+        },
+        "health": {
+          "freshness": "p95 prospețime",
+          "completeness": "Completitudine",
+          "gnss": "Calitate GNSS",
+          "contribution": "Contribuție la SLA-ul agregat",
+          "penalty": "Penalitate bilaterală",
+          "thresholdMin": "prag {{n}} min",
+          "thresholdPct": "prag {{n}}%",
+          "estimate": "estimare",
+          "chartTitle": "p95 prospețime, 30 de zile (SLA-ul propriu al MDP-ului)"
+        },
+        "vehicles": {
+          "col": {
+            "plate": "Nr. înmatriculare",
+            "obuNo": "obuNo",
+            "producer": "Producător OBU",
+            "client": "Client",
+            "registry": "Registru STRR",
+            "transmission": "Transmisie",
+            "lastPosition": "Ultima poziție"
+          },
+          "minutes": "{{n}} min",
+          "loadError": "Vehiculele nu au putut fi încărcate."
+        },
+        "rejections": {
+          "col": {
+            "rule": "Regulă",
+            "meaning": "Ce înseamnă",
+            "effect": "Efect",
+            "fix": "Cum se rezolvă",
+            "positions": "Poziții",
+            "vehicles": "Vehicule afectate"
+          },
+          "loadError": "Motivele respingerilor nu au putut fi încărcate."
+        },
+        "commercialTab": {
+          "loadError": "Datele comerciale nu au putut fi încărcate.",
+          "status": "Status comercial",
+          "exposure": "Expunere",
+          "ofCredit": "{{n}}% din limita de credit",
+          "endClients": "Clienți finali",
+          "vehicles": "Vehicule",
+          "exposureTitle": "Expunere față de limite",
+          "exposureSubtitle": "facturat neîncasat + confirmat de CNAIR nefacturat + estimat neconfirmat",
+          "unpaid": "Facturat, neîncasat",
+          "unbilled": "Confirmat de CNAIR, nefacturat",
+          "estimated": "Estimat, neconfirmat",
+          "total": "Expunere totală",
+          "notice": "Perioadă de preaviz",
+          "noticeBlocked": "încheiată: blocat comercial (four-eyes)",
+          "noticeExpired": "început {{date}}, {{n}} zile → EXPIRAT",
+          "noticeRunning": "început {{date}}, {{n}} zile → se încheie {{end}}",
+          "termsTitle": "Condiții comerciale (din contract)",
+          "termsSubtitle": "adaosul nu este afișat MDP-ului; comisionul CNAIR → CargoTrack este separat",
+          "taxCode": "CUI",
+          "contract": "Contract",
+          "limits": "Limită de avertizare / credit",
+          "markup": "Adaos CargoTrack",
+          "paymentTerm": "Termen de plată",
+          "creditLimit": "Limită de credit",
+          "warningLimit": "Limită de avertizare",
+          "edit": "Editează (limitele cer four-eyes)",
+          "limitPending": "Cerere de limită în așteptare",
+          "block": {
+            "button": "Cere blocare comercială (four-eyes)",
+            "afterNotice": "Doar după încheierea preavizului",
+            "pending": "Cerere de blocare în așteptare",
+            "title": "Cere blocarea comercială a {{name}} (four-eyes)",
+            "text": "{{n}} vehicule devin SUSPENDED și sunt scoase din registrul TollRo după confirmarea ultimelor declarații. Transmisia datelor NU se oprește: este diferit de kill switch-ul din tab-ul Control. Reactivarea cere reînregistrare (vehicleId nou).",
+            "conflict": "Blocarea nu poate fi cerută acum: preavizul nu s-a încheiat, MDP-ul este deja blocat sau o blocare așteaptă deja aprobare.",
+            "done": "Blocarea comercială a „{{name}}” a fost trimisă spre aprobare (four-eyes)."
+          },
+          "reactivate": {
+            "button": "Reactivează după plată",
+            "title": "Reactivează {{name}} după plată",
+            "text": "Vehiculele sunt reînregistrate în TollRo (POST nou, vehicleId nou legat de înregistrarea veche) și așteaptă propagarea (≤ 60 min).",
+            "conflict": "MDP-ul nu mai este blocat comercial.",
+            "done": "„{{name}}” a fost reactivat."
+          },
+          "clients": {
+            "title": "Clienți finali",
+            "empty": "Niciun client încă.",
+            "col": {
+              "name": "Client",
+              "country": "Țară",
+              "taxCode": "CUI",
+              "vehicles": "Vehicule",
+              "errors": "Cu erori"
+            }
+          },
+          "invoices": {
+            "title": "Facturi CargoTrack → MDP",
+            "subtitle": "date predate sistemului financiar (facturarea electronică rămâne în afara hub-ului)",
+            "empty": "Nicio factură.",
+            "col": {
+              "number": "Nr.",
+              "period": "Perioadă CNAIR",
+              "amount": "Sumă",
+              "dueDate": "Scadență",
+              "status": "Status"
+            },
+            "status": {
+              "ISSUED": "Emisă",
+              "PAID": "Plătită",
+              "OVERDUE": "Restantă"
+            }
+          },
+          "history": {
+            "title": "Istoric comercial (jurnal)",
+            "empty": "Nicio acțiune încă.",
+            "kind": {
+              "TERMS_EDITED": "Condiții modificate",
+              "REACTIVATED": "Reactivat după plată",
+              "LIMIT_CHANGE": "Modificare de limită cerută",
+              "BLOCK_COMMERCIAL": "Blocare comercială cerută"
+            },
+            "request": {
+              "PENDING": "în așteptarea aprobării",
+              "APPROVED": "aprobată",
+              "REJECTED": "respinsă",
+              "WITHDRAWN": "retrasă",
+              "EXPIRED": "expirată"
+            }
+          },
+          "noTerms": "MDP-ul nu are încă termeni comerciali: se stabilesc la pasul de contract din onboarding."
+        },
+        "contracts": {
+          "title": "Contracte și anexe",
+          "subtitle": "contract comercial, GDPR, termeni și condiții și alte anexe pentru {{name}} — CargoTrack le generează și le trimite; MDP-ul încarcă copia semnată în propriul portal",
+          "loadError": "Contractele nu au putut fi încărcate.",
+          "empty": "Niciun contract încă.",
+          "category": {
+            "COMMERCIAL": "Contract comercial",
+            "GDPR": "GDPR / Acord de prelucrare a datelor",
+            "TERMS": "Termeni și condiții",
+            "OTHER": "Altă anexă"
+          },
+          "status": {
+            "GENERATED": "Generat",
+            "SENT": "Trimis",
+            "SIGNED": "Semnat"
+          },
+          "col": {
+            "category": "Categorie",
+            "document": "Document",
+            "status": "Status",
+            "generated": "Generat",
+            "sent": "Trimis",
+            "signed": "Semnat",
+            "actions": "Acțiuni"
+          },
+          "upload": "Încarcă document",
+          "generate": "Generează din șablon",
+          "notYet": "Disponibil într-un pas următor",
+          "uploadForm": {
+            "title": "Încarcă document",
+            "subtitle": "pentru un document deja semnat — se înregistrează direct, fără pasul de trimitere",
+            "file": "Fișier",
+            "submit": "Încarcă",
+            "done": "„{{name}}” a fost încărcat.",
+            "errors": {
+              "notPdf": "Sunt acceptate doar fișiere PDF.",
+              "tooLarge": "Fișierul este prea mare."
+            }
+          },
+          "generateForm": {
+            "title": "Generează din șablon",
+            "choose": "— alege —",
+            "merged": "Preluat din fișa MDP-ului:",
+            "field": {
+              "partner": "MDP",
+              "contractRef": "Referință contract",
+              "creditLimit": "Limită de credit",
+              "warningLimit": "Limită de avertizare",
+              "markup": "Adaos",
+              "paymentTerm": "Termen de plată",
+              "notice": "Perioadă de preaviz"
+            },
+            "missingValue": "lipsește",
+            "submit": "Generează",
+            "done": "„{{name}}” a fost generat.",
+            "errors": {
+              "missing": "Lipsesc date din fișa MDP-ului: completează-le înainte de generare."
+            },
+            "noTemplate": "fără șablon"
+          },
+          "download": "Descarcă",
+          "errors": {
+            "fileMissing": "Fișierul documentului lipsește din stocare."
+          }
+        },
+        "settings": {
+          "title": "Setări MDP",
+          "save": "Salvează",
+          "saved": "Salvat"
+        },
+        "rateLimits": {
+          "sub": "Peste ele API-ul de poziții răspunde 429; gol = implicit",
+          "refusedToday": "{{n}} refuzate azi (429)",
+          "positions": "Poziții pe secundă",
+          "requests": "Pachete pe secundă",
+          "default": "implicit",
+          "invalid": "O limită este un număr întreg de cel puțin 1 (sau gol)."
+        },
+        "obuPrefix": {
+          "title": "Prefix OBU",
+          "sub": "Primele 4 cifre ale numerelor OBU ale vehiculelor MDP-ului; unic între MDP-uri",
+          "mdpId": "Id MDP",
+          "mdpIdHint": "În CTS: variabila de config tollro_hub_sales_partner_id",
+          "copy": "Copiază",
+          "copied": "Copiat",
+          "none": "nesetat – MDP-ul nu poate înregistra vehicule",
+          "invalid": "Prefixul are exact 4 cifre.",
+          "taken": "Alt MDP are deja acest prefix."
+        },
+        "push": {
+          "sub": "Hub-ul trimite (POST) fiecare schimbare de status a unui vehicul la acest url, semnată cu secretul (HMAC-SHA256)",
+          "url": "Url push",
+          "secret": "Secret",
+          "secretSet": "setat",
+          "secretUnset": "nesetat",
+          "secretKept": "lasă gol ca să rămână cel actual",
+          "secretNew": "cel puțin 16 caractere",
+          "secretHint": "În CTS: variabila de config tollro_hub_push_secret, cu aceeași valoare",
+          "none": "nesetat – nu se trimite nimic",
+          "invalid": "Sunt necesare un url http(s) și un secret de cel puțin 16 caractere."
+        },
+        "pushes": {
+          "title": "Push-uri trimise către MDP",
+          "sub": "Fiecare schimbare de status a unui vehicul trimisă de hub la URL-ul de push al MDP-ului: ce s-a trimis și ce a răspuns MDP-ul",
+          "from": "De la",
+          "to": "Până la",
+          "total": "{{n}} push-uri",
+          "empty": "Niciun push în aceste zile.",
+          "when": "Salvat la",
+          "vehicle": "Vehicul (OBU)",
+          "status": "Status trimis",
+          "answer": "Răspuns",
+          "attempts": "Încercări",
+          "gaveUp": "fără răspuns, abandonat",
+          "pending": "în așteptare",
+          "url": "Url",
+          "error": "Eroare",
+          "payload": "Payload trimis",
+          "response": "Răspunsul MDP-ului",
+          "more": "Încarcă mai multe"
+        },
+        "showRemoved": "Arată șterse",
+        "removed": "Șters",
+        "delete": {
+          "button": "Șterge MDP",
+          "remove": "Elimină",
+          "pending": "Ștergere în așteptare",
+          "title": "Ștergi {{name}}?",
+          "text": "O a doua persoană trebuie să aprobe ștergerea în Control. Posibil doar când toate vehiculele și toți utilizatorii MDP-ului sunt șterși, în afară de adminii MDP, care se șterg odată cu MDP-ul.",
+          "conflict": "MDP-ul nu poate fi șters: este cel intern, mai are vehicule neșterse sau alți utilizatori decât adminii MDP, ori o cerere așteaptă deja.",
+          "sent": "Ștergere solicitată: o a doua persoană trebuie să o aprobe în Control.",
+          "usersLeft": "{{name}} mai are {{n}} utilizator(i) în afară de adminii MDP: șterge-i întâi din Utilizatori."
+        }
+      },
+      "tickets": {
+        "status": {
+          "NEW": "Nou",
+          "IN_PROGRESS": "În lucru",
+          "AWAITING_MDP": "Așteaptă răspunsul partenerului",
+          "RESOLVED": "Rezolvat",
+          "CLOSED": "Închis"
+        },
+        "priority": {
+          "URGENT": "Urgent",
+          "HIGH": "Ridicată",
+          "NORMAL": "Normală"
+        },
+        "category": {
+          "FINE": "Amendă",
+          "VEHICLE_REGISTRATION": "Vehicul / înregistrare TollRo",
+          "TOLLING_AMOUNT": "Taxare / sumă",
+          "INVOICE_FINANCE": "Factură / financiar",
+          "TECHNICAL_API": "Tehnic / integrare API",
+          "ACCOUNT_ACCESS": "Cont / acces",
+          "OTHER": "Altele"
+        },
+        "source": {
+          "MDP": "Deschis de MDP",
+          "AUTOMATIC": "Creat automat"
+        },
+        "tab": {
+          "open": "Deschise",
+          "awaiting": "Așteaptă partenerul",
+          "done": "Rezolvate / închise",
+          "all": "Toate"
+        },
+        "kpi": {
+          "open": "Deschise",
+          "new": "Noi, nepreluate",
+          "overdue": "SLA depășit",
+          "awaiting": "Așteaptă MDP",
+          "overdueHint": "click: doar cele depășite"
+        },
+        "col": {
+          "ticket": "Tichet",
+          "category": "Categorie",
+          "priority": "Prioritate",
+          "status": "Stare",
+          "owner": "Responsabil",
+          "sla": "SLA primul răspuns",
+          "messages": "Mesaje",
+          "updated": "Actualizat"
+        },
+        "sla": {
+          "ON_TIME": "La timp",
+          "LATE_REPLY": "Răspuns întârziat",
+          "OVERDUE": "Depășit",
+          "RUNNING": "În curs",
+          "NONE": "—"
+        },
+        "side": {
+          "MDP": "MDP",
+          "CARGOTRACK": "CargoTrack",
+          "SYSTEM": "Sistem"
+        },
+        "tabsLabel": "Filtrează tichetele",
+        "take": "Preia",
+        "taken": "Tichetul {{number}} a fost preluat",
+        "takeConflict": "Tichetul {{number}} este deja preluat sau închis",
+        "takeError": "Tichetul {{number}} nu a putut fi preluat",
+        "slaDue": "Termen primul răspuns: {{date}}",
+        "lastFrom": "ultimul: {{side}}",
+        "empty": "Niciun tichet.",
+        "loadError": "Tichetele nu au putut fi încărcate.",
+        "dialog": {
+          "close": "Închide",
+          "opened": "Deschis {{date}}",
+          "mdp": "MDP {{id}}",
+          "owner": "Responsabil: {{name}}",
+          "noOwner": "Fără responsabil",
+          "slaTarget": "Țintă primul răspuns: {{hours}} h",
+          "details": "Detalii",
+          "replyLabel": "Răspuns",
+          "attach": "Atașează fișier",
+          "removeFile": "Elimină fișierul",
+          "send": "Trimite",
+          "sendAwait": "Trimite și așteaptă MDP",
+          "resolve": "Rezolvat",
+          "closePermanently": "Închide definitiv",
+          "reopen": "Redeschide",
+          "resolvedNote": "Tichetul este rezolvat. Îl poți închide definitiv sau redeschide.",
+          "closedNote": "Tichetul este închis. Îl poți redeschide.",
+          "loadError": "Tichetul nu a putut fi încărcat.",
+          "sent": "Răspuns trimis",
+          "taken": "Tichetul {{number}} a fost preluat",
+          "updated": "Tichetul {{number}} a fost actualizat",
+          "fine": {
+            "title": "Amendă raportată",
+            "toVerify": "de verificat de CargoTrack",
+            "occurredAt": "Data și ora",
+            "location": "Drum / locație",
+            "amount": "Sumă",
+            "notice": "Nr. proces-verbal",
+            "create": "Creează amendă din tichet",
+            "unavailable": "Modulul Amenzi nu este disponibil încă"
+          },
+          "errors": {
+            "conflict": "Tichetul s-a schimbat între timp (preluat de altcineva, rezolvat sau închis). Datele au fost reîncărcate.",
+            "blank": "Scrie un răspuns.",
+            "fileEmpty": "Fișierul este gol.",
+            "fileTooLarge": "Fișierul este prea mare.",
+            "fileType": "Tipul fișierului nu este acceptat.",
+            "generic": "Acțiunea nu a reușit. Încearcă din nou."
+          },
+          "replyPlaceholder": "Scrie un răspuns…",
+          "slaLine": "SLA primă reacție: {{sla}} (țintă {{hours}} h)",
+          "closeWindow": "Închide fereastra"
+        },
+        "list": {
+          "title": "Tichete primite",
+          "subtitle": "Tichetele deschise de MDPs; click pe un rând deschide conversația"
+        },
+        "count": "{{n}} tichete",
+        "countOne": "{{n}} tichet"
+      },
+      "finance": {
+        "estimateTip": "Estimare: calculată de hub din pozițiile trimise și tarifele oficiale. Valorile finale vin din decontul CNAIR.",
+        "tabs": {
+          "periods": "Perioade",
+          "reconciliation": "Reconciliere",
+          "commercial": "Comercial MDP",
+          "invoices": "Facturi"
+        },
+        "kpi": {
+          "currentPeriod": "Perioada curentă",
+          "currentPeriodHint": "reconciliere —",
+          "invoicedByCnair": "Facturat de CNAIR",
+          "inDispute": "În dispută",
+          "omitted": "Omise TollRo",
+          "allPeriods": "toate perioadele",
+          "cnairCost": "1 · Cost CNAIR (cota MDPilor)",
+          "allocated": "2 · Alocat MDPilor",
+          "allocatedHint": "diferențele în analiză nu se alocă",
+          "toInvoice": "3 · De facturat MDPilor",
+          "toInvoiceHint": "cost alocat + adaos",
+          "currentPeriodReconciled": "reconciliere {{pct}}%"
+        },
+        "periods": {
+          "title": "Perioade de decontare cu CNAIR",
+          "subtitle": "Hub-ul nu ține portofel și nu facturează clienți; doar reconciliază.",
+          "empty": "Nicio perioadă de decontare încă."
+        },
+        "reconciliation": {
+          "title": "Reconciliere pe trei niveluri (MDPi cu relație comercială)",
+          "subtitle": "comisionul CNAIR → CargoTrack este separat de adaos și nu se arată MDPilor",
+          "empty": "Nimic de reconciliat încă.",
+          "differences": "Vehicule cu diferențe (nealocate până la clarificare):",
+          "noDifferences": "Niciun vehicul cu diferențe."
+        },
+        "pab": {
+          "title": "PAB pe MDP (comercial)",
+          "subtitle": "estimat (km × 0,62 RON/km, I-1) vs. confirmat de CNAIR · exclude MDPul intern (clienții direcți CargoTrack)",
+          "empty": "Niciun MDP cu relație comercială încă."
+        },
+        "limits": {
+          "title": "Limitele de credit ale MDPilor",
+          "subtitle": "expunere = facturat neplătit + confirmat de CNAIR nefacturat + estimat neconfirmat; schimbarea limitelor cere aprobare four-eyes (Financiar sau Super Admin propune, Aprobatorul aprobă)",
+          "empty": "Niciun MDP încă."
+        },
+        "invoices": {
+          "title": "Facturi CargoTrack → MDP",
+          "subtitle": "„De facturat (calculat)” este cifra hub-ului pentru ultima perioadă închisă (cost CNAIR + adaos); hub-ul predă datele sistemului financiar și nu emite e-facturi",
+          "empty": "Nicio factură."
+        },
+        "col": {
+          "period": "Perioadă",
+          "status": "Stare",
+          "invoiced": "Facturat",
+          "reconciled": "Reconciliat",
+          "dispute": "Dispută",
+          "due": "Scadență",
+          "paid": "Plătit",
+          "mdp": "MDP",
+          "allocated": "Alocat (cost CNAIR)",
+          "markup": "Adaos",
+          "toInvoice": "De facturat",
+          "vehicle": "Vehicul",
+          "client": "Client",
+          "amount": "Sumă",
+          "cause": "Cauză probabilă",
+          "vehicles": "Vehicule",
+          "estimatedCurrent": "Estimat perioada curentă",
+          "estimatedClosed": "Estimat ultima perioadă închisă",
+          "confirmed": "Confirmat de CNAIR",
+          "difference": "Diferență",
+          "commercialStatus": "Stare comercială",
+          "exposure": "Expunere",
+          "utilization": "Utilizare",
+          "limits": "Avertizare / limită de credit",
+          "markupInternal": "Adaos (intern)",
+          "paymentTerm": "Termen de plată",
+          "number": "Nr.",
+          "calculated": "De facturat (calculat)"
+        },
+        "periodStatus": {
+          "OPEN": "DESCHISĂ",
+          "RECONCILING": "ÎN RECONCILIERE",
+          "CLOSED": "ÎNCHISĂ"
+        }
+      },
+      "now": {
+        "empty": "Nimic în această categorie.",
+        "loadError": "Pagina de start nu a putut fi încărcată.",
+        "health": "MDP",
+        "noMdp": "Încă nu există MDP-uri.",
+        "cta": {
+          "control": "Control",
+          "decide": "Decide",
+          "vehicle": "Vezi vehiculul",
+          "tickets": "Tichete MDP",
+          "onboarding": "Onboarding MDP",
+          "commercial": "Comercial",
+          "fines": "Amenzi și reclamații",
+          "access": "Acces și tuneluri",
+          "audit": "Jurnal de audit",
+          "vehicles": "Vehicule",
+          "platform": "Platformă"
+        },
+        "inbox": {
+          "transmission": {
+            "title": "{{mdp}}: transmisie {{state}}",
+            "why": "declarațiile sunt reținute sau abandonate"
+          },
+          "approval": {
+            "title": "Aprobare four-eyes: {{label}}",
+            "why": "{{mdp}} · așteaptă decizia ta",
+            "waiting": "așteaptă decizia ta",
+            "mine": "inițiată de tine; așteaptă o a doua persoană"
+          },
+          "duplicate": {
+            "title": "Coliziune OBU ID {{obu}}",
+            "why": "{{plate}} ({{mdp}}): date în carantină până la clarificare"
+          },
+          "ticket": {
+            "title": "Tichet TK-{{number}} · {{mdp}}",
+            "overdue": "Tichet TK-{{number}} · {{mdp}}: SLA depășit",
+            "why": "{{label}}"
+          },
+          "onboarding": {
+            "title": "Cerere MDP nouă: {{name}}",
+            "why": "pasul curent:"
+          },
+          "commercial": {
+            "WARNING_LIMIT": {
+              "title": "{{mdp}}: limita de avertizare atinsă ({{pct}}%)",
+              "why": "MDP-ul și Finance au fost notificați"
+            },
+            "NOTICE_PERIOD": {
+              "title": "{{mdp}}: limita de credit depășită, perioada de preaviz curge",
+              "why": "după preaviz, vehiculele pot fi scoase din registrul TollRo"
+            },
+            "COMMERCIALLY_BLOCKED": {
+              "title": "{{mdp}}: blocat comercial",
+              "why": "vehiculele sunt suspendate; reactivarea urmează plății"
+            }
+          },
+          "request": {
+            "title": "Cerere MDP · {{mdp}}",
+            "why": "{{label}}"
+          },
+          "fine": {
+            "title": "Amendă nouă {{plate}} (fără reclamație)",
+            "why": "{{mdp}}: deschide o reclamație dacă se poate contesta"
+          },
+          "claim": {
+            "title": "Reclamație {{label}}",
+            "passed": "{{mdp}}: termenul de contestare a trecut",
+            "soon": "{{mdp}}: termenul de contestare expiră în 2 zile"
+          },
+          "apiKey": {
+            "expired": "Cheia API {{name}} a expirat",
+            "expiring": "Cheia API {{name}} expiră în 30 de zile",
+            "why": "{{mdp}}: trece sistemele pe o cheie nouă"
+          },
+          "technicalKey": {
+            "expired": "Cheia contului tehnic {{name}} a expirat",
+            "expiring": "Cheia contului tehnic {{name}} expiră în 30 de zile",
+            "why": "{{mdp}}: trece sistemul pe o cheie nouă"
+          },
+          "registration": {
+            "title": "Cerere nouă de înregistrare vehicul: {{plate}} · {{mdp}}",
+            "NEW": "cerere preluată; urmează trimiterea spre procesare",
+            "IN_PROGRESS": "în curs de înregistrare la TollRo"
+          },
+          "blocked": {
+            "title": "{{mdp}}: {{n}} încercări de ingestie refuzate (24 h)",
+            "why": "IP nepermis sau certificat invalid: vezi Access & tunnels"
+          },
+          "certificate": {
+            "partner": "{{mdp}}: certificatul de ingestie expiră în 30 de zile",
+            "signing": "Certificatul de partener CNAIR al CargoTrack expiră în 30 de zile",
+            "why": "Reînnoiește-l cu cel puțin 30 de zile înainte de expirare"
+          },
+          "auditChain": {
+            "title": "Lanțul de hash-uri al jurnalului este rupt (intrarea {{seq}})",
+            "why": "Jurnalul poate fi alterat: investighează"
+          },
+          "master": {
+            "title": "Toată transmisia către CNAIR este oprită",
+            "why": "Declarațiile sunt reținute până când o a doua persoană aprobă reluarea"
+          },
+          "suspended": {
+            "title": "OBU suspendat: {{plate}} ({{mdp}})",
+            "why": "OBU {{obu}}: datele nu se trimit"
+          },
+          "tollroConfig": {
+            "title": "Înregistrările de vehicule așteaptă: lipsesc variabile de config TollRo",
+            "why": "de setat în .env-ul tollro-core-process și tollro-setro-hub-api: {{missing}}"
+          },
+          "drLag": {
+            "title": "Întârzierea replicării DR este {{s}} s",
+            "why": "Peste 30 s: un failover ar pierde date"
+          }
+        },
+        "domain": {
+          "flow": "Flux de date",
+          "registry": "Registru și vehicule",
+          "commercial": "Comercial și financiar",
+          "claims": "Reclamații și amenzi",
+          "mdp": "MDP: tichete și onboarding",
+          "security": "Securitate și platformă",
+          "approvals": "Aprobări four-eyes"
+        },
+        "owner": {
+          "label": "Responsabil: {{who}}",
+          "flow": "NOC",
+          "registry": "Registru",
+          "commercial": "Finance",
+          "claims": "Registru · Finance",
+          "mdp": "NOC · Super Admin",
+          "security": "Securitate",
+          "approvals": "Aprobator"
+        },
+        "tab": {
+          "BAD": "Acționează acum",
+          "WARN": "Azi",
+          "INFO": "Informativ",
+          "ALL": "Toate"
+        },
+        "tabHint": {
+          "BAD": "blochează fluxul, bani sau un termen",
+          "WARN": "de rezolvat azi",
+          "INFO": "fără acțiune urgentă",
+          "ALL": "toate elementele, după urgență"
+        },
+        "headline": {
+          "blocking": "{{n}} elemente blochează ceva acum",
+          "today": "Nimic urgent. {{n}} de rezolvat azi",
+          "clear": "Totul în regulă",
+          "blockingOne": "1 element blochează ceva acum"
+        },
+        "viewingAll": "Vizualizezi ca {{role}}: toate cele {{n}} elemente.",
+        "viewingSome": "Vizualizezi ca {{role}}: {{n}} din {{total}} elemente.",
+        "hiddenByRole": "Ascunse de filtrul pe rol:",
+        "forMyRole": "Pentru rolul meu",
+        "everything": "Tot",
+        "filter": "Filtru:",
+        "showHealthy": "Arată {{n}} MDP sănătoase"
+      },
+      "control": {
+        "approvals": {
+          "title": "Aprobări four-eyes",
+          "pending": " ({{n}} în așteptare)",
+          "subtitle": "cereri care așteaptă o a doua persoană",
+          "loadError": "Aprobările nu au putut fi încărcate.",
+          "empty": "Nicio cerere de aprobare.",
+          "col": {
+            "id": "ID",
+            "what": "Ce",
+            "initiator": "Inițiator",
+            "when": "Când",
+            "status": "Status",
+            "approver": "Aprobator",
+            "decision": "Decizie"
+          },
+          "status": {
+            "PENDING": "În așteptare",
+            "APPROVED": "Aprobată",
+            "REJECTED": "Respinsă",
+            "WITHDRAWN": "Retrasă",
+            "EXPIRED": "Expirată"
+          },
+          "what": {
+            "LIMIT_CHANGE": "Limită de credit · {{subject}}: {{from}} → {{to}} RON",
+            "BLOCK_COMMERCIAL": "Blocare comercială · {{subject}}",
+            "ONBOARDING_TERMS": "Termeni onboarding · {{subject}}: limită de credit {{to}} RON",
+            "ONBOARDING_APPROVAL": "Aprobare onboarding · {{subject}}",
+            "MDP_REQUEST": "Cerere MDP · {{subject}} {{ip}}",
+            "ALLOWLIST": "Listă IP {{action}} · {{subject}} {{ip}}",
+            "RESUME_MASTER": "Reluare transmisie master",
+            "RESUME_FPD": "Reluare {{subject}}",
+            "RELEASE_QUARANTINE": "Ridicare carantină · {{subject}}",
+            "DEREGISTER_VEHICLE": "Ștergere vehicul {{plate}} · {{subject}}",
+            "DR_FAILOVER": "Failover DR către {{to}}",
+            "PROMOTE": "Promovare {{version}} în producție",
+            "ROLLBACK": "Revenire la {{version}}",
+            "ONBOARDING_SKIP": "Skip onboarding · {{subject}}",
+            "VALIDATION_RULES": "Modificarea regulilor de validare {{rules}}",
+            "PARTNER_CERTIFICATE_REVOKE": "Revocarea certificatului {{serial}} al {{subject}}",
+            "DELETE_MDP": "Ștergere MDP · {{subject}}"
+          },
+          "approve": "Aprobă",
+          "reject": "Respinge",
+          "ownRequest": "Nu poți aproba propria cerere",
+          "approveTitle": "Aprobă: {{what}}",
+          "rejectTitle": "Respinge: {{what}}",
+          "approveText": "Ce schimbă se aplică imediat; motivul se înregistrează în jurnal.",
+          "rejectText": "Nu se schimbă nimic; motivul se înregistrează în jurnal.",
+          "conflict": "Cererea a fost decisă între timp sau ce schimbă s-a modificat: reîncarcă pagina.",
+          "withdraw": "Retrage"
+        },
+        "kill": {
+          "title": "Kill switch",
+          "subtitle": "Oprește transmisia către CNAIR, toată deodată sau per partener. Reluarea cere o a doua persoană.",
+          "loadError": "Starea kill switch nu a putut fi încărcată.",
+          "partners": "Parteneri",
+          "col": {
+            "partner": "Partener",
+            "state": "Stare",
+            "action": "Oprire"
+          },
+          "master": {
+            "title": "Master switch",
+            "running": "Transmisia către CNAIR rulează.",
+            "stopped": "Oprită",
+            "stop": "Oprește tot",
+            "resume": "Cere reluarea master (4 ochi)",
+            "stopTitle": "Oprește toată transmisia",
+            "stopText": "Toate declarațiile către CNAIR sunt reținute până când o a doua persoană aprobă reluarea.",
+            "resumeTitle": "Cere reluarea master",
+            "heading": "Comutator principal: tot traficul către CNAIR",
+            "transmitting": "Se transmite",
+            "stoppedTitle": "OPRIT",
+            "runningText": "O persoană autorizată poate opri imediat; efectul apare în câteva secunde. Reluarea necesită două persoane. Revizuire obligatorie în 4 h.",
+            "resumeWaiting": "O cerere de reluare așteaptă a doua persoană în Aprobări în patru ochi.",
+            "held": "{{n}} declarații reținute azi; trimise în ordine la reluare."
+          },
+          "partner": {
+            "stopTitle": "{{mode}}: {{name}}",
+            "resumeTitle": "Cere reluarea: {{name}}",
+            "resume": "Cere reluarea",
+            "text": {
+              "HOLD": "Datele sale sunt refuzate la intrare și declarațiile din coadă sunt eliminate (deocamdată, ca Drop).",
+              "DROP": "Datele sunt aruncate. Nu se poate anula.",
+              "QUARANTINE": "Datele sale sunt refuzate la intrare (securitate) și declarațiile din coadă sunt eliminate."
+            },
+            "running": "transmite normal",
+            "validateOnly": "doar validare (onboarding)",
+            "stopped": {
+              "HOLD": "în hold: date refuzate, nimic trimis la CNAIR",
+              "DROP": "aruncat: datele se pierd",
+              "QUARANTINE": "carantină de securitate: datele sunt refuzate"
+            },
+            "why": {
+              "running": "Rulează deja",
+              "role": "Rolul tău nu poate cere reluarea",
+              "pending": "O cerere de reluare așteaptă deja aprobarea"
+            },
+            "suspended": "suspendat (etapă): date refuzate",
+            "dropped": "{{n}} declarații din coadă eliminate azi"
+          },
+          "mode": {
+            "HOLD": "Hold",
+            "DROP": "Drop",
+            "QUARANTINE": "Carantină",
+            "RUNNING": "Rulează"
+          },
+          "typeToConfirm": "Scrie {{word}} pentru confirmare",
+          "resumeText": "O a doua persoană trebuie să aprobe reluarea; până atunci nu se aplică.",
+          "resumePending": "Reluare în așteptare",
+          "errors": {
+            "conflict": "Nu mai e posibil: o oprire doar escaladează sau o cerere e în așteptare.",
+            "forbidden": "Doar Securitatea poate pune sau ridica o carantină."
+          },
+          "partnersHeading": "Per MDP: un MDP nu poate ridica o oprire impusă de CargoTrack",
+          "segment": {
+            "current": "Starea curentă",
+            "useResume": "Folosește „Cere reluarea”",
+            "notAvailable": "Indisponibil pentru rolul tău sau în această stare",
+            "switch": "Trece în această stare"
+          }
+        },
+        "vehicle": {
+          "title": "Vehicul / OBU",
+          "subtitle": "ȘTERGEREA și REVOCAREA nu sunt niciodată automate: doar propuse și aprobate de două persoane",
+          "search": "Caută număr, obuNo sau client",
+          "select": "Vehicul",
+          "matches": "{{n}} rezultate",
+          "matchesOne": "{{n}} rezultat",
+          "none": "Niciun vehicul găsit.",
+          "registry": "Registru (doar CargoTrack):",
+          "obu": "OBU {{status}}",
+          "noPermission": "Doar Registry Officer",
+          "deregistered": "Vehiculul este radiat",
+          "deregisteredNote": "Radiat — înregistrează-l din nou ca vehicul nou pentru a-l folosi.",
+          "current": "Starea curentă",
+          "notNow": "Indisponibil în această stare",
+          "deleteNeeds": "Mai întâi dezactivează-l (OBU trebuie să fie INACTIVE) sau așteaptă o zi dacă înregistrarea nu a ajuns la TollRo",
+          "sent": "Modificarea a fost trimisă. Apare în scurt timp.",
+          "conflict": "Nu mai este posibil: vehiculul s-a schimbat sau o cerere așteaptă.",
+          "ACTIVE": {
+            "action": "Activează",
+            "title": "Activează {{plate}}",
+            "text": "Reia taxarea pentru acest vehicul."
+          },
+          "SUSPENDED": {
+            "action": "Suspendă",
+            "title": "Suspendă {{plate}}",
+            "text": "Oprește temporar taxarea pentru acest vehicul; declarațiile lui primesc un cod de respingere până la reactivare."
+          },
+          "INACTIVE": {
+            "action": "Dezactivează",
+            "title": "Dezactivează {{plate}}",
+            "text": "Oprește taxarea pentru acest vehicul și îl pregătește pentru ștergere (obligatoriu înainte de Șterge)."
+          },
+          "delete": {
+            "action": "Șterge",
+            "title": "Șterge {{plate}}",
+            "text": "Ștergere logică, aprobată de a doua persoană: vehiculul își păstrează istoricul și rămâne vizibil, estompat. Numărul, VIN-ul și obuNo devin libere pentru o înregistrare nouă.",
+            "sent": "Ștergere propusă: așteaptă a doua persoană în Aprobări în patru ochi."
+          }
+        }
+      },
+      "systemVariables": {
+        "title": "Variabile de sistem",
+        "empty": "Nicio variabilă.",
+        "loadError": "Variabilele nu au putut fi încărcate.",
+        "save": "Salvează",
+        "saved": "„{{name}}” salvată. Se actualizează în scurt timp.",
+        "showRemoved": "Afișează eliminate",
+        "removedLabel": "eliminată",
+        "remove": {
+          "action": "Elimină",
+          "title": "Elimini „{{name}}”?",
+          "text": "Variabila este eliminată (ștergere logică, păstrată în jurnalul de audit): serviciile o citesc ca lipsă, iar numele ei poate fi adăugat din nou. Variabilele eliminate rămân vizibile cu „Afișează eliminate”.",
+          "done": "„{{name}}” a fost eliminată."
+        },
+        "col": {
+          "variable": "Variabilă",
+          "value": "Valoare",
+          "description": "Descriere"
+        },
+        "add": {
+          "action": "Adaugă variabilă",
+          "title": "Adaugă o variabilă",
+          "save": "Adaugă"
+        },
+        "errors": {
+          "exists": "Există deja o variabilă cu acest nume.",
+          "invalid": "Unele valori nu sunt valide.",
+          "readonly": "Această variabilă este doar pentru citire.",
+          "server": "Cererea nu a putut fi trimisă. Încearcă din nou."
+        }
+      },
+      "audit": {
+        "log": {
+          "title": "Jurnal complet al operatorilor",
+          "subtitle": "Fiecare acțiune, inclusiv refuzurile, înlănțuită prin hash"
+        },
+        "chain": {
+          "intact": "lanț de hash intact",
+          "broken": "LANȚ RUPT",
+          "verify": "Verifică lanțul acum",
+          "verifiedIntact": "Verificate {{n}} intrări: lanț intact",
+          "verifiedBroken": "Verificate {{n}} intrări: lanț rupt la intrarea #{{seq}}",
+          "lastCheck": "ultima verificare"
+        },
+        "filter": {
+          "user": "Operator",
+          "action": "Acțiune",
+          "mdp": "MDP",
+          "from": "De la",
+          "all": "Toate",
+          "clear": "Șterge filtrele"
+        },
+        "col": {
+          "when": "Când",
+          "user": "Operator",
+          "action": "Acțiune",
+          "object": "Obiect",
+          "detail": "Detaliu",
+          "hash": "Hash"
+        },
+        "count": "{{n}} intrări",
+        "empty": "Nicio acțiune încă.",
+        "noMatch": "Nicio intrare nu corespunde filtrelor.",
+        "loadError": "Jurnalul nu a putut fi încărcat.",
+        "system": "Sistem",
+        "operation": {
+          "CREATED": "Creat",
+          "UPDATED": "Modificat",
+          "DELETED": "Șters",
+          "EXPORTED": "Exportat",
+          "REFUSED": "Refuzat"
+        },
+        "entity": {
+          "sales_partners": "MDP",
+          "sales_partner_commercial": "Termeni comerciali",
+          "sales_partner_contracts": "Contract MDP",
+          "sales_partner_requests": "Cerere MDP",
+          "sales_partner_clients": "Client",
+          "sales_partner_vehicles": "Vehicul",
+          "sales_partner_vehicle_documents": "Document vehicul",
+          "sales_partner_tickets": "Tichet",
+          "sales_partner_fines": "Amendă",
+          "sales_partner_claims": "Reclamație",
+          "onboarding_candidates": "Cerere onboarding",
+          "approvals": "Aprobare four-eyes",
+          "users": "Utilizator",
+          "evidence_packages": "Pachet de probe",
+          "refused_actions": "Acțiune refuzată"
+        },
+        "ai": {
+          "title": "✦ Analiză AI a jurnalului",
+          "subtitle": "asistivă: semnalează tipare; deciziile le iau oamenii",
+          "summary": "{{actions}} acțiuni ale {{operators}} operatori în ultimele 30 de zile.",
+          "toReview": "{{n}} tipare de verificat.",
+          "nothing": "Niciun tipar anormal.",
+          "noActions": "Nicio acțiune încă.",
+          "loadError": "Analiza nu a putut fi încărcată.",
+          "score": "scor {{score}}",
+          "severity": {
+            "HIGH": "Ridicat",
+            "INFO": "Info"
+          },
+          "rule": {
+            "KILL_SWITCH": "{{n}} opriri kill switch în fereastra curentă: verifică dacă sunt justificate",
+            "EXPORTS": "{{n}} exporturi de date: posibilă exfiltrare; compară cu tiparul obișnuit",
+            "REFUSED": "{{n}} acțiuni refuzate (permisiuni / four-eyes): o încercare de ocolire?",
+            "OUT_OF_HOURS": "{{n}} acțiuni în afara programului (00–06, ora României)"
+          }
+        }
+      },
+      "evidence": {
+        "build": {
+          "title": "Construiește pachet de probe",
+          "subtitle": "Pentru instanță: datele unui vehicul pe cel mult o săptămână, cu hash-uri și rădăcină Merkle",
+          "from": "De la",
+          "to": "Până la",
+          "mdp": "MDP",
+          "allPartners": "Toate MDP-urile",
+          "vehicle": "Vehicul",
+          "vehicleHint": "Alegeți un vehicul (actual sau anterior)",
+          "claim": "Reclamație legată (opțional)",
+          "none": "Niciuna",
+          "reason": "Motiv",
+          "contents": "Conținut: A. pachete brute · B. rezultatele validării și versiunile regulilor · C. declarații semnate · D. AckAdu și coduri 10xxx (pentru un MDP sau vehicul) · E. stările comutatoarelor · F. extras din jurnal cu lanț de hash · vehiculele și reclamația.",
+          "submit": "Generează și sigilează",
+          "sealing": "Se sigilează…",
+          "forbidden": "Nu ai dreptul să generezi pachete de probe",
+          "incomplete": "Completează perioada și un motiv (cel puțin 5 caractere)",
+          "done": "Pachetul {{id}} a fost generat și sigilat",
+          "error": "Pachetul nu a putut fi generat.",
+          "tooLong": "Perioada este de cel mult 7 zile",
+          "invalid": "Pachetul nu a putut fi generat: verificați perioada (cel mult 7 zile), vehiculul și reclamația.",
+          "positionsUnavailable": "Serviciul de poziții nu a putut exporta perioada acum (arhivă); încercați mai târziu.",
+          "previous": "anterior",
+          "vehicleRequired": "Alegeți vehiculul"
+        },
+        "list": {
+          "title": "Pachete emise",
+          "subtitle": "Rădăcina Merkle sigilează fișierele; verificarea recalculează hash-urile"
+        },
+        "col": {
+          "id": "ID",
+          "scope": "Domeniu",
+          "root": "Rădăcină Merkle",
+          "issued": "Emis",
+          "by": "De către",
+          "actions": "Acțiuni"
+        },
+        "download": "Descarcă",
+        "verify": "Verifică hash",
+        "verified": "hash verificat ✓",
+        "mismatch": "hash diferit ✗",
+        "empty": "Niciun pachet încă.",
+        "loadError": "Pachetele nu au putut fi încărcate.",
+        "downloadError": "Pachetul nu a putut fi descărcat.",
+        "verifyError": "Verificarea nu a putut fi făcută."
+      },
+      "sla": {
+        "period": {
+          "label": "Perioadă",
+          "month": "{{month}} (până azi)",
+          "previous_month": "{{month}}",
+          "90d": "Ultimele 90 de zile"
+        },
+        "note": "Medii ale valorilor zilnice; trend față de perioada anterioară. Verde: îndeplinit cu marjă · galben: aproape de prag · roșu: ratat.",
+        "loadError": "SLA-ul nu a putut fi încărcat.",
+        "empty": "Nu există date pentru această perioadă.",
+        "threshold": "prag",
+        "vsLast": "față de perioada anterioară",
+        "noData": "încă fără sursă de date",
+        "noPrevious": "fără date anterioare",
+        "penalties": "Total penalități MDP",
+        "estimate": "estimare pentru perioadă",
+        "aggregate": {
+          "title": "SLA agregat față de CNAIR",
+          "subtitle": "Ce vede CNAIR: un singur hub. Pragurile vin din contract."
+        },
+        "perMdp": {
+          "title": "SLA pe MDP",
+          "subtitle": "cine trage în jos agregatul"
+        },
+        "chart": {
+          "freshness": "Prospețime p95 pe MDP",
+          "freshnessSub": "minute · linia punctată = prag 5 min (mai mic e mai bine)",
+          "quality": "Completitudine și calitate GNSS pe MDP",
+          "qualitySub": "procente · liniile punctate = praguri 98% și 99,5% (mai mare e mai bine)",
+          "freshnessSeries": "Prospețime p95 (min)",
+          "completenessSeries": "Completitudine (%)",
+          "gnssSeries": "Calitate GNSS (%)"
+        },
+        "col": {
+          "mdp": "MDP",
+          "freshness": "Prospețime p95 (≤ 5 min)",
+          "completeness": "Completitudine (≥ 98%)",
+          "gnss": "Calitate GNSS (≥ 99,5%)",
+          "penalty": "Penalitate"
+        },
+        "kpi": {
+          "AVAILABILITY": "Disponibilitatea interfeței",
+          "FRESHNESS": "Prospețime p95",
+          "COMPLETENESS": "Completitudine",
+          "ACKADU2": "Rata AckAdu 2",
+          "REJECTED": "Respinse de CNAIR (4)",
+          "OBU_EVENTS": "Raportarea evenimentelor OBU",
+          "REGISTRY": "Registru propagat ≤ 24 h",
+          "INCIDENT_RESPONSE": "Răspuns la incidente critice"
+        },
+        "penaltyTip": "Estimarea penalității bilaterale pe care CargoTrack o poate factura MDP-ului"
+      },
+      "access": {
+        "tabs": {
+          "tunnels": "Tuneluri și IP-uri",
+          "blocked": "Încercări blocate",
+          "signing": "Chei și semnare",
+          "keys": "Chei API"
+        },
+        "loadError": "Datele nu au putut fi încărcate.",
+        "tunnel": {
+          "title": "Ingestie securizată",
+          "subtitle": "Tunelurile și IP-urile permise ale fiecărui partener; modificările de IP cer o a doua persoană",
+          "cert": "Certificatul expiră",
+          "ips": "IP-uri permise",
+          "addIp": "+ IP (4 ochi)",
+          "remove": "Elimină",
+          "noIps": "Niciun IP permis: MDP-ul nu poate trimite nimic.",
+          "pending": "Eliminare în așteptare",
+          "pendingAdd": "În așteptarea aprobării: adăugare {{cidr}}",
+          "empty": "Niciun tunel.",
+          "status": {
+            "UP": "Activ",
+            "DEGRADED": "Degradat",
+            "DOWN": "Căzut",
+            "UNKNOWN": "Necunoscut"
+          },
+          "transport": {
+            "MTLS": "mTLS",
+            "VPN": "VPN",
+            "PRIVATE_LINK": "Legătură privată"
+          },
+          "anyAddress": "Orice adresă (*)"
+        },
+        "ip": {
+          "addTitle": "Adaugă IP (4 ochi)",
+          "removeTitle": "Elimină IP (4 ochi)",
+          "addText": "O a doua persoană trebuie să aprobe; apoi IP-ul e activ imediat, iar {{name}} este notificat.",
+          "removeText": "O a doua persoană trebuie să aprobe; apoi IP-ul este eliminat, iar {{name}} este notificat.",
+          "ip": "Adresă IPv4, CIDR (până la /24) sau * (orice adresă)",
+          "send": "Trimite spre aprobare",
+          "sent": "Trimis spre aprobare.",
+          "errors": {
+            "alreadyAllowed": "IP-ul sau un interval care îl conține este deja permis.",
+            "invalid": "Doar o adresă IPv4, un CIDR de cel mult /24 sau *.",
+            "notFound": "IP-ul nu este în listă.",
+            "waiting": "O modificare a acestui IP așteaptă deja aprobarea."
+          },
+          "anyWarning": "* elimină restricția de IP: MDP-ul poate trimite de la orice adresă (cheia API și certificatul client se verifică în continuare).",
+          "anyRemove": "Fără * și fără alte IP-uri, MDP-ul nu mai poate trimite nimic."
+        },
+        "blocked": {
+          "title": "Încercări de ingestie blocate",
+          "subtitle": "Ultimele 7 zile, grupate pe IP, motiv și oră",
+          "count": "{{n}} rânduri",
+          "csv": "Export CSV",
+          "empty": "Nicio încercare blocată.",
+          "col": {
+            "hour": "Ora",
+            "ip": "IP",
+            "reason": "Motiv",
+            "attempts": "Încercări",
+            "partner": "Partener"
+          },
+          "reason": {
+            "IP_NOT_ALLOWED": "IP nepermis",
+            "CERT_INVALID": "Certificat invalid",
+            "CERT_EXPIRED": "Certificat expirat",
+            "CERT_REVOKED": "Certificat revocat",
+            "PARTNER_DROP": "Partener în DROP",
+            "PARTNER_QUARANTINE": "Partener în carantină",
+            "INVALID_API_KEY": "Cheie API invalidă",
+            "CERT_MISSING": "Fără certificat client",
+            "PARTNER_HOLD": "Partener în hold",
+            "PARTNER_SUSPENDED": "Partener suspendat"
+          }
+        },
+        "signing": {
+          "title": "Chei și semnare",
+          "subtitle": "Doar citire: HSM, certificatul CNAIR al CargoTrack, rotația cheilor",
+          "hsm": "HSM",
+          "subject": "Subiect certificat",
+          "serial": "Serie",
+          "expires": "Expiră",
+          "renewBy": "Reînnoire până la",
+          "rotation": "Rotația cheilor partenerilor",
+          "rotationText": "Cheile sunt valabile {{months}} luni, cu {{days}} zile de suprapunere.",
+          "note": "Certificatul se reînnoiește în afara Hub-ului.",
+          "hsmNotUsed": "Nefolosit (fișier de cheie, necerut de CNAIR)"
+        },
+        "keys": {
+          "title": "Cheile API ale partenerilor",
+          "subtitle": "Sistemele partenerilor trimit date cu ele; CargoTrack poate revoca",
+          "showRevoked": "Arată revocate ({{n}})",
+          "hideRevoked": "Ascunde revocate",
+          "empty": "Nicio cheie API.",
+          "loadError": "Cheile API nu au putut fi încărcate.",
+          "col": {
+            "id": "ID",
+            "mdp": "MDP",
+            "name": "Nume",
+            "key": "Cheie",
+            "scopes": "Scope-uri",
+            "created": "Creată",
+            "lastUsed": "Ultima utilizare",
+            "expires": "Expiră",
+            "status": "Stare",
+            "actions": "Acțiuni"
+          },
+          "status": {
+            "active": "Activă",
+            "idle": "Neutilizată",
+            "expired": "Expirată",
+            "revoked": "Revocată"
+          },
+          "revoke": {
+            "action": "Revocă",
+            "title": "Revocă cheia API",
+            "question": "Revoci cheia {{key}}? Sistemele partenerului nu mai sunt acceptate imediat, iar partenerul este notificat.",
+            "conflict": "Cheia a fost deja revocată."
+          },
+          "create": {
+            "action": "Adaugă API key",
+            "title": "API key nou pentru un MDP",
+            "mdp": "MDP",
+            "name": "Nume",
+            "nameHint": "Pentru ce e cheia, ex. Poziții – CTS (unic între cheile active ale MDP-ului)",
+            "submit": "Creează",
+            "once": "Cheia pentru {{mdp}}, afișată doar acum: copiaz-o, nu mai poate fi citită.",
+            "copy": "Copiază",
+            "copied": "Copiată",
+            "done": "Gata",
+            "errors": {
+              "notFound": "MDP-ul nu este activ.",
+              "limit": "Numele e folosit sau MDP-ul are deja 5 chei active: revocă una întâi.",
+              "create": "Cheia nu a putut fi creată, încearcă din nou."
+            }
+          },
+          "show": {
+            "action": "Arată",
+            "title": "API key {{key}}",
+            "audited": "Cheia în clar: în audit se scrie că ai văzut-o. Dă-o doar MDP-ului căruia îi aparține.",
+            "notKept": "Cheia a fost creată înainte ca cheile să fie păstrate: nu poate fi afișată. Revoc-o și creează alta.",
+            "error": "Cheia nu a putut fi citită, încearcă din nou."
+          }
+        },
+        "certs": {
+          "open": "Certificate",
+          "title": "Certificate client · {{name}}",
+          "hint": "API-ul de poziții acceptă un pachet doar cu un certificat valid al MDP-ului; unul revocat este refuzat în 30 s.",
+          "state": {
+            "valid": "Valid",
+            "expired": "Expirat",
+            "revoked": "Revocat"
+          },
+          "revocationPending": "Revocare în așteptare",
+          "revoke": "Revocă (patru ochi)",
+          "revokeSend": "Trimite la aprobare",
+          "revokedAt": "Revocat",
+          "none": "Niciun certificat: MDP-ul nu poate trimite poziții.",
+          "issueTitle": "Emite din CSR-ul MDP-ului",
+          "csr": "Cerere de semnare a certificatului (PEM)",
+          "validDays": "Zile de valabilitate (opțional)",
+          "issue": "Emite certificatul",
+          "waiting": "Se așteaptă CA-ul partenerilor…",
+          "issued": "Certificat emis.",
+          "download": "Descarcă certificatul + lanțul CA",
+          "failed": "Neemis: {{error}}",
+          "stillWaiting": "Încă neemis: redeschideți certificatele mai târziu.",
+          "errors": {
+            "csr": "Nu este o cerere de semnare PEM cu semnătură validă.",
+            "revoke": "Revocat deja sau o revocare așteaptă aprobarea."
+          }
+        }
+      },
+      "platform": {
+        "loadError": "Starea platformei nu a putut fi încărcată.",
+        "sent": "Trimis spre aprobare: o a doua persoană decide în Control.",
+        "conflict": "Nu mai e posibil: o cerere e în așteptare sau versiunea s-a schimbat.",
+        "healthy": "sănătos",
+        "unhealthy": "nesănătos",
+        "rpo": "Țintă RPO {{n}} min",
+        "nextTest": "următorul {{date}}",
+        "current": "curentă",
+        "tiles": {
+          "active": "Site activ",
+          "standby": "Standby",
+          "lag": "Întârziere replicare",
+          "rto": "Țintă RTO",
+          "test": "Ultimul test DR"
+        },
+        "health": {
+          "title": "Starea componentelor",
+          "subtitle": "HSM, STRR, coada de declarații, replicare, backup-uri",
+          "HSM": "HSM",
+          "STRR": "Conexiune STRR",
+          "QUEUE": "Coada de declarații",
+          "REPLICATION": "Replicarea bazei de date",
+          "BACKUPS": "Backup-uri"
+        },
+        "danger": {
+          "title": "Zonă periculoasă",
+          "subtitle": "Failover-ul cere o a doua persoană",
+          "text": "Failover-ul face din {{site}} site-ul activ; pierdere estimată de date {{loss}}. STRR și HSM se verifică, iar CNAIR e notificat în afara Hub-ului."
+        },
+        "failoverPending": "Failover în așteptarea aprobării",
+        "failover": {
+          "action": "Inițiază failover → {{site}}",
+          "title": "Failover către {{site}}",
+          "text": "{{site}} devine site-ul activ; pierdere estimată de date {{loss}}. O a doua persoană trebuie să aprobe."
+        },
+        "releases": {
+          "title": "Istoricul versiunilor",
+          "subtitle": "Versiuni PROD și STAGING cu testele de regresie",
+          "empty": "Nicio versiune.",
+          "col": {
+            "version": "Versiune",
+            "environment": "Mediu",
+            "regression": "Teste de regresie",
+            "released": "Publicată",
+            "notes": "Note",
+            "actions": "Acțiuni"
+          }
+        },
+        "env": {
+          "PROD": "Producție",
+          "STAGING": "Staging"
+        },
+        "regression": {
+          "PASSED": "Reușite",
+          "FAILED": "Eșuate",
+          "PENDING": "În curs"
+        },
+        "promote": {
+          "action": "Promovează în producție",
+          "title": "Promovează {{version}} în producție",
+          "text": "Se promovează doar ultima versiune staging cu teste de regresie reușite. O a doua persoană trebuie să aprobe."
+        },
+        "rollback": {
+          "action": "Revino la aceasta",
+          "title": "Revenire la {{version}}",
+          "text": "Producția revine la această versiune anterioară. O a doua persoană trebuie să aprobe."
+        }
+      },
+      "documentTemplates": {
+        "title": "Șabloane de documente",
+        "loadError": "Șabloanele nu au putut fi încărcate.",
+        "empty": "Niciun șablon încă.",
+        "add": "+ Adaugă șablon",
+        "edit": "Editează",
+        "delete": "Șterge",
+        "saved": "Șablonul a fost salvat.",
+        "deleted": "Șablonul a fost șters.",
+        "deleteTitle": "Șterge șablonul",
+        "deleteText": "Ștergi „{{name}}”? Documentele categoriei lui nu mai pot fi generate până nu primește alt șablon.",
+        "col": {
+          "name": "Nume",
+          "category": "Categorie",
+          "updated": "Modificat",
+          "by": "De",
+          "actions": "Acțiuni"
+        },
+        "categories": {
+          "open": "Categorii",
+          "title": "Categorii de documente",
+          "subtitle": "O categorie are cel mult un șablon; o categorie cu șablon sau cu documente nu poate fi ștearsă.",
+          "newName": "Numele categoriei noi",
+          "add": "Adaugă",
+          "withTemplate": "cu șablon",
+          "withoutTemplate": "fără șablon",
+          "documents": "{{n}} documente",
+          "hasTemplate": "Are un șablon: șterge mai întâi șablonul.",
+          "hasDocuments": "Documente ale MDP-urilor folosesc această categorie.",
+          "deleteTitle": "Șterge categoria",
+          "deleteText": "Ștergi categoria „{{name}}”?",
+          "empty": "Nicio categorie încă.",
+          "errors": {
+            "duplicate": "Există deja o categorie cu acest nume.",
+            "invalid": "Scrie un nume.",
+            "inUse": "Categoria are un șablon sau documente și nu poate fi ștearsă."
+          }
+        },
+        "form": {
+          "addTitle": "Adaugă șablon",
+          "editTitle": "Editează șablonul",
+          "name": "Nume",
+          "category": "Categorie",
+          "chooseCategory": "— alege —",
+          "noFreeCategory": "Toate categoriile au șablon: adaugă întâi o categorie.",
+          "draft": "Draft",
+          "insertVariable": "Inserează variabilă…",
+          "variablesTitle": "Variabile disponibile",
+          "variablesHint": "Scrie o variabilă în draft exact ca mai jos; la generarea documentului se înlocuiește cu datele MDP-ului.",
+          "save": "Salvează",
+          "errors": {
+            "name": "Scrie un nume.",
+            "category": "Alege o categorie.",
+            "draft": "Scrie draftul.",
+            "taken": "Această categorie are deja un șablon.",
+            "invalid": "Verifică numele, categoria și draftul."
+          },
+          "newCategory": "Categorie nouă"
+        },
+        "variables": {
+          "SalesPartnerName": "Numele MDP-ului",
+          "SalesPartnerTaxCode": "CUI-ul MDP-ului",
+          "ContractRef": "Numărul contractului",
+          "CreditLimit": "Limita de credit",
+          "WarningLimit": "Limita de avertizare",
+          "Markup": "Adaosul CargoTrack",
+          "PaymentTermDays": "Termenul de plată (zile)",
+          "NoticeDays": "Perioada de preaviz (zile)",
+          "Date": "Data generării",
+          "DocumentTitle": "Numele categoriei documentului"
+        }
+      }
+    }
+  }
+}

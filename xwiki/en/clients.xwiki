@@ -1,0 +1,97 @@
+= Clients =
+
+Your **clients** are the companies (end clients) whose vehicles you register in SETRo Hub. Every vehicle belongs to exactly one client, so you add the client first and then its vehicles.
+
+{{toc depth="2"/}}
+
+== The client list ==
+
+Open **Clients** in the menu (**Fleet & clients** group). The list shows every active client of your MDP:
+
+|=Column|=Meaning
+|Client|The client's name. Click it to open the client's page.
+|Country|The country of the client.
+|Tax ID|The tax identification code, with the country prefix (e.g. RO18273641).
+|Vehicles|How many vehicles the client has.
+|With errors|How many of its vehicles have an error that needs your attention.
+|Status|**Active** or **Inactive** (deleted).
+
+[[image:clients-list.en.png||alt="Client list" width="900"]]
+
+* Click a column heading with arrows (**Client**, **Country**, **Tax ID**, **Status**) to sort by it; click again to reverse the order.
+* At the bottom of the list, choose how many clients a page shows (**Items per page**) and move between pages with the arrows.
+* Deleted clients are hidden. Tick **Show removed** to list them as well, after the active ones.
+
+=== Find a client ===
+
+Type part of the name, the tax ID or the country in the **Filter** field above the list. The list keeps only the matching clients, and the number next to the field shows how many rows are left. Click the **×** in the field to clear the filter.
+
+[[image:clients-filter.en.png||alt="Filtering the client list" width="900"]]
+
+== Add a client ==
+
+1. In **Clients**, click **+ Add client** (top right).
+1. Fill in the form:
+1*. **Name** (required, at most 200 characters).
+1*. **Country** (required). The list shows the European Union countries first, then the other European countries.
+1*. **Tax ID (with country prefix)** (required), for example //RO18273641//.
+1*. **Phone** (optional, at most 50 characters), for example //+40721234567//.
+1. Click **Save client**.
+
+[[image:clients-add-form.en.png||alt="Add client form" width="560"]]
+
+The portal confirms with //Request sent: client … will show in the list in a moment.// The client appears in the list right away; you can now add its vehicles.
+
+{{warning}}
+A tax ID can belong to only one active client of your MDP. If you see //A client with this tax ID already exists.//, search the list (also with **Show removed**) for the existing client.
+{{/warning}}
+
+== The client's page ==
+
+Click a client's name in the list. The client's page shows:
+
+* **counters** of its vehicles: **Vehicles**, **Active**, **Registering** (including the ones being validated) and **With errors**;
+* **Client details**: name, tax ID, country, phone, the date since it is your client (**Client since**) and the **MDP**;
+* **Client's vehicles**: the vehicle list of this client, with its own filter, a **CSV** export and the **+ Add vehicle** button. Click a plate to open the vehicle; **Edit** and **Documents** are on each row. See the chapter [[Vehicles>>Vehicles]].
+
+[[image:clients-details.en.png||alt="Client page" width="900"]]
+
+Click **All Clients** (top left) to return to the list.
+
+== Edit a client ==
+
+1. Open the client's page and click **Edit** (top right), or click **Edit** on the client's row in the list.
+1. Change the **Name**, **Country**, **Tax ID** or **Phone**. To remove the phone number, empty the field.
+1. Click **Save client**.
+
+[[image:clients-edit-form.en.png||alt="Edit client form" width="560"]]
+
+The portal confirms with //Change sent: client … will be updated in a moment.//
+
+== Delete a client ==
+
+You can delete a client only when **none of its vehicles is still registered**: deregister all its vehicles first. Until then, the **Delete** button on the client's page is inactive.
+
+[[image:clients-delete-disabled.en.png||alt="Delete is inactive while the client has vehicles" width="900"]]
+
+1. Open the client's page and click **Delete**.
+1. Enter the **Reason** (required; it is kept in the log).
+1. Click **Delete client**.
+
+[[image:clients-delete-dialog.en.png||alt="Delete client dialog" width="500"]]
+
+The client leaves your list. It is not lost: tick **Show removed** to see it, with the status **Inactive**. Its tax ID can be added again later.
+
+== Messages ==
+
+|=Message|=What to do
+|Name is required / Choose the country / Tax ID is required|Fill in the marked field.
+|Format: country prefix + code, e.g. RO18273641|Enter the tax ID with the two-letter country prefix, without spaces.
+|A client with this tax ID already exists.|The tax ID is already used by one of your clients. Search for it in the list.
+|Deregister all the vehicles of this client first.|The client still has vehicles that are not deregistered. Deregister them, then delete the client.
+|Too many requests. Wait a moment and try again.|Wait a few seconds, then save again.
+|The client could not be saved. Please try again.|Try again. If the problem persists, open a ticket.
+
+{{info}}
+**For integrators:** the same operations are available in the SETRo Hub API: ##GET /clients##, ##POST /clients##, ##GET /clients/{client_id}## and ##PATCH /clients/{client_id}## (deleting is ##status: INACTIVE## with a ##reason##; restoring is ##status: ACTIVE##).
+{{/info}}

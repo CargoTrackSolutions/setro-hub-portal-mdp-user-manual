@@ -1,0 +1,64 @@
+= Evidence =
+
+**Evidence** exports your own data as a **sealed evidence package**: everything the hub received, checked, declared and got back for one vehicle, over at most a week. You use it, for example, to contest a fine or in court. Every file of the package is hashed, and a **Merkle root** seals them all, so anyone can check later that nothing was changed.
+
+{{toc depth="2"/}}
+
+== The Evidence page ==
+
+Open **Evidence** in the menu (**Account** group).
+
+[[image:evidence-page.en.png||alt="Evidence" width="900"]]
+
+The page has two parts: **Build evidence package** (the form) and **Packages issued** (the list).
+
+== Building a package ==
+
+1. Set **From** and **To**: the period, at most **7 days**. Choose the dates in the calendar (the calendar icon on the right).
+1. Choose the **Vehicle**. The list also contains vehicles you no longer have (marked //previous//).
+1. If the package is for a claim, choose it in **Linked claim (optional)**; otherwise leave //None//.
+1. Write the **Reason** (at least 5 characters), for example the fine you contest.
+1. Click **Generate and seal**. While the package is built, the button shows //Sealing…//; then //Package EVP-… generated and sealed// confirms it, and the package appears in the list.
+
+The package contains:
+
+|=Part|=Content
+|A|The raw packets your systems sent.
+|B|The validation results and the versions of the rules applied.
+|C|The signed declarations.
+|D|The AckAdu verdicts and 10xxx codes received from CNAIR.
+|E|The states of the switches (stops) in the period.
+|F|An extract of the log, with its hash chain.
+|(also)|The vehicle and the linked claim.
+
+{{info}}
+To attach the package to a claim, download it here and add it to the claim as evidence (see the chapter **Fines & claims**).
+{{/info}}
+
+== Packages issued ==
+
+|=Column|=Meaning
+|ID|The package number (##EVP-…##).
+|Scope|The vehicle, the period and the linked claim.
+|Merkle root|The start of the root hash that seals the package; hover over it to see it whole.
+|Issued|When the package was generated.
+|By|Who generated it.
+|(actions)|**Download** and **Verify hash**.
+
+**Verify hash** recomputes the hashes of the stored files and compares them with the Merkle root: //hash verified ✓// means the package is unchanged; //hash mismatch ✗// means it is not — contact CargoTrack.
+
+**Filter** searches in the list; **CSV** downloads it.
+
+{{info}}
+The packages in the screenshot are example packages; in the portal you see your own.
+{{/info}}
+
+== Messages ==
+
+|=Message|=What to do
+|Choose the vehicle. / Fill in the period and a reason (at least 5 characters).|Fill in the missing field; the button stays inactive until then.
+|The period is at most 7 days|Shorten the period; for a longer one, build several packages.
+|The package could not be generated: check the period (7 days at most), the vehicle and the claim.|Correct the form and try again.
+|The position service could not export the period now (archive); try again later.|The period is in the archive; try again later.
+|You may not generate evidence packages|Your role does not allow it; ask an Admin of your company.
+|The package could not be downloaded. / The verification could not be done.|Try again; if it persists, open a ticket.

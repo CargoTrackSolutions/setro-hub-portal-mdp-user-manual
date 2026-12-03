@@ -1,0 +1,100 @@
+= Onboarding și cereri =
+
+**Onboarding și cereri** arată unde ești pe drumul spre producție și listează cererile tale către CargoTrack: extindere cotă, schimbare IP și înrolare vehicul.
+
+{{toc depth="2"/}}
+
+== Pagina Onboarding și cereri ==
+
+Deschide **Onboarding și cereri** din meniu (grupul **Cont**).
+
+[[image:onboarding-page.ro.png||alt="Onboarding și cereri" width="900"]]
+
+== Parcursul tău de onboarding ==
+
+Parcursul are zece pași. Pașii finalizați au ✓; pasul curent este evidențiat cu albastru; pașii gri urmează. CargoTrack duce parcursul mai departe; fiecare pas este auditat.
+
+|=Pas|=Ce se întâmplă
+|1. Candidat|Ai cerut să devii MDP.
+|2. Due diligence|CargoTrack îți verifică firma.
+|3. Contract|Contractul cu CargoTrack este semnat.
+|4. Integrare tehnică|Îți conectezi platforma la Hub (tunel, certificat, IP-uri permise, clienți API).
+|5. Observare 7 zile|Hub-ul îți primește datele și le evaluează, fără să declare ceva la CNAIR.
+|6. Gata de integrare|Datele tale au îndeplinit criteriile scorecard-ului. Se calculează automat și se retrage automat dacă rezultatele scad.
+|7. Aprobat (4 ochi)|Două persoane de la CargoTrack te-au aprobat.
+|8. CNAIR notificat|CargoTrack a notificat CNAIR despre tine.
+|9. Producție limitată|Declarațiile tale merg la CNAIR, pentru un număr limitat de vehicule (cota ta).
+|10. Producție|Producție completă.
+
+Pașii 1–4 se fac manual; pașii 5–10 decurg din rezultatele tale și din deciziile CargoTrack.
+
+{{info}}
+„Gata de integrare” nu este o aprobare CNAIR: înseamnă doar că datele tale au îndeplinit criteriile scorecard-ului.
+{{/info}}
+
+=== Scorecard automat ===
+
+În timpul observării, pagina poate arăta și **Scorecard automat**: fiecare criteriu cu **Valoare** (a ta), **Prag** și **Rezultat** (**OK** sau **Lipsește**), plus ziua observării (//Ziua … /7//). Criteriile sunt:
+
+|=Criteriu|=Ce se măsoară
+|Vehicule raportate|Câte dintre vehiculele tale trimit date.
+|Km taxabili|Km parcurși în România.
+|Zile de observare|De câte zile ești observat.
+|Completitudine|Procentul datelor așteptate care au sosit.
+|Calitate GNSS|Procentul pozițiilor cu recepție bună de la sateliți.
+|Respingeri|Procentul pozițiilor respinse de regulile de validare.
+|Prospețime (p95)|Cât de vechi sunt pozițiile tale când ajung.
+|Evenimente OBU|Dacă sosesc evenimentele OBU.
+|Potrivire cu registrul|Dacă vehiculele tale corespund registrului.
+|Disponibilitate|Disponibilitatea platformei tale.
+|Incidente de securitate|Numărul incidentelor de securitate.
+|Dosar complet|Dacă dosarul tău de onboarding este complet.
+
+== Cereri ==
+
+Unele schimbări nu le faci direct: tu ceri, CargoTrack decide. Tabelul **Cereri** le listează, cele mai noi primele. **Filtrează** caută în el; **CSV** îl descarcă.
+
+|=Coloană|=Semnificație
+|ID|Numărul cererii (##REQ-…##).
+|Tip|**Extindere cotă**, **Schimbare IP** sau **Înrolare vehicul**.
+|Detalii|Cota nouă, adresa sau rețeaua IP ori vehiculul (număr sau VIN), urmate de motivul tău.
+|Cerută de|Cine a trimis cererea.
+|Data|Când a fost trimisă.
+|Stare|Vezi mai jos.
+
+|=Stare|=Semnificație
+|În așteptare|CargoTrack a primit cererea și nu a decis încă.
+|Spre aprobare|Cererea așteaptă aprobarea la CargoTrack.
+|Aprobată|CargoTrack a aprobat-o.
+|Respinsă|CargoTrack a respins-o.
+
+{{info}}
+Cererile din captură sunt exemple; în portal vezi cererile tale.
+{{/info}}
+
+== Cererea de extindere a cotei ==
+
+În **producție limitată** poți înregistra doar un număr limitat de vehicule (cota ta). Pentru a o mări:
+
+1. Apasă **Cere extinderea cotei**.
+1. Formularul arată cota curentă. Completează **Cota nouă (vehicule)**: trebuie să fie mai mare decât cea curentă.
+1. La **De ce ai nevoie de ea?**, scrie motivul.
+1. Apasă **Trimite cererea**. //Cerere trimisă. Apare în scurt timp.// confirmă trimiterea.
+
+Butonul nu este disponibil când:
+
+* nu ești în producție limitată (//Doar în producție limitată.//);
+* nu ești administratorul MDP-ului (//Doar administratorul partenerului.//);
+* o cerere de cotă așteaptă deja (//O cerere de cotă este deja în așteptare.//).
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Onboarding-ul nu a putut fi încărcat. / Cererile nu au putut fi încărcate.|Reîncarcă pagina. Dacă persistă, deschide un tichet.
+|Cota nouă trebuie să fie mai mare decât cea curentă.|Introdu un număr mai mare.
+|O cerere de cotă este deja în așteptare sau nu mai ești în producție limitată.|Așteaptă decizia CargoTrack pentru cererea deja trimisă.
+|Serviciul este ocupat. Încearcă din nou în scurt timp.|Trimite cererea din nou puțin mai târziu.
+
+{{info}}
+**Pentru integratori:** ##GET /onboarding## (etapă, scorecard, istoric), ##GET /mdps/requests## (lista) și ##POST /mdps/{mdp_id}/requests## (o cerere nouă; trimite doar câmpul tipului ei: ##quota##, ##ip## — o adresă IPv4 sau o rețea de cel mult /24 — sau ##vehicle##). Citirea necesită ##requests:read##, trimiterea ##requests:write##. Cel mult o extindere de cotă în așteptare și o cerere în așteptare pe adresă IP.
+{{/info}}

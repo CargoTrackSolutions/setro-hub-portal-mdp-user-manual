@@ -1,0 +1,101 @@
+= Tickets =
+
+A **ticket** is a request or a problem you send to CargoTrack: about a vehicle registration, a tolling amount, a fine, an invoice, the API or your account. CargoTrack is your single point of contact for tolling, vehicle registrations and invoices. You follow the answer and talk to CargoTrack in the ticket.
+
+{{toc depth="2"/}}
+
+== The ticket list ==
+
+Open **Tickets** in the menu (**Support & money** group).
+
+* The counters show your **Open** tickets, the ones **Waiting for you** (CargoTrack asked you something) and the **Resolved / closed** ones.
+* The tabs filter the list: **Open**, **Resolved** and **All**; the number in brackets is how many tickets each holds.
+* **Filter** searches in the list; **CSV** downloads it.
+
+[[image:tickets-list.en.png||alt="Ticket list" width="900"]]
+
+|=Column|=Meaning
+|Ticket|The ticket number (e.g. //TK-1006//) and its subject.
+|Category|What the ticket is about (see [[Categories>>||anchor="HCategories"]]).
+|Priority|**Urgent**, **High** or **Normal**.
+|Status|Where the ticket is (see [[Ticket statuses>>||anchor="HTicketstatuses"]]).
+|First reply|Whether CargoTrack answered in time: **Answered in time**, **Answered late**, **Overdue** or **Waiting**.
+|Messages|How many messages the conversation has.
+|Updated|When the ticket last changed.
+
+{{info}}
+Some tickets are **created automatically**, for example when TollRo refuses one of your vehicles (code //10400 OBU_NOT_REGISTERED//). They carry the details of the refusal and are marked //Created automatically//.
+{{/info}}
+
+== Open a ticket ==
+
+1. In **Tickets**, click **New ticket** (top right). For a problem with a vehicle, you can also click **Open ticket** on the vehicle's page: the vehicle is then filled in for you.
+1. Choose the **Category**. The form then shows the fields that category needs.
+1. Choose the **Priority**. It sets the time of CargoTrack's first reply: **Urgent** 2 hours, **High** 8 hours, **Normal** 24 hours.
+1. Fill in the fields (see the table below), describe the problem and add attachments if you have any: PDF or images, at most 5 files of 10 MB.
+1. Click **Send ticket**.
+
+[[image:tickets-new-filled.en.png||alt="New ticket form" width="760"]]
+
+The portal confirms with //Ticket sent. CargoTrack replies by …// and the ticket appears in the list with the status **New**.
+
+=== Categories ===
+
+|=Category|=Vehicle|=Subject|=Also needed
+|Fine|required|optional|the fine's data and its document
+|Vehicle registration|required|optional|–
+|Tolling amount|required|optional|–
+|Invoice / finance|optional|optional|–
+|Technical / API|optional|**required**|–
+|Account / access|optional|**required**|–
+|Other|optional|**required**|–
+
+When the subject is optional and you leave it empty, it is filled in automatically (e.g. //Vehicle registration – <plate>//). The description needs at least 10 characters.
+
+=== Report a fine ===
+
+When one of your clients receives a fine for a vehicle, choose the category **Fine**. The form asks for the **Amount**, the **Notice number**, the **Date of the fine**, the **Place** and the **Fine document** (required, PDF or image). CargoTrack checks the data against the notice and records the fine in **Fines & claims**; you follow the reply in the ticket.
+
+[[image:tickets-new-fine.en.png||alt="Reporting a fine" width="760"]]
+
+== Follow a ticket and reply ==
+
+Click a ticket in the list. The window shows:
+
+* the number, the subject, the category, the status and the priority;
+* **Details**: the data the ticket was opened with (for an automatic ticket, the refusal's codes);
+* the conversation, oldest first: your messages (**You**), CargoTrack's answers and the **System** events (e.g. //Marked resolved by CargoTrack//);
+* the reply box at the bottom.
+
+[[image:tickets-thread.en.png||alt="A ticket's conversation" width="760"]]
+
+To answer, write in the reply box, add files if needed and click **Send**.
+
+* When CargoTrack waits for you (**Waiting for you**), your reply moves the ticket back to **In progress**.
+* When your problem is solved, click **Issue resolved**.
+* A **Resolved** ticket can still be answered: write if the issue persists and click **Send and reopen**.
+* A **Closed** ticket cannot be answered any more: open a new ticket if you need more help.
+
+== Ticket statuses ==
+
+|=Status|=Meaning
+|New|The ticket was sent; CargoTrack has not taken it yet.
+|In progress|CargoTrack is working on it.
+|Waiting for you|CargoTrack needs an answer or a document from you.
+|Resolved|The issue is solved. A reply of yours reopens it.
+|Closed|The ticket is finished; it cannot be answered.
+
+== Messages ==
+
+|=Message|=What to do
+|Choose the category|Choose what the ticket is about.
+|Choose one of your vehicles.|This category needs a vehicle: choose it from the list.
+|The subject is required.|Technical / API, Account / access and Other need a subject.
+|The text needs at least 10 characters.|Describe the problem in more detail.
+|A fine ticket needs the amount and the fine document.|Enter the amount (above 0) and attach the fine notice.
+|At most 5 files, none empty. / A file is too large. / Only PDF or image files are accepted.|Check the attachments.
+|You can read this ticket, but you do not have permission to reply or mark it resolved.|Your role cannot answer tickets. Ask an MDP administrator.
+
+{{info}}
+**For integrators:** ##GET## / ##POST /tickets##, ##GET /tickets/{ticket_id}##, ##PATCH /tickets/{ticket_id}## (mark resolved) and ##GET## / ##POST /tickets/{ticket_id}/messages##. Use the category ##TECHNICAL_API## for technical questions about the API.
+{{/info}}

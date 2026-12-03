@@ -1,0 +1,101 @@
+= Tichete =
+
+Un **tichet** este o cerere sau o problemă pe care o trimiți către CargoTrack: despre înregistrarea unui vehicul, o sumă de taxare, o amendă, o factură, API-ul sau contul tău. CargoTrack este singurul tău punct de contact pentru taxare, înregistrări de vehicule și facturi. Urmărești răspunsul și discuți cu CargoTrack în tichet.
+
+{{toc depth="2"/}}
+
+== Lista de tichete ==
+
+Deschide **Tichete** din meniu (grupul **Suport și bani**).
+
+* Contoarele arată tichetele tale **Deschise**, cele care **Așteaptă răspunsul tău** (CargoTrack te-a întrebat ceva) și cele **Rezolvate / închise**.
+* Filele filtrează lista: **Deschise**, **Rezolvate** și **Toate**; numărul din paranteză arată câte tichete are fiecare.
+* **Filtrează** caută în listă; **CSV** o descarcă.
+
+[[image:tickets-list.ro.png||alt="Lista de tichete" width="900"]]
+
+|=Coloană|=Semnificație
+|Tichet|Numărul tichetului (ex. //TK-1006//) și subiectul lui.
+|Categorie|Despre ce este tichetul (vezi [[Categorii>>||anchor="HCategorii"]]).
+|Prioritate|**Urgent**, **Ridicată** sau **Normală**.
+|Stare|Unde se află tichetul (vezi [[Stările tichetului>>||anchor="HStC3A3riletichetului"]]).
+|Primul răspuns|Dacă CargoTrack a răspuns la timp: **Răspuns la timp**, **Răspuns cu întârziere**, **Întârziat** sau **În așteptare**.
+|Mesaje|Câte mesaje are conversația.
+|Actualizat|Când s-a modificat ultima dată tichetul.
+
+{{info}}
+Unele tichete sunt **create automat**, de exemplu când TollRo refuză unul dintre vehiculele tale (codul //10400 OBU_NOT_REGISTERED//). Ele conțin detaliile refuzului și sunt marcate //Creat automat//.
+{{/info}}
+
+== Deschide un tichet ==
+
+1. În **Tichete**, apasă **Tichet nou** (dreapta sus). Pentru o problemă cu un vehicul poți apăsa și **Deschide tichet** pe pagina vehiculului: vehiculul se completează atunci automat.
+1. Alege **Categoria**. Formularul arată apoi câmpurile de care are nevoie categoria.
+1. Alege **Prioritatea**. Ea stabilește timpul primului răspuns al CargoTrack: **Urgent** 2 ore, **Ridicată** 8 ore, **Normală** 24 de ore.
+1. Completează câmpurile (vezi tabelul de mai jos), descrie problema și adaugă atașamente dacă ai: PDF sau imagini, cel mult 5 fișiere de 10 MB.
+1. Apasă **Trimite tichetul**.
+
+[[image:tickets-new-filled.ro.png||alt="Formularul Tichet nou" width="760"]]
+
+Portalul confirmă cu //Tichet trimis. CargoTrack răspunde până la …//, iar tichetul apare în listă cu starea **Nou**.
+
+=== Categorii ===
+
+|=Categorie|=Vehicul|=Subiect|=Mai trebuie
+|Amendă|obligatoriu|opțional|datele amenzii și documentul ei
+|Înregistrare vehicul|obligatoriu|opțional|–
+|Sumă de taxare|obligatoriu|opțional|–
+|Factură / financiar|opțional|opțional|–
+|Tehnic / API|opțional|**obligatoriu**|–
+|Cont / acces|opțional|**obligatoriu**|–
+|Altele|opțional|**obligatoriu**|–
+
+Când subiectul este opțional și îl lași gol, se completează automat (ex. //Vehicle registration – <număr>//). Descrierea trebuie să aibă cel puțin 10 caractere.
+
+=== Raportează o amendă ===
+
+Când unul dintre clienții tăi primește o amendă pentru un vehicul, alege categoria **Amendă**. Formularul cere **Suma**, **Numărul procesului-verbal**, **Data amenzii**, **Locul** și **Documentul amenzii** (obligatoriu, PDF sau imagine). CargoTrack verifică datele cu procesul-verbal și înregistrează amenda în **Amenzi și dispute**; urmărești răspunsul în tichet.
+
+[[image:tickets-new-fine.ro.png||alt="Raportarea unei amenzi" width="760"]]
+
+== Urmărește un tichet și răspunde ==
+
+Apasă pe un tichet din listă. Fereastra arată:
+
+* numărul, subiectul, categoria, starea și prioritatea;
+* **Detalii**: datele cu care a fost deschis tichetul (la un tichet automat, codurile refuzului);
+* conversația, de la cel mai vechi mesaj: mesajele tale (**Tu**), răspunsurile CargoTrack și evenimentele **Sistem** (ex. //Marked resolved by CargoTrack//);
+* caseta de răspuns din partea de jos.
+
+[[image:tickets-thread.ro.png||alt="Conversația unui tichet" width="760"]]
+
+Pentru a răspunde, scrie în caseta de răspuns, adaugă fișiere dacă e nevoie și apasă **Trimite**.
+
+* Când CargoTrack așteaptă după tine (**Așteaptă răspunsul tău**), răspunsul tău trece tichetul înapoi **În lucru**.
+* Când problema ta este rezolvată, apasă **Problemă rezolvată**.
+* Unui tichet **Rezolvat** încă îi poți răspunde: scrie dacă problema persistă și apasă **Trimite și redeschide**.
+* Unui tichet **Închis** nu i se mai poate răspunde: deschide un tichet nou dacă ai nevoie de ajutor.
+
+== Stările tichetului ==
+
+|=Stare|=Semnificație
+|Nou|Tichetul a fost trimis; CargoTrack nu l-a preluat încă.
+|În lucru|CargoTrack lucrează la el.
+|Așteaptă răspunsul tău|CargoTrack are nevoie de un răspuns sau de un document de la tine.
+|Rezolvat|Problema este rezolvată. Un răspuns de-al tău îl redeschide.
+|Închis|Tichetul este încheiat; nu i se mai poate răspunde.
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Alege categoria|Alege despre ce este tichetul.
+|Alege unul dintre vehiculele tale.|Această categorie are nevoie de un vehicul: alege-l din listă.
+|Subiectul este obligatoriu.|Tehnic / API, Cont / acces și Altele au nevoie de subiect.
+|Textul trebuie să aibă cel puțin 10 caractere.|Descrie problema mai detaliat.
+|Un tichet de amendă are nevoie de sumă și de documentul amenzii.|Introdu suma (mai mare decât 0) și atașează procesul-verbal.
+|Cel mult 5 fișiere, niciunul gol. / Un fișier este prea mare. / Se acceptă doar fișiere PDF sau imagini.|Verifică atașamentele.
+|Poți citi acest tichet, dar nu ai permisiunea de a răspunde sau de a-l marca rezolvat.|Rolul tău nu poate răspunde la tichete. Cere ajutorul unui administrator MDP.
+
+{{info}}
+**Pentru integratori:** ##GET## / ##POST /tickets##, ##GET /tickets/{ticket_id}##, ##PATCH /tickets/{ticket_id}## (marcare ca rezolvat) și ##GET## / ##POST /tickets/{ticket_id}/messages##. Folosește categoria ##TECHNICAL_API## pentru întrebări tehnice despre API.
+{{/info}}

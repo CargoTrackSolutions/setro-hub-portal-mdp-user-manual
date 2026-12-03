@@ -1,0 +1,95 @@
+= My flow =
+
+**My flow** follows your data from receipt to the CNAIR verdict, and shows why anything was rejected and how to fix it.
+
+{{toc depth="2"/}}
+
+== The My flow page ==
+
+Open **My flow** in the menu (**Overview** group).
+
+[[image:flow-page.en.png||alt="My flow" width="900"]]
+
+**Period** sets the time covered: **Today** (since 00:00, Romanian time), **Last 24 h** or **Last 7 days**.
+
+== The five steps ==
+
+Each card is one step of your data. Click a card: the table below it shows the details of that step.
+
+|=Step|=What it shows|=In red / orange
+|1. Ingestion|Positions received through your mTLS tunnel from an allowed IP.|Refused at the entry.
+|2. Validation|Positions checked by the validation rules; only valid data moves on.|Rejected; kept with a warning.
+|3. Transmission|Declarations built from the valid positions and sent to the CNAIR toll system (STRR).|Not sent; held, retried or validated only.
+|4. CNAIR response|The CNAIR verdicts: AckAdu 2 (valid), 3 (invalid), 4 (rejected).|Rejected or no verdict.
+|5. Finance|Valid km and the toll estimated from them.|—
+
+**p50** and **p95** are the typical and the slowest (95th percentile) processing times of the step.
+
+{{info}}
+The amount on the **Finance** card is only an estimate for reconciliation: CNAIR calculates the toll, and the final values come from the CNAIR statement.
+{{/info}}
+
+== The details table ==
+
+The table of the selected step lists what happened to your data, one row per outcome or rule. **Filter** searches in it; **CSV** downloads it.
+
+|=Column|=Meaning
+|Rule|The outcome or the validation rule (for example ##P-001##).
+|What it means|A short explanation.
+|Effect|What the hub did: moved on, kept with a warning, rejected, refused.
+|How to fix it|What to change on your side.
+|Positions / Declarations|How many were affected in the period.
+|Affected vehicles|The plates concerned.
+
+For example, under **Ingestion**:
+
+[[image:flow-ingestion.en.png||alt="Secure ingestion" width="900"]]
+
+The most common entries:
+
+|=Entry|=Effect|=How to fix it
+|Address not in the MDP's allowlist|refused at the entry (403)|Send from an allowed IP, or ask for the IP to be added (see Access & API clients).
+|Client certificate missing, unknown, expired or revoked|refused at the entry (403)|Use a valid client certificate.
+|Unknown or revoked API key|refused at the entry|Use a valid API key.
+|Unreadable or invalid body|refused at the entry|Send the package in the documented format.
+|Positions older than the last one received|refused at the entry|Send positions in time order.
+|Over the MDP's rate limit|refused (429)|Send more slowly; resend the refused packages later.
+|Vehicle suspended in TollRo|refused for the vehicle|Clear the vehicle's registry issue.
+|Position rejected by a validation rule|rejected, not sent to CNAIR|See the rule in **Validation rules**.
+|Position kept with a rule warning|kept, sent to CNAIR|See the rule in **Validation rules**.
+|Validated only: the MDP is not in production yet|stored and scored, not sent to CNAIR|Finish the onboarding.
+|Declaration rejected by CNAIR (AckAdu 3 / 4)|not tolled|Check the 10xxx code in **Traceability**.
+
+== Validation rules ==
+
+Under **Validation**, the **Validation rules** table lists every rule the hub applies to your positions, with its parameters and the CNAIR code it protects you from.
+
+[[image:flow-rules.en.png||alt="Validation rules" width="900"]]
+
+|=Effect|=Meaning
+|Rejected|The position is not sent to CNAIR (it would produce the CNAIR code shown).
+|Warning|The position is kept and sent; fix the cause anyway.
+|Quarantine|The position is dropped and not sent to CNAIR.
+
+|=Rule|=Meaning|=How to fix|=CNAIR code
+|C-001|OBU not registered/verified in STRR|Complete the vehicle enrolment.|10400
+|D-010|Wrong sequence / fixTime order|Synchronise the OBU clock (NTP/GNSS).|10103
+|P-001|Implied speed > 200 km/h|GNSS jump; fix the source.|10300
+|P-003|Inconsistent speed between points|Check the GNSS filtering.|—
+|V-010|Timestamp in the future (> 10 min)|Synchronise the OBU clock (NTP/GNSS).|10102
+|V-020|Delay > 24 h (sent as late)|Flush the OBU buffer more often.|10104
+|V-021|Delay > 7 days|Contact CargoTrack.|10104
+|V-041|Weak GNSS (< 4 satellites / accuracy > 50 m)|Check the OBU antenna and installation.|—
+
+The rules and their parameters are set by CargoTrack; the table always shows the version in effect.
+
+== Messages ==
+
+|=Message|=What to do
+|The flow could not be loaded.|Reload the page. If it persists, open a ticket.
+|Nothing in this period.|No data arrived in the selected period; choose a longer period or check your sending.
+|The rules could not be loaded.|Reload the page.
+
+{{info}}
+**For integrators:** ##GET /flow?period=…## (the five steps and their tables) and ##GET /flow/rejection-rules## (the validation rules).
+{{/info}}

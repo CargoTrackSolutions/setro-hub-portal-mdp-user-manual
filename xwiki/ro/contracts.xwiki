@@ -1,0 +1,48 @@
+= Contracte =
+
+**Contracte** păstrează documentele trimise de CargoTrack: contractul comercial, acordul GDPR, termenii și condițiile și eventualele anexe. Aici le descarci și încarci copiile semnate.
+
+{{toc depth="2"/}}
+
+== Pagina Contracte ==
+
+Deschide **Contracte** din meniu (grupul **Cont**).
+
+[[image:contracts-page.ro.png||alt="Contracte" width="900"]]
+
+Tabelul **Contractul și anexele tale** listează toate documentele trimise de CargoTrack.
+
+|=Coloană|=Semnificație
+|Categorie|**Contract comercial**, **GDPR**, **Termeni și condiții** sau **Altele** (de exemplu o anexă).
+|Document|Numele fișierului.
+|Stare|**Așteaptă semnătura ta** sau **Semnat**.
+|Trimis|Când ți l-a trimis CargoTrack.
+|Semnat|Când a fost încărcată copia semnată.
+|(acțiuni)|**Descarcă**; pentru un document de semnat, și **Încarcă copia semnată**.
+
+Până când CargoTrack îți trimite un document, tabelul arată //Nimic trimis încă.//
+
+{{info}}
+Documentele din captură sunt exemple; în portal vezi documentele tale.
+{{/info}}
+
+== Semnarea unui document ==
+
+1. Găsește rândul marcat **Așteaptă semnătura ta** și apasă **Descarcă**.
+1. Semnează documentul așa cum semnează compania ta contractele și salvează-l ca **PDF**.
+1. Pe același rând, apasă **Încarcă copia semnată** și alege PDF-ul semnat.
+1. Cât timp fișierul se încarcă, butonul arată //Se încarcă…//. Apoi starea devine **Semnat**, iar coloana **Semnat** arată data.
+
+{{warning}}
+Doar un **Admin** al companiei tale poate încărca copia semnată. Pentru ceilalți utilizatori butonul este inactiv, cu indicația //Doar un Admin al companiei tale poate încărca copia semnată//. Se acceptă doar PDF.
+{{/warning}}
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Contractele nu au putut fi încărcate.|Apasă **Reîncearcă** sau reîncarcă pagina.
+|Fișierul nu a putut fi descărcat. Încearcă din nou.|Apasă din nou **Descarcă**.
+|Fișierul nu mai este în stocare. Contactează CargoTrack.|Deschide un tichet și cere documentul de la CargoTrack.
+|Se acceptă doar PDF.|Salvează documentul semnat ca PDF și încarcă-l din nou.
+|Fișierul este prea mare.|Micșorează fișierul (de exemplu o rezoluție de scanare mai mică) și încarcă-l din nou.
+|Fișierul nu a putut fi încărcat. Încearcă din nou.|Încarcă din nou fișierul. Dacă persistă, deschide un tichet.

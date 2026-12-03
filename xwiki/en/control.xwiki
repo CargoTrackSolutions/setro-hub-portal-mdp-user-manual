@@ -1,0 +1,59 @@
+= Control =
+
+**Control** shows whether SETRo Hub accepts your data right now, and tells you how to stop sending data and how to announce a stop to CargoTrack.
+
+{{toc depth="2"/}}
+
+== The Control page ==
+
+Open **Control** in the menu (**Account** group).
+
+[[image:control-page.en.png||alt="Control" width="900"]]
+
+== Acceptance of your data ==
+
+The card at the top shows whether the hub accepts your data:
+
+|=Value|=Meaning
+|active|Your data is accepted and processed normally.
+|stopped by CargoTrack|CargoTrack stopped accepting your data. The reason is shown next to it: **on hold**, **in quarantine** or **being dropped**.
+
+When CargoTrack stopped your data, the page says so: //CargoTrack has stopped accepting your data (…). Only CargoTrack can lift the stop; open a ticket for details.// The same item also appears at the top of your to-do list on **Home**.
+
+Other notices the page can show:
+
+|=Notice|=Meaning
+|CargoTrack has stopped the whole transmission to CNAIR for now.|A general stop for all providers, not only for you. Your declarations wait and are sent in order once the transmission resumes.
+|Your stage is suspended: your positions are refused.|Your onboarding stage is //Suspended//. Contact CargoTrack.
+|Validate only: …|You are not in limited production yet: your positions are checked, stored and scored, but nothing is declared to CNAIR.
+
+== Stopping the transmission ==
+
+SETRo Hub has **no stop button** for MDPs. If you need to stop sending data (a fault at the source, maintenance, suspicious data), stop it **from your own platform**, with the stop mechanism verified during onboarding. That way the control, and the proof of when you stopped, stay with you and do not depend on the hub being available.
+
+{{warning}}
+While you send no data, vehicles travel **untolled** through CargoTrack. The risk of fines for that period stays with the MDP, under the contract.
+{{/warning}}
+
+== Announcing a stop ==
+
+Tell CargoTrack **before** a planned stop and **right after** an unplanned one, so that CargoTrack knows the missing data is intentional.
+
+1. On **Control**, click **Announce a transmission stop**.
+1. The new-ticket form opens, with the subject //Transmission stop announcement// already filled in.
+1. Choose a **Category** and a **Priority**; pick a **Vehicle** only if the stop concerns a single vehicle.
+1. In **Description**, write when the stop starts and ends (Romanian time), why, and which vehicles it concerns.
+1. Click **Send ticket**.
+
+[[image:control-announce.en.png||alt="Announce a transmission stop" width="600"]]
+
+The message //Ticket sent. CargoTrack will reply here.// confirms it. Follow the answer in **Tickets** (see the chapter **Tickets**).
+
+== Messages ==
+
+|=Message|=What to do
+|The control status could not be loaded.|Reload the page. If it persists, open a ticket.
+
+{{info}}
+**For integrators:** ##GET /control## returns the acceptance state of your data and whether the whole transmission is stopped (##master_stopped##). It needs the permission ##control:read##. The announcement is an ordinary ticket.
+{{/info}}

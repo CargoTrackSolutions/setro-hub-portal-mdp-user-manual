@@ -1,0 +1,42 @@
+= Log =
+
+**Log** shows what the users of your company changed in the portal and through the API, newest first: who, when, what record, and which values changed. Use it to find out who changed a client or a vehicle, and when.
+
+{{toc depth="2"/}}
+
+== The Log page ==
+
+Open **Log** in the menu (**Account** group).
+
+[[image:audit-page.en.png||alt="Log" width="900"]]
+
+|=Column|=Meaning
+|When|The date and time of the change.
+|User|Who made it: a user's e-mail address, or ##technical:<name>:<id>## for a technical account (your systems calling the API; see the chapter **Technical accounts**).
+|Action|**Created**, **Changed**, **Deleted**, **Exported** or **Refused**.
+|Record|What was changed: **Client**, **Vehicle**, **Vehicle document**, **Ticket**, **Fine**, **Claim**, **Contract**, **User**, **Company**, **Commercial terms** or **Request**.
+|Detail|The changed fields. A change shows the old and the new value (##status: REGISTERING → ACTIVE##); a new record shows its values. ##+N## means N more fields that are not shown in the list.
+
+The number of entries is shown at the top right; the pages are at the bottom (**Items per page**).
+
+== Filtering ==
+
+|=Filter|=What it does
+|User|Only the entries of one user or technical account.
+|Record|Only one kind of record, for example **Client**.
+|(date)|Only the entries from this date on (**From**).
+
+[[image:audit-filter.en.png||alt="Log filtered to clients" width="900"]]
+
+**Clear filters** (shown when a filter is set) shows all entries again. If nothing matches: //No entries match the filters.//
+
+{{info}}
+An extract of this log, with its hash chain, is also part of every evidence package (see the chapter **Evidence**).
+{{/info}}
+
+== Messages ==
+
+|=Message|=What to do
+|No actions yet.|Nobody in your company changed anything yet.
+|No entries match the filters.|Change or clear the filters.
+|The log could not be loaded.|Reload the page; if it persists, open a ticket.

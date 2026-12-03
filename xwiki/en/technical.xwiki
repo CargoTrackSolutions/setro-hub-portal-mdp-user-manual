@@ -1,0 +1,108 @@
+= Technical accounts =
+
+A **technical account** lets one of your systems (for example your ERP or fleet platform) call the SETRo Hub API by itself, machine to machine. It has one of your users' roles, signs in with **OAuth 2.0 client credentials and a private key** (##private_key_jwt##) and never signs in to the portal.
+
+{{info}}
+API **keys** (chapter **Access & API clients**) are for sending positions to the Positions API. **Technical accounts** are for calling the SETRo Hub API: clients, vehicles, declarations, tickets and the rest.
+{{/info}}
+
+{{toc depth="2"/}}
+
+== The Technical accounts page ==
+
+Open **Technical accounts** in the menu (**Account** group).
+
+[[image:technical-page.en.png||alt="Technical accounts" width="900"]]
+
+The table lists your technical accounts; tick **Show revoked** to see the revoked ones too.
+
+|=Column|=Meaning
+|Name / client ID|The account's name and its **client ID**, which your system uses to sign in.
+|Role|What the account may do: the same roles as for users (see below).
+|Allowed networks|The addresses or networks the account may call from; //Any network// if not restricted.
+|Keys|How many active keys the account has, and when the next one expires.
+|Last used|When the account last called the API.
+|Status|**Active**, **Expired** or **Revoked**.
+|(actions)|**Keys**, **Edit** and **Revoke**.
+
+|=Role|=What it may do
+|MDP Admin|Everything for the MDP, including its users and API keys.
+|MDP Finance|Financial position, invoices and exports, finance tickets; reads clients and vehicles.
+|MDP User|Clients, vehicles, tolls and tickets (no finance, no settings).
+
+{{warning}}
+Give a technical account only the role its system needs. You cannot give a role with permissions you do not hold yourself.
+{{/warning}}
+
+== Creating a technical account ==
+
+First, **your system generates a key pair**. The private key stays on your system and never leaves it; only the public key is pasted in the portal. For example, with OpenSSL:
+
+{{code language="bash"}}
+openssl genpkey -algorithm ed25519 -out private.pem
+openssl pkey -in private.pem -pubout -out public.pem
+{{/code}}
+
+Then:
+
+1. Click **+ New technical account**.
+1. Enter a **Name** (for example the system that will use it) and choose a **Role**.
+1. In **Allowed networks**, enter the IPv4 / IPv6 addresses or networks your system calls from, one per line. Leave it empty to allow any network.
+1. Enter a **Key name**, choose the **Key type** (**Ed25519 (EdDSA)**, **P-256 (ES256)** or **RSA 2048+ (RS256)**) and paste the **Public key (PEM)**, starting with ##-----BEGIN PUBLIC KEY-----##.
+1. Click **Create account**.
+
+[[image:technical-new.en.png||alt="New technical account" width="600"]]
+
+The portal then shows the **Client ID (iss / sub)** and the **Key ID (kid)**. Configure your system with these two values; they are not secret and stay visible in the list. Click **Done**.
+
+{{warning}}
+Never paste the **private** key. If you do, the portal refuses it: //This is a PRIVATE key: never send it anywhere. Paste the public key.//
+{{/warning}}
+
+=== How your system signs in ===
+
+Your system signs a client assertion (a JWT) with its private key and calls ##POST /oauth/token## with ##grant_type=client_credentials##. It receives an access token and calls the API with it. The API documentation describes the steps.
+
+== Keys and their renewal ==
+
+Click **Keys** on an account's row to see its keys: name, type, key ID, when it was created, when it expires and when it was last used.
+
+[[image:technical-keys.en.png||alt="Keys of the account" width="600"]]
+
+A key is valid **12 months**. To renew it without interruption:
+
+1. Click **+ Add key** and paste the public key of a new key pair.
+1. Switch your system to the new key.
+1. Click **Revoke key** on the old key. Client assertions signed with it are refused at once.
+
+An account can have at most **2 active keys**.
+
+== Changing an account ==
+
+Click **Edit** to rename the account, change its role or its allowed networks. Give a reason; it is kept in the audit log. Changes apply to the account's next call.
+
+== Revoking an account ==
+
+1. Click **Revoke** on the account's row.
+1. Enter the **Reason** (required; it is recorded in the log).
+1. Click **Confirm**.
+
+[[image:technical-revoke.en.png||alt="Revoke technical account" width="600"]]
+
+The system loses access at once, with all its keys. A revoked account cannot be reactivated: create a new one.
+
+== Messages ==
+
+|=Message|=What to do
+|Give the account a name. / Choose a role. / Give the key a name. / Paste the public key.|Fill in the missing field.
+|Not an IP address or network: …|Correct the listed values in **Allowed networks**.
+|Not a public key in PEM format (-----BEGIN PUBLIC KEY-----).|Paste the whole public key, with its first and last line.
+|Some values are invalid (for example a key that is not of the chosen type).|Check that the **Key type** matches the key.
+|The name is taken, you already have 10 accounts, the key is registered, or the role cannot be given.|Choose another name or key; revoke an account you no longer use.
+|The account already has 2 active keys, or this key is registered.|Revoke the old key first, or use a new key pair.
+|You cannot give a role with permissions you do not hold. / This role cannot be given to a technical account.|Choose another role.
+|The change could not be saved; try again.|Try again; if it persists, open a ticket.
+
+{{info}}
+**For integrators:** ##POST /oauth/token## (sign-in, ##private_key_jwt##, RFC 7523); ##GET## / ##POST /technical-accounts##, ##PATCH /technical-accounts/{id}##, ##POST /technical-accounts/{id}/keys##, ##…/keys/{key_id}/revoke## and ##…/revoke##. Reading needs ##api_clients:read##, changes ##api_clients:write##. At most 10 accounts and 2 active keys per account.
+{{/info}}

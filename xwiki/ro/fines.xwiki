@@ -1,0 +1,106 @@
+= Amenzi și dispute =
+
+Când un vehicul al unuia dintre clienții tăi primește o amendă, CargoTrack o înregistrează și, unde este nevoie, deschide o **reclamație**: un dosar în care CargoTrack și tu strângeți dovezile și stabiliți cine răspunde pentru amendă. În **Amenzi și dispute** vezi amenzile și reclamațiile tale, adaugi dovezi și, o singură dată, contești cauza.
+
+{{toc depth="2"/}}
+
+== Pagina Amenzi și dispute ==
+
+Deschide **Amenzi și dispute** din meniu (grupul **Suport și bani**).
+
+[[image:fines-page.ro.png||alt="Amenzi și dispute" width="900"]]
+
+Sus, patru contoare:
+
+|=Contor|=Semnificație
+|Amenzi primite|Câte amenzi au vehiculele tale.
+|Reclamații în lucru|Reclamațiile care nu sunt încă închise.
+|Termen depășit|Reclamațiile peste termenul de contestare.
+|Valoare în dispută|Totalul reclamațiilor în lucru.
+
+=== Amenzi primite ===
+
+Tabelul arată amenzile tale, cele mai noi primele. Le înregistrează CargoTrack: din tichetul tău, după ce a verificat datele cu procesul-verbal (sursa **Tichetul tău**), sau direct (sursa **CargoTrack**). Pentru a raporta o amendă, deschide un tichet cu categoria **Amendă** (vezi capitolul //Tichete//).
+
+|=Coloană|=Semnificație
+|ID|Numărul amenzii (ex. //FN-1003//) și numărul de înmatriculare al vehiculului.
+|Traseu|Drumul sau locul amenzii.
+|Data|Când a fost dată amenda.
+|Suma|Suma amenzii.
+|Sursa|**Tichetul tău** sau **CargoTrack**.
+|Stare|**Nouă** (încă fără reclamație), **Reclamație deschisă** sau **Închisă**.
+|Reclamație|Reclamația deschisă din amendă; apasă pe ea pentru a o deschide.
+
+=== Reclamații pe etape ===
+
+Sub amenzi, reclamațiile sunt așezate pe etape, câte o coloană pentru fiecare etapă, cu numărul de reclamații și suma lor totală. Fiecare card arată numărul reclamației, amenda din care provine, suma și timpul rămas până la termenul de contestare (**… zile rămase**, **expiră azi** sau, cu roșu, **depășit cu … zile**). Apasă pe un card pentru a deschide reclamația.
+
+{{info}}
+Când termenul de contestare se apropie sau a trecut, pagina **Acasă** ți-l amintește.
+{{/info}}
+
+== Etapele reclamației ==
+
+|=Etapă|=Semnificație
+|Deschisă|CargoTrack a deschis reclamația dintr-o amendă.
+|Dovezi|Se strâng dovezile: CargoTrack și tu adăugați documente.
+|Depusă|Reclamația a fost depusă cu dovezile ei și așteaptă o decizie.
+|Rezolvată|Decizia este cunoscută.
+|Regularizată|Banii au fost reglați (ex. o rambursare).
+|Închisă|Reclamația este încheiată.
+
+**Cauza** arată cine răspunde pentru amendă, așa cum a stabilit CargoTrack: **CNAIR**, **Hub**, **MDP**, **Client** sau **OBU** (//nedeterminată// până când CargoTrack decide).
+
+== Deschide o reclamație ==
+
+Apasă pe cardul unei reclamații sau pe numărul reclamației din tabelul de amenzi. Fereastra arată:
+
+* etapele, cu etapa curentă evidențiată;
+* **Subiect**, **Amendă**, **Suma**, **Termen de contestare**, **Cauza**, **Contestată de tine** și **Rambursat către tine**;
+* **Dovezi**: documentele reclamației, cu mărimea lor, cine le-a adăugat (**CargoTrack** sau **tu**) și când. Apasă pe numele unui fișier pentru a-l descărca.
+
+[[image:fines-claim.ro.png||alt="O reclamație în etapa Dovezi" width="640"]]
+
+=== Adaugă o dovadă ===
+
+1. În fereastra reclamației, apasă **Alege fișierul** și alege documentul.
+1. Apasă **Adaugă dovadă**.
+
+Portalul confirmă cu //Dovadă trimisă. Apare într-un moment.// Se acceptă PDF, imagini (PNG, JPEG, GIF, WEBP) și fișiere text, de cel mult 10 MB fiecare.
+
+=== Contestă cauza ===
+
+Când CargoTrack ți-a atribuit amenda (cauza **MDP**) și nu ești de acord, o poți contesta **o singură dată**, cât timp reclamația nu este rezolvată.
+
+1. În fereastra reclamației, apasă **Contestă**.
+1. Scrie în **De ce contești cauza?** motivele tale și dovezile pe care te bazezi. Adaugă mai întâi dovezile (vezi mai sus).
+1. Apasă **Contestă** sub text.
+
+[[image:fines-contest.ro.png||alt="Contestarea cauzei" width="640"]]
+
+Portalul confirmă cu //Contestație trimisă. Reclamația revine la etapa de dovezi.// **Contestată de tine** arată apoi **da**, iar butonul **Contestă** nu mai este oferit.
+
+{{warning}}
+Poți contesta o singură dată. Adaugă toate dovezile înainte de a contesta și contestă înainte de **Termenul de contestare**.
+{{/warning}}
+
+=== O reclamație închisă ===
+
+Când amenda nu a fost responsabilitatea ta, suma rambursată către tine apare la **Rambursat către tine**.
+
+[[image:fines-claim-closed.ro.png||alt="O reclamație închisă cu rambursare" width="640"]]
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Fișierul este prea mare.|Fiecare fișier poate avea cel mult 10 MB.
+|Se acceptă doar fișiere PDF sau imagini.|Salvează documentul ca PDF sau imagine.
+|Fișierul este gol sau invalid.|Verifică fișierul și alege-l din nou.
+|Reclamația s-a schimbat între timp. Verifică etapa și încearcă din nou.|Închide fereastra, deschide din nou reclamația și verifică etapa.
+|Serviciul este ocupat. Încearcă din nou într-un moment.|Așteaptă puțin și încearcă din nou.
+|Nu ai permisiunea pentru acest pas.|Rolul tău nu poate adăuga dovezi sau contesta. Cere ajutorul unui administrator MDP.
+|Fișierul nu mai este în stocare. Contactează CargoTrack.|Deschide un tichet către CargoTrack.
+
+{{info}}
+**Pentru integratori:** ##GET /fines##, ##GET /fines/{fine_id}##, ##GET /claims##, ##GET /claims/{claim_id}##, ##POST /claims/{claim_id}/evidence## (multipart ##file##), ##GET /claims/{claim_id}/evidence/{evidence_id}/content## și ##POST /claims/{claim_id}/contest##. Citirea cere permisiunea ##fines:read##, adăugarea de dovezi și contestarea ##fines:write##.
+{{/info}}

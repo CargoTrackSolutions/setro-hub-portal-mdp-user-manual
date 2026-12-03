@@ -1,0 +1,48 @@
+= Contracts =
+
+**Contracts** holds the documents CargoTrack sent you: the commercial contract, the GDPR agreement, the terms & conditions and any annexes. Here you download them and upload the signed copies.
+
+{{toc depth="2"/}}
+
+== The Contracts page ==
+
+Open **Contracts** in the menu (**Account** group).
+
+[[image:contracts-page.en.png||alt="Contracts" width="900"]]
+
+The **Your contract & annexes** table lists every document CargoTrack sent you.
+
+|=Column|=Meaning
+|Category|**Commercial contract**, **GDPR**, **Terms & conditions** or **Other** (for example an annex).
+|Document|The file name.
+|Status|**Awaiting your signature** or **Signed**.
+|Sent|When CargoTrack sent it to you.
+|Signed|When the signed copy was uploaded.
+|(actions)|**Download**; for a document still to sign, also **Upload signed copy**.
+
+Until CargoTrack sends you a document, the table says //Nothing sent yet.//
+
+{{info}}
+The documents in the screenshot are example documents; in the portal you see your own.
+{{/info}}
+
+== Signing a document ==
+
+1. Find the row marked **Awaiting your signature** and click **Download**.
+1. Sign the document the way your company signs contracts, and save it as a **PDF**.
+1. On the same row, click **Upload signed copy** and choose the signed PDF.
+1. While the file uploads, the button shows //Uploading…//. Afterwards the status turns to **Signed** and the **Signed** column shows the date.
+
+{{warning}}
+Only an **Admin** of your company can upload the signed copy. For other users the button is inactive, with the hint //Only an Admin of your company can upload the signed copy//. Only a PDF is accepted.
+{{/warning}}
+
+== Messages ==
+
+|=Message|=What to do
+|The contracts could not be loaded.|Click **Try again**, or reload the page.
+|The file could not be downloaded. Try again.|Click **Download** again.
+|The file is no longer in storage. Contact CargoTrack.|Open a ticket and ask CargoTrack for the document.
+|Only a PDF is accepted.|Save the signed document as PDF and upload it again.
+|The file is too large.|Reduce the file (for example a lower scan resolution) and upload it again.
+|The file could not be uploaded. Try again.|Upload the file again. If it persists, open a ticket.

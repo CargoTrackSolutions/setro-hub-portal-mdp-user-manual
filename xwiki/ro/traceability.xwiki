@@ -1,0 +1,64 @@
+= Trasabilitate =
+
+**Trasabilitatea** urmărește datele unui vehicul pe drumul lor prin Hub: de la pozițiile trimise de dispozitivele tale, prin validarea lor, până la declarațiile trimise la CNAIR și verdictele CNAIR. Folosește-o pentru a afla de ce a fost respinsă o declarație sau unde s-au oprit pozițiile unui vehicul.
+
+{{toc depth="2"/}}
+
+== Găsește un vehicul ==
+
+Deschide **Trasabilitate** din meniu (grupul **Flotă și clienți**).
+
+[[image:traceability-start.ro.png||alt="Trasabilitate" width="900"]]
+
+1. Scrie în câmpul de căutare **numărul de înmatriculare**, **VIN-ul** sau **numărul OBU** al vehiculului.
+1. Apasă **Urmărește**.
+
+* **Căutări recente** păstrează vehiculele pe care le-ai urmărit; apasă pe unul pentru a-l urmări din nou.
+* **Vehicule cu probleme acum** listează vehiculele cu erori, duplicate sau suspendate; apasă pe unul pentru a-l urmări.
+
+Dacă nu se găsește nimic, portalul arată //„…” nu a fost găsit printre vehiculele tale.// Verifică numărul de înmatriculare, VIN-ul sau numărul OBU.
+
+== Trasabilitatea vehiculului ==
+
+Sus, vehiculul: numărul de înmatriculare și numărul OBU, clientul, starea și, la **Detalii**, VIN-ul, id-ul vehiculului în TollRo, categoria și clasa EURO, masa maximă, modelul OBU și ultimul cod primit. **Deschide pagina vehiculului** o deschide în **Vehicule**.
+
+[[image:traceability-vehicle.ro.png||alt="Un vehicul în Trasabilitate" width="900"]]
+
+Urmează contoarele de taxare, tabelul **Taxare** și secțiunea **Traseu și poziții trimise**: sunt aceleași ca pe pagina vehiculului (vezi //Vehicule//, //Taxe și traseu//).
+
+=== Cronologie ===
+
+**Cronologia** listează fiecare pas al datelor vehiculului în ordine cronologică (cel mai vechi primul), cu ora lui și latența față de pasul anterior:
+
+|=Pas|=Semnificație
+|Poziții primite|A sosit un pachet de poziții de la dispozitivul sau serverul tău.
+|Poziții validate|Pozițiile au trecut de reguli (se arată versiunea regulilor).
+|Se retrimite|Trimiterea nu a reușit încă; Hub-ul încearcă din nou.
+|Declarație trimisă|O declarație cu aceste poziții a fost trimisă la CNAIR.
+|Declarație acceptată|CNAIR a acceptat declarația (AckAdu 2).
+|Declarație respinsă|CNAIR a respins declarația (AckAdu 3 sau 4).
+|Păstrată cu avertisment / Respinsă de o regulă|O poziție a încălcat o regulă; pasul numește regula.
+|Poziții în ordine greșită / Poziții necronologice|Pozițiile nu au venit în ordinea timpului.
+|Poziție în afara României|O poziție este în afara țării; nu se declară.
+|Vehicul suspendat / MDP suspendat|Pozițiile nu se declară cât timp vehiculul sau MDP-ul este suspendat.
+|Cheie API necunoscută / IP nepermis / Certificat nevalid / Peste limita de debit|Trimiterea a fost refuzată la intrare (vezi //Acces și clienți API//).
+
+[[image:traceability-timeline.ro.png||alt="Cronologia unei declarații" width="900"]]
+
+=== Toate declarațiile vehiculului ===
+
+Tabelul de jos listează declarațiile vehiculului cu **Ultimul pas**, numărul de **Poziții**, momentul de **Început** și **Ultima activitate**. Apasă pe o declarație pentru a vedea doar pașii ei în **Cronologie**; **Toți pașii** arată din nou întreaga cronologie.
+
+[[image:traceability-declarations.ro.png||alt="Declarațiile vehiculului" width="900"]]
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|„…” nu a fost găsit printre vehiculele tale.|Verifică numărul de înmatriculare, VIN-ul sau numărul OBU; vehiculul trebuie să fie al tău.
+|Vehiculul nu a putut fi încărcat.|Încearcă din nou; dacă persistă, deschide un tichet.
+|Niciun pas înregistrat încă.|Vehiculul nu a trimis încă poziții (sau acestea sunt mai vechi decât perioada de păstrare a pașilor).
+|Nicio declarație încă.|Nu s-a construit încă nicio declarație pentru vehicul.
+
+{{info}}
+**Pentru integratori:** ##GET /vehicles/{vehicle_id}/timeline##, ##GET /vehicles/{vehicle_id}/declarations##, ##GET /vehicles/{vehicle_id}/packages## și ##GET /declarations/{declaration_id}##. Necesită permisiunea ##vehicles:read##.
+{{/info}}

@@ -1,0 +1,106 @@
+= Fines & claims =
+
+When a vehicle of one of your clients receives a fine, CargoTrack records it and, where it is needed, opens a **claim**: a file in which CargoTrack and you gather the evidence and establish who is responsible for the fine. In **Fines & claims** you see your fines and claims, add evidence and, once, contest the cause.
+
+{{toc depth="2"/}}
+
+== The Fines & claims page ==
+
+Open **Fines & claims** in the menu (**Support & money** group).
+
+[[image:fines-page.en.png||alt="Fines & claims" width="900"]]
+
+At the top, four counters:
+
+|=Counter|=Meaning
+|Fines received|How many fines your vehicles have.
+|Claims in progress|Claims not closed yet.
+|Deadline passed|Claims past the contest deadline.
+|Amount in dispute|The total of the claims in progress.
+
+=== Fines received ===
+
+The table lists your fines, newest first. CargoTrack records them: from your ticket, after it checked the data against the fine notice (source **Your ticket**), or directly (source **CargoTrack**). To report a fine, open a ticket with the category **Fine** (see the //Tickets// chapter).
+
+|=Column|=Meaning
+|ID|The fine's number (e.g. //FN-1003//) and the vehicle's plate.
+|Route|The road or place of the fine.
+|Date|When the fine was given.
+|Amount|The fine's amount.
+|Source|**Your ticket** or **CargoTrack**.
+|Status|**New** (no claim yet), **Claim opened** or **Closed**.
+|Claim|The claim opened from the fine; click it to open the claim.
+
+=== Claims by stage ===
+
+Below the fines, the claims are arranged by stage, one column per stage, with the number of claims and their total amount. Each card shows the claim's number, the fine it comes from, the amount and the time left until the contest deadline (**… days left**, **due today** or, in red, **exceeded by … days**). Click a card to open the claim.
+
+{{info}}
+When a contest deadline is near or has passed, the **Home** page reminds you of it.
+{{/info}}
+
+== Claim stages ==
+
+|=Stage|=Meaning
+|Open|CargoTrack opened the claim from a fine.
+|Evidence|The evidence is gathered: CargoTrack and you add documents.
+|Submitted|The claim was submitted with its evidence and waits for a decision.
+|Resolved|The decision is known.
+|Regularized|The money was settled (e.g. a reimbursement).
+|Closed|The claim is finished.
+
+The **cause** says who is responsible for the fine, as CargoTrack determined it: **CNAIR**, **Hub**, **MDP**, **Client** or **OBU** (//not determined// until CargoTrack decides).
+
+== Open a claim ==
+
+Click a claim card, or the claim's number in the fines table. The window shows:
+
+* the stages, with the current one highlighted;
+* **Subject**, **Fine**, **Amount**, **Contest deadline**, **Cause**, **Contested by you** and **Reimbursed to you**;
+* **Evidence**: the documents of the claim, with their size, who added them (**CargoTrack** or **you**) and when. Click a file name to download it.
+
+[[image:fines-claim.en.png||alt="A claim in the Evidence stage" width="640"]]
+
+=== Add evidence ===
+
+1. In the claim's window, click **Choose File** and pick the document.
+1. Click **Add evidence**.
+
+The portal confirms with //Evidence sent. It appears in a moment.// Accepted are PDF, images (PNG, JPEG, GIF, WEBP) and text files, at most 10 MB each.
+
+=== Contest the cause ===
+
+When CargoTrack attributed the fine to you (cause **MDP**) and you do not agree, you can contest it **once**, as long as the claim is not resolved.
+
+1. In the claim's window, click **Contest**.
+1. Write in **Why do you contest the cause?** your reasons and the evidence you rely on. Add the evidence first (see above).
+1. Click **Contest** under the text.
+
+[[image:fines-contest.en.png||alt="Contesting the cause" width="640"]]
+
+The portal confirms with //Contest sent. The claim goes back to the evidence stage.// **Contested by you** then shows **yes**, and the **Contest** button is no longer offered.
+
+{{warning}}
+You can contest only once. Add all your evidence before you contest, and contest before the **Contest deadline**.
+{{/warning}}
+
+=== A closed claim ===
+
+When the fine was not your responsibility, the amount reimbursed to you appears in **Reimbursed to you**.
+
+[[image:fines-claim-closed.en.png||alt="A closed claim with a reimbursement" width="640"]]
+
+== Messages ==
+
+|=Message|=What to do
+|The file is too large.|Each file can have at most 10 MB.
+|Only PDF or image files are accepted.|Save the document as PDF or image.
+|The file is empty or not valid.|Check the file and choose it again.
+|The claim changed in the meantime. Check its stage and try again.|Close the window, open the claim again and check its stage.
+|The service is busy. Try again in a moment.|Wait a little and try again.
+|You do not have the permission for this step.|Your role cannot add evidence or contest. Ask an MDP administrator.
+|The file is no longer in storage. Contact CargoTrack.|Open a ticket to CargoTrack.
+
+{{info}}
+**For integrators:** ##GET /fines##, ##GET /fines/{fine_id}##, ##GET /claims##, ##GET /claims/{claim_id}##, ##POST /claims/{claim_id}/evidence## (multipart ##file##), ##GET /claims/{claim_id}/evidence/{evidence_id}/content## and ##POST /claims/{claim_id}/contest##. Reading needs the permission ##fines:read##, adding evidence and contesting ##fines:write##.
+{{/info}}

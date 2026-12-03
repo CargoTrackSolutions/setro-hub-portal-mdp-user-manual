@@ -1,0 +1,163 @@
+= Vehicles =
+
+A vehicle is registered in **TollRo** through SETRo Hub, and from then on your positions are turned into toll declarations for it. Every vehicle belongs to one of your [[clients>>Clients]]: you add it from the client's page and follow it in **Vehicles**.
+
+{{toc depth="2"/}}
+
+== The vehicle list ==
+
+Open **Vehicles** in the menu (**Fleet & clients** group). **Whole fleet** lists the vehicles of all your clients, the most recently changed first.
+
+[[image:vehicles-list.en.png||alt="Vehicle list" width="900"]]
+
+|=Column|=Meaning
+|Plate|The registration number. Click it to open the vehicle.
+|Client|The client the vehicle belongs to.
+|Country|The country of registration.
+|Category|The toll category: **I** (3.5–7.5 t), **II** (7.5–12 t) or **III** (12 t or more).
+|obuNo / OBU model|The number and model of the on-board unit (OBU).
+|Vehicle status|Where the vehicle is in its life cycle (see [[Vehicle statuses>>||anchor="HVehiclestatuses"]]).
+|Transmission|Whether the Hub processes the vehicle's positions: **Running**, **Stopped** or **Suspended**.
+|Last position|When the last position of the vehicle arrived.
+|Last code|The last rejection code or refusal of the vehicle, if there is one.
+
+* Click a column heading with arrows (**Plate**, **Client**, **obuNo**, **Vehicle status**) to sort by it. Sorted by **Vehicle status**, the active vehicles come first.
+* Tick **Show removed** to list the deleted (deregistered) vehicles too.
+* **CSV** downloads the list as a spreadsheet file.
+
+=== Find a vehicle ===
+
+Type part of the plate, the VIN or the OBU number in the **Filter** field.
+
+[[image:vehicles-filter.en.png||alt="Filtering the vehicle list" width="900"]]
+
+== Add a vehicle ==
+
+A new vehicle is always added from the page of the client it belongs to.
+
+1. Open **Clients** and click the client's name.
+1. In **Client's vehicles**, click **+ Add vehicle**.
+
+[[image:vehicles-client-add-button.en.png||alt="Add vehicle on the client's page" width="900"]]
+
+{{warning}}
+**Plate**, **VIN** and **country** cannot be corrected after the registration. A mistake means deleting the vehicle and registering it again, so check them against the registration certificate.
+{{/warning}}
+
+Fill in the form:
+
+|=Field|=What to enter
+|Plate number *|3 to 20 letters and digits; spaces and hyphens are removed (e.g. //B 123 XYZ//).
+|Country of registration *|The country on the registration certificate. A Romanian vehicle is checked automatically against the national records; a foreign one is not, so its registration certificate is essential.
+|VIN *|17 characters, letters and digits, without I, O and Q.
+|External ID (OBU identifier)|The number of the vehicle's OBU. It starts with your MDP's OBU prefix (the first 4 digits, set by CargoTrack).
+|Toll category * (by maximum mass)|**I**: over 3.5 t and up to 7.5 t; **II**: over 7.5 t and under 12 t; **III**: 12 t or more (including a tractor with semi-trailer).
+|Emission standard (EURO) *|From the registration certificate. If it is missing, the highest rate applies (EURO III–0).
+|Additional data (optional)|Maximum authorised mass (3,500 to 100,000 kg) and number of axles. The category must match the mass.
+|Registration certificate|The certificate as a PDF or image.
+
+Tick **I confirm the data matches the registration certificate**, then click **Send to TollRo**. While a required field is missing or invalid, the button stays inactive and the bottom of the form shows how many fields are left (**Missing or invalid**).
+
+[[image:vehicles-add-form.en.png||alt="Add vehicle form" width="760"]]
+
+The vehicle appears in the list at once with the status **Validating**. The Hub checks it and sends it to TollRo (**Registering**); when TollRo accepts it, it becomes **Active**. If TollRo refuses it, it becomes **Inactive** and **Last code** shows the reason.
+
+{{info}}
+There is no guaranteed time for the registration: while TollRo is unavailable, the request waits and is retried, and the vehicle stays **Validating** or **Registering**.
+{{/info}}
+
+== The vehicle's page ==
+
+Click a plate in any vehicle list. The top of the page shows the plate, the vehicle status, the client, the obuNo, the category and the emission standard, with the action buttons:
+
+* **Open ticket**: report a problem about this vehicle to CargoTrack (see [[Tickets>>Tickets]]);
+* **OBU Active / Inactive**: the state of the on-board unit;
+* **Activate**, **Suspend**, **Delete**: see [[Suspend, activate or delete>>||anchor="HSuspend2Cactivateordelete"]].
+
+The page has four tabs.
+
+=== Tolls and route ===
+
+* The counters show the **Tolling sessions** of the last 30 days, the **Tollable km**, the **Estimate** (by the official rates of the vehicle's category and standard) and the **Final value** of the closed billing periods.
+* **Tolling** lists, per day, the declarations CNAIR accepted and their valid km.
+* **Route and sent positions** shows the packages of positions sent on the chosen **Day** and the route on the map. Click a package to see its own route, or **Whole day** for the day's route.
+
+[[image:vehicles-page.en.png||alt="Tolls and route of a vehicle" width="900"]]
+
+{{info}}
+The valid km are an estimate from the positions (straight legs between them), so the estimate is a range from the national road rate to the motorway rate. CNAIR's statement gives the final value.
+{{/info}}
+
+=== Details ===
+
+The registration data of the vehicle: plate, country, VIN, the vehicle's id in TollRo, toll category, emission standard, certificate series, maximum mass, axles, obuNo, OBU model and validity, and when it was registered and last changed.
+
+[[image:vehicles-details.en.png||alt="Vehicle details" width="900"]]
+
+=== Edit ===
+
+The **Edit** tab separates what you can change from what you cannot:
+
+* **Cannot be changed**: plate, country, VIN, mass and axles. To correct them, the vehicle must be deleted and registered again.
+* **Can be changed**: **Toll category**, **Emission standard (EURO)**, **Certificate series** and **obuNo** (when you replace the OBU). The box under the category shows the TollRo rates that apply.
+
+Change the fields and click **Send changes**. The change is sent to TollRo and shows on the vehicle once TollRo has accepted it; if TollRo refuses it, the vehicle gets the status **Error** with the reason.
+
+[[image:vehicles-edit.en.png||alt="Edit a vehicle" width="900"]]
+
+=== Documents ===
+
+The documents that support the vehicle's data, e.g. the registration certificate. To add one:
+
+1. Choose the **Document type**: //Registration certificate//, //Certificate of conformity (Euro standard)//, //Leasing / rental contract// or //Other//.
+1. Click **Choose file** and select a PDF or an image (at most 10 MB).
+1. Click **Upload**.
+
+Click a document in the list to download it.
+
+[[image:vehicles-documents.en.png||alt="Vehicle documents" width="900"]]
+
+== Suspend, activate or delete ==
+
+|=Button|=What it does
+|Suspend|Temporarily stops tolling for the vehicle and makes its OBU inactive. Its declarations get a rejection code until it is activated again.
+|Activate|Resumes tolling for a suspended or inactive vehicle: the Hub processes and sends its data again.
+|Delete|Deletes the vehicle from TollRo. Possible only for a suspended vehicle (OBU inactive). A **second person** of your MDP must approve the deletion.
+
+1. Open the vehicle's page and click the button.
+1. Enter the **Reason** (required; it is kept in the log).
+1. Click **Confirm**.
+
+[[image:vehicles-suspend-dialog.en.png||alt="Suspend a vehicle" width="480"]]
+
+Suspending and activating take effect within seconds. A deleted vehicle stays in the list with the status **Deleted**; it can no longer be edited. Tick **Show removed** to see it.
+
+{{info}}
+A registration that has not reached TollRo a day after it was requested (still **Validating** or **Registering**) can be deleted without suspending it first.
+{{/info}}
+
+== Vehicle statuses ==
+
+|=Status|=Meaning
+|Validating|The registration request was received; the Hub checks the data.
+|Registering|The registration was sent to TollRo; waiting for its answer.
+|Active|Registered in TollRo; its positions are accepted and declared.
+|Suspended|Suspended by your MDP, or quarantined by CargoTrack. The OBU is inactive.
+|Inactive|Deactivated by your MDP, or the registration was refused by TollRo (see **Last code**).
+|Error|TollRo refused a change or a deletion. The reason is shown on the vehicle.
+|Deleted|Deleted from TollRo. Still listed, read only.
+
+== Messages ==
+
+|=Message|=What to do
+|A vehicle with this VIN or OBU number already exists.|The VIN or the OBU number belongs to another vehicle. Check the data, or search the list for that vehicle.
+|Already registered with another MDP|The plate, VIN or OBU is registered by another MDP. CargoTrack has been notified; open a ticket if you need help.
+|The OBU number must start with the MDP's OBU prefix …|Use an OBU number with your prefix. If your MDP has no prefix yet, contact CargoTrack.
+|The category does not match the mass|Choose the category that matches the maximum authorised mass.
+|The vehicle cannot be edited: it is deregistered or the OBU number belongs to another vehicle.|A deleted vehicle cannot be changed; a new OBU number must not be used by another vehicle.
+|Suspend the vehicle first (its OBU becomes inactive).|Delete is possible only for a suspended vehicle. Suspend it, then delete it.
+|The request could not be sent right now. Try again.|Try again in a few minutes.
+
+{{info}}
+**For integrators:** ##GET /vehicles##, ##POST /vehicles##, ##GET## / ##PATCH /vehicles/{vehicle_id}##, ##PUT /vehicles/{vehicle_id}/hub-status## (activate, suspend, deactivate), ##DELETE /vehicles/{vehicle_id}## (deregister) and ##/vehicles/{vehicle_id}/documents##. The registration, the changes and the deletion are asynchronous (##202##): read the vehicle until its status is final.
+{{/info}}

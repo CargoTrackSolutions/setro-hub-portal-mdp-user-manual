@@ -1,0 +1,64 @@
+= Traceability =
+
+**Traceability** follows a vehicle's data on its way through the Hub: from the positions your devices send, through their validation, to the declarations sent to CNAIR and CNAIR's verdicts. Use it to find out why a declaration was rejected, or where a vehicle's positions stopped.
+
+{{toc depth="2"/}}
+
+== Find a vehicle ==
+
+Open **Traceability** in the menu (**Fleet & clients** group).
+
+[[image:traceability-start.en.png||alt="Traceability" width="900"]]
+
+1. Type the vehicle's **plate**, **VIN** or **OBU number** in the search field.
+1. Click **Trace**.
+
+* **Recent searches** keeps the vehicles you traced; click one to trace it again.
+* **Vehicles with problems now** lists the vehicles in error, duplicated or suspended; click one to trace it.
+
+If nothing is found, the portal shows //“…” was not found in your vehicles.// Check the plate, VIN or OBU number.
+
+== The vehicle's traceability ==
+
+At the top, the vehicle: its plate and OBU number, its client, its status and, under **Details**, the VIN, the TollRo vehicle id, the category and EURO class, the maximum mass, the OBU model and the last code received. **Open the vehicle page** opens it in **Vehicles**.
+
+[[image:traceability-vehicle.en.png||alt="A vehicle in Traceability" width="900"]]
+
+Below come the tolling counters, the **Tolling** table and the **Route and sent positions** section: they are the same as on the vehicle's page (see //Vehicles//, //Tolls and route//).
+
+=== Timeline ===
+
+The **Timeline** lists each step of the vehicle's data in time order (the oldest first), with its time and the latency from the previous step:
+
+|=Step|=Meaning
+|Positions received|A package of positions arrived from your device or server.
+|Positions validated|The positions passed the rules (the rules version is shown).
+|Resending|The sending did not succeed yet; the Hub tries again.
+|Declaration sent|A declaration with these positions was sent to CNAIR.
+|Declaration accepted|CNAIR accepted the declaration (AckAdu 2).
+|Declaration rejected|CNAIR rejected the declaration (AckAdu 3 or 4).
+|Kept with a warning / Rejected by a rule|A position broke a rule; the step names the rule.
+|Positions out of order / Positions not chronological|The positions did not come in time order.
+|Position outside Romania|A position is outside the country; it is not declared.
+|Vehicle suspended / MDP suspended|The positions are not declared while the vehicle or the MDP is suspended.
+|Unknown API key / IP not allowed / Certificate not valid / Over the rate limit|The sending was refused at the entrance (see //Access & API clients//).
+
+[[image:traceability-timeline.en.png||alt="Timeline of a declaration" width="900"]]
+
+=== All of the vehicle's declarations ===
+
+The table at the bottom lists the vehicle's declarations with their **Last step**, the number of **Positions**, when they **Started** and their **Last activity**. Click a declaration to see only its steps in the **Timeline**; **All steps** shows the whole timeline again.
+
+[[image:traceability-declarations.en.png||alt="The vehicle's declarations" width="900"]]
+
+== Messages ==
+
+|=Message|=What to do
+|“…” was not found in your vehicles.|Check the plate, VIN or OBU number; the vehicle must be one of yours.
+|The vehicle could not be loaded.|Try again; if it persists, open a ticket.
+|No steps recorded yet.|The vehicle has not sent positions yet (or they are older than the steps are kept).
+|No declarations yet.|No declaration was built for the vehicle yet.
+
+{{info}}
+**For integrators:** ##GET /vehicles/{vehicle_id}/timeline##, ##GET /vehicles/{vehicle_id}/declarations##, ##GET /vehicles/{vehicle_id}/packages## and ##GET /declarations/{declaration_id}##. They need the permission ##vehicles:read##.
+{{/info}}

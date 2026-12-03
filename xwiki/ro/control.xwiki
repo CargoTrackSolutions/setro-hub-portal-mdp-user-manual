@@ -1,0 +1,59 @@
+= Control =
+
+**Control** arată dacă SETRo Hub îți acceptă acum datele și îți spune cum oprești trimiterea datelor și cum anunți o oprire către CargoTrack.
+
+{{toc depth="2"/}}
+
+== Pagina Control ==
+
+Deschide **Control** din meniu (grupul **Cont**).
+
+[[image:control-page.ro.png||alt="Control" width="900"]]
+
+== Acceptarea datelor tale ==
+
+Cardul de sus arată dacă Hub-ul îți acceptă datele:
+
+|=Valoare|=Semnificație
+|activă|Datele tale sunt acceptate și procesate normal.
+|oprită de CargoTrack|CargoTrack a oprit acceptarea datelor tale. Motivul apare alături: **în așteptare**, **în carantină** sau **aruncate**.
+
+Când CargoTrack ți-a oprit datele, pagina o spune: //CargoTrack a oprit acceptarea datelor tale (…). Doar CargoTrack poate ridica oprirea; deschide un tichet pentru detalii.// Același element apare și în capul listei de sarcini din **Acasă**.
+
+Alte anunțuri pe care le poate afișa pagina:
+
+|=Anunț|=Semnificație
+|CargoTrack a oprit momentan toată transmisia către CNAIR.|O oprire generală, pentru toți furnizorii, nu doar pentru tine. Declarațiile tale așteaptă și se trimit în ordine la reluarea transmisiei.
+|Etapa dvs. este suspendată: pozițiile sunt refuzate.|Etapa ta de onboarding este //Suspendat//. Contactează CargoTrack.
+|Doar validare: …|Nu ești încă în producție limitată: pozițiile tale sunt verificate, stocate și evaluate, dar nimic nu se declară la CNAIR.
+
+== Oprirea transmisiei ==
+
+SETRo Hub **nu are buton de oprire** pentru MDP-uri. Dacă trebuie să oprești trimiterea datelor (defecțiune la sursă, mentenanță, date suspecte), oprește-o **din propria platformă**, cu mecanismul de oprire verificat la onboarding. Astfel controlul și dovada momentului opririi rămân la tine și nu depind de disponibilitatea Hub-ului.
+
+{{warning}}
+Cât timp nu trimiți date, vehiculele circulă **netaxate** prin CargoTrack. Riscul amenzilor pentru acea perioadă rămâne la MDP, conform contractului.
+{{/warning}}
+
+== Anunțarea unei opriri ==
+
+Anunță CargoTrack **înainte** de o oprire planificată și **imediat după** una neplanificată, ca CargoTrack să știe că lipsa datelor este intenționată.
+
+1. În **Control**, apasă **Anunță o oprire a transmisiei**.
+1. Se deschide formularul de tichet nou, cu subiectul //Anunț de oprire a transmisiei// deja completat.
+1. Alege **Categorie** și **Prioritate**; alege un **Vehicul** doar dacă oprirea privește un singur vehicul.
+1. În **Descriere**, scrie când începe și când se termină oprirea (ora României), de ce și ce vehicule privește.
+1. Apasă **Trimite tichetul**.
+
+[[image:control-announce.ro.png||alt="Anunță o oprire a transmisiei" width="600"]]
+
+Mesajul //Tichet trimis. CargoTrack va răspunde aici.// confirmă trimiterea. Urmărește răspunsul în **Tichete** (vezi capitolul **Tichete**).
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Starea de control nu a putut fi încărcată.|Reîncarcă pagina. Dacă persistă, deschide un tichet.
+
+{{info}}
+**Pentru integratori:** ##GET /control## întoarce starea acceptării datelor tale și dacă toată transmisia este oprită (##master_stopped##). Necesită permisiunea ##control:read##. Anunțul este un tichet obișnuit.
+{{/info}}

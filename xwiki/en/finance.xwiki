@@ -1,0 +1,73 @@
+= Financial position =
+
+**Financial position** shows where you stand with CargoTrack: your commercial status, your exposure against your credit limit, CargoTrack's invoices to you and the files for invoicing your own clients.
+
+{{toc depth="2"/}}
+
+== The Financial position page ==
+
+Open **Financial position** in the menu (**Support & money** group).
+
+[[image:finance-page.en.png||alt="Financial position" width="900"]]
+
+At the top, four counters:
+
+|=Counter|=Meaning
+|Status|Your commercial status (see below).
+|Exposure|The amount you currently owe or will owe CargoTrack, and how much of your credit limit it uses.
+|Credit limit|The most your exposure may reach; below it, the **warning** level.
+|Payment term|The number of days you have to pay an invoice.
+
+== Exposure ==
+
+Your exposure is the sum of three parts:
+
+|=Part|=Meaning
+|Unpaid invoices|CargoTrack's invoices you have not paid yet.
+|Usage in closed periods, not invoiced|Tolls of billing periods that are closed but not invoiced yet.
+|Estimated usage, current period|An estimate of the tolls of the period now running.
+
+The bar shows the exposure against the credit limit; the mark on the bar is the warning level.
+
+== Commercial status ==
+
+|=Status|=Meaning
+|New|You have no usage yet.
+|Active|Your exposure is below the warning level.
+|Warning limit|Your exposure reached the warning level. Pay the unpaid invoices to bring it down.
+|Notice period|A notice period runs; it ends on the date shown. Settle the unpaid invoices or contact CargoTrack before it ends.
+|Commercially blocked|CargoTrack blocked the account commercially. Contact CargoTrack.
+
+{{warning}}
+Keep an eye on your exposure: when it approaches the credit limit, pay the issued invoices, so that your status stays **Active**.
+{{/warning}}
+
+== CargoTrack invoices ==
+
+The table lists CargoTrack's invoices to you, the latest due date first. **Filter** searches in the list; **CSV** downloads it.
+
+|=Column|=Meaning
+|No.|The invoice number.
+|Period|The CNAIR settlement period (month) the invoice is for.
+|Amount|The invoice amount, in RON.
+|Due date|The day by which it must be paid.
+|Status|**Issued** (to be paid), **Paid** or **Overdue** (the due date passed).
+
+== Exports for invoicing your clients ==
+
+Once a billing period closes, the final values are available here, **by client and vehicle**, as **CSV** and **Excel** files. Use them to invoice your own clients. Until the first billing period closes, the table shows //No billing periods yet.//
+
+{{info}}
+The screenshot shows example values; in the portal you see your own status, limits, payment term and invoices.
+{{/info}}
+
+== Messages ==
+
+|=Message|=What to do
+|The financial position could not be loaded.|Reload the page. If it persists, open a ticket with the category **Invoice / finance**.
+|No invoices.|CargoTrack has not issued an invoice to you yet.
+|No billing periods yet.|No billing period has closed yet.
+
+{{info}}
+**For integrators:** ##GET /partner/commercial## (status, exposure and its parts, limits, notice period) and ##GET /partner/invoices##. They need the permission ##finance:read##.
+{{/info}}

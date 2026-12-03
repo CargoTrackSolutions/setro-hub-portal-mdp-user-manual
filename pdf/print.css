@@ -1,0 +1,79 @@
+/* CargoTrack Brand Guide v1.0 applied to the printed manual (A4).
+   Type scale (pt): H1 cover 40/44 ExtraBold · chapter 24/30 ExtraBold · subheading 14/20 Bold ·
+   eyebrow 8 Bold +20% · body 10/16 Regular · footnote 8/12 Medium.  Colors: see :root. */
+@font-face { font-family: Manrope; font-weight: 400; src: url('fonts/Manrope-400.ttf'); }
+@font-face { font-family: Manrope; font-weight: 500; src: url('fonts/Manrope-500.ttf'); }
+@font-face { font-family: Manrope; font-weight: 700; src: url('fonts/Manrope-700.ttf'); }
+@font-face { font-family: Manrope; font-weight: 800; src: url('fonts/Manrope-800.ttf'); }
+
+:root {
+  --blue: #0464C5; --deep: #001F7E; --orange: #F58220; --indigo: #283175; --orange-dark: #DD6F12;
+  --text: #32373C; --secondary: #60697B; --line: #E3EAF6; --bg: #F1F5FD; --success: #16A36A;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Manrope, Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 16pt; color: var(--text);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* ---- chapter pages ---- */
+.chapter-eyebrow { font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); margin: 0 0 6pt; }
+h1 { font-size: 24pt; line-height: 30pt; font-weight: 800; color: var(--deep); margin: 0 0 12pt; }
+h1 .num { color: var(--orange); }
+h2 { font-size: 14pt; line-height: 20pt; font-weight: 700; color: var(--blue); margin: 20pt 0 6pt; break-after: avoid; }
+h3 { font-size: 11pt; line-height: 16pt; font-weight: 700; color: var(--deep); margin: 14pt 0 4pt; break-after: avoid; }
+h2 .num, h3 .num { margin-right: 4pt; }
+p { margin: 0 0 8pt; }
+strong { font-weight: 700; }
+code { font-family: Consolas, 'Courier New', monospace; font-size: 8.5pt; color: var(--deep); background: var(--bg); padding: 0 2pt; border-radius: 2pt; }
+ol, ul { margin: 0 0 8pt; padding-left: 16pt; }
+li { margin: 0 0 3pt; }
+li::marker { color: var(--blue); font-weight: 700; }
+ul ul { margin: 3pt 0 0; list-style: disc; }
+
+/* table: deep blue header, white text, thin light lines */
+table { width: 100%; border-collapse: collapse; margin: 6pt 0 12pt; font-size: 9pt; line-height: 13pt; break-inside: auto; }
+thead { display: table-header-group; }
+th { background: var(--deep); color: #fff; font-weight: 700; text-align: left; padding: 5pt 7pt; }
+td { padding: 5pt 7pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: #FAFBFE; }
+
+/* info box: light blue, no border; warning: orange eyebrow */
+pre.code { background: var(--bg); border-radius: 6pt; padding: 8pt 12pt; margin: 6pt 0 10pt; break-inside: avoid; white-space: pre-wrap; }
+pre.code code { background: none; padding: 0; }
+.box { background: var(--bg); border-radius: 6pt; padding: 9pt 12pt; margin: 8pt 0 12pt; break-inside: avoid; }
+.box p:last-child { margin-bottom: 0; }
+.ct-eyebrow { display: block; font-size: 7.5pt; line-height: 11pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--blue); margin-bottom: 3pt; }
+.warningmessage { background: #FEF3E9; }
+.warningmessage .ct-eyebrow { color: var(--orange-dark); }
+
+/* screenshots */
+img { display: block; max-width: 100%; height: auto; margin: 6pt 0 12pt; border: 0.75pt solid var(--line); border-radius: 4pt; break-inside: avoid; }
+p:has(> img) { break-inside: avoid; }
+
+/* ---- cover ---- */
+.cover { width: 210mm; height: 297mm; padding: 14mm 20mm 14mm; position: relative; overflow: hidden; }
+.cover .hero { position: relative; overflow: hidden; background: var(--deep); border-radius: 6mm; height: 150mm; padding: 14mm 14mm; color: #fff; }
+.cover .hero .logo { height: 9mm; }
+.cover .hero .circle { position: absolute; right: -38mm; top: 22mm; width: 120mm; height: 120mm; border-radius: 50%; background: #0A3A9E; opacity: .85; }
+.cover .hero .dot { position: absolute; right: 18mm; bottom: 22mm; width: 16mm; height: 16mm; border-radius: 50%; background: var(--orange); }
+.cover .hero .eyebrow { position: relative; margin-top: 52mm; font-size: 8pt; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); }
+.cover .hero h1.cover-title { position: relative; font-size: 40pt; line-height: 44pt; font-weight: 800; color: #fff; margin: 4mm 0 5mm; }
+.cover .hero .subtitle { position: relative; max-width: 115mm; font-size: 11pt; line-height: 16pt; color: #DDE5F7; }
+.cover table.meta { margin-top: 12mm; font-size: 9.5pt; }
+.cover table.meta td { border-bottom: 1px solid var(--line); background: none !important; }
+.cover table.meta td:first-child { width: 42mm; font-weight: 700; color: var(--deep); }
+.cover .box { margin-top: 8mm; }
+.cover .foot { position: absolute; left: 20mm; right: 20mm; bottom: 14mm; display: flex; justify-content: space-between; font-size: 7.5pt; color: var(--secondary); border-top: 1px solid var(--line); padding-top: 3mm; }
+
+/* ---- contents ---- */
+.toc-page .chapter-eyebrow { margin-bottom: 4pt; }
+.toc-list { margin-top: 8mm; }
+.toc-row { display: flex; align-items: baseline; gap: 6pt; padding: 3pt 0; }
+.toc-row .t { flex: 0 1 auto; }
+.toc-row .dots { flex: 1; border-bottom: 1px dotted #B9C3D8; transform: translateY(-3pt); }
+.toc-row .p { flex: 0 0 auto; color: var(--secondary); }
+.toc-row.l1 { font-weight: 700; color: var(--deep); font-size: 11pt; margin-top: 8pt; }
+.toc-row.l1 .n { color: var(--orange); margin-right: 4pt; }
+.toc-row.l2 { padding-left: 16pt; font-size: 9.5pt; }
+.toc-row.l2 .n { color: var(--blue); margin-right: 4pt; }

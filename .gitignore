@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# REAL DATA / SECRETS – never commit:
+#   auth/  the signed-in browser session (state.json) and the pseudonymisation map (anon-map.json: real -> fake values)
+#   out/   API samples, error screenshots and logs with real, NOT pseudonymised data
+auth/
+out/
+.env
+.env.*
+
+# build intermediates
+pdf/.build/
+*.log
+
+# temporary probe scenarios and their screenshots
+scenarios/99-probe-*.mjs
+screenshots/probe-*/
+
+# local tools
+.claude/
+.vscode/
+Thumbs.db
+desktop.ini
+
+# dist/ (the finished PDFs) IS committed: it is the deliverable

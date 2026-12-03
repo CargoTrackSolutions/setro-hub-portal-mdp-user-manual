@@ -1,0 +1,80 @@
+= Home =
+
+**Home** is the first page after you sign in. It shows what you need to do now and how your data is doing today.
+
+{{toc depth="2"/}}
+
+== The Home page ==
+
+Open **Home** in the menu (**Overview** group).
+
+[[image:home-page.en.png||alt="Home" width="900"]]
+
+The page has four parts:
+
+* **What you need to do now**: your to-do list, the most urgent first.
+* **Data flow today**: the five steps of your data, from receipt to the CNAIR answer.
+* **Your MDP card** (on the right): your stage, your provider type and your data quality.
+* **My SLA**: your freshness against the threshold, and the penalty.
+
+== What you need to do now ==
+
+Each row is one thing that needs your attention. The dot shows how urgent it is (red: urgent, orange: soon, blue: for information). The button on the right opens the page where you can deal with it.
+
+|=Item|=What to do|=Button
+|CargoTrack stopped accepting your data|Only CargoTrack can lift the stop. Open a ticket for details.|Open Control
+|Vehicle …: the OBU is already registered|The vehicle's data stays in quarantine until the OBU conflict is resolved.|Open vehicle
+|Vehicle …: OBU suspended|Its data is not sent until it is active again.|Open vehicle
+|Ticket TK-… is waiting for your reply|CargoTrack asked for more information; answer in the ticket.|Open tickets
+|Your exposure reached the warning limit / passed the credit limit|Pay the open invoices (see **Financial position**).|Financial position
+|Your account is commercially blocked|Pay the overdue invoices; CargoTrack reactivates the account after payment.|Financial position
+|New fine FN-… for …|CargoTrack recorded it; check it and ask to open a claim if needed (see **Fines & claims**).|Fines & claims
+|Claim CLM-…: the contest deadline is near / passed|Add your evidence or contest the cause before the deadline.|Fines & claims
+|API key "…" expires soon / expired|Create a new key and switch your systems to it.|Open Access
+|… refused ingestion attempts in the last 24 hours|Check your allowed IPs and your certificate.|Open Access
+|Your ingestion certificate expires within 30 days|Renew it before it expires.|Open Access
+
+When there is nothing to do, the list says //Nothing needs your attention.//
+
+== Data flow today ==
+
+Five cards show what happened to your data today. Click a card to open **My flow** with the details.
+
+|=Step|=What it counts
+|1. Ingestion|Positions received through your secure tunnel; below, how many were refused at the entry.
+|2. Validation|Positions checked by the validation rules; below, how many were rejected.
+|3. Transmission|Declarations sent to the CNAIR toll system (STRR); below, how many were not sent.
+|4. CNAIR response|Declarations with a CNAIR verdict; below, how many were rejected or got no verdict.
+|5. Finance|Valid km of the day, the basis of the estimated toll.
+
+The small bars show the trend; **p50** and **p95** are the typical and the slowest (95th percentile) processing times.
+
+== Your MDP card ==
+
+|=Field|=Meaning
+|Name and type|Your company and provider type (for example //Telematics provider//).
+|Stage|Where you are in the onboarding, for example **CNAIR notified** or **Production**.
+|Accepted internally|The share of your positions that passed validation.
+|AckAdu 2|The share of your declarations accepted by CNAIR.
+|p95 freshness|How old your positions are when they arrive (95th percentile).
+|Status|**Accepting data**, **On hold**, **In quarantine** or **Data dropped**.
+
+If something is wrong, the card names the problem, for example //p95 freshness > 5 min// or //mTLS certificate expiring soon//.
+
+== My SLA ==
+
+**p95 freshness** is compared with the threshold of your agreement (shown in brackets). **Penalty** is the amount due for exceeding it in the current period.
+
+{{info}}
+The to-do items in the screenshot are example items; the data flow, the MDP card and the SLA show real (pseudonymised) values.
+{{/info}}
+
+== Messages ==
+
+|=Message|=What to do
+|The to-do list could not be loaded.|Reload the page. If it persists, open a ticket.
+|No data quality figures yet.|You have not sent enough data yet; the card fills in once your data arrives.
+
+{{info}}
+**For integrators:** ##GET /dashboard/inbox## (the to-do list) and ##GET /partner## (the MDP card).
+{{/info}}

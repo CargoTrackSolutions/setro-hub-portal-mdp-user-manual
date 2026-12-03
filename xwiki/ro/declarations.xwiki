@@ -1,0 +1,82 @@
+= Declarații =
+
+Hub-ul transformă pozițiile vehiculelor tale în **declarații de taxare** și le trimite la CNAIR (prin STRR, sistemul național de taxare). CNAIR răspunde la fiecare declarație cu un verdict: acceptată sau respinsă. În **Declarații** îți urmărești declarațiile și, când una este respinsă, vezi de ce.
+
+{{toc depth="2"/}}
+
+== Lista de declarații ==
+
+Deschide **Declarații** din meniu (grupul **Flotă și clienți**).
+
+[[image:declarations-list.ro.png||alt="Lista de declarații" width="900"]]
+
+* **Interval** alege perioada: **Ultima oră**, **Ultimele 24 h**, **Ultimele 3 zile** sau **Ultimele 7 zile**. O declarație contează după ora primei sale poziții. Declarațiile se păstrează 35 de zile.
+* **Stare** arată doar declarațiile cu o anumită stare (vezi mai jos).
+* **Reîmprospătează** reîncarcă lista; **CSV** o descarcă. Folosește săgețile de sub listă pentru a trece la pagina următoare.
+
+|=Coloană|=Semnificație
+|APDU|Identificatorul declarației la CNAIR.
+|Vehicul|Numărul de înmatriculare al vehiculului.
+|Stare|**Trimisă**, **Acceptată**, **Respinsă** sau **Eliminată**.
+|AckAdu|Codul de răspuns al CNAIR: **2** acceptată, **3** sau **4** respinsă.
+|Poziții|Câte poziții conține declarația.
+|Km valizi|Distanța acoperită (estimare).
+|Prima poziție|Când a înregistrat vehiculul prima poziție.
+|Trimisă|Când a trimis Hub-ul declarația la CNAIR.
+
+== Stările declarației ==
+
+|=Stare|=Semnificație
+|Trimisă|Declarația a fost trimisă; verdictul CNAIR nu a sosit încă. De obicei sosește în câteva minute.
+|Acceptată|CNAIR a acceptat-o (AckAdu 2, //VALID//).
+|Respinsă|CNAIR a respins-o (AckAdu 3 sau 4) sau trimiterea a fost refuzată. Motivul este în declarație.
+|Eliminată|Nu a fost trimisă niciodată, pentru că MDP-ul ei a fost oprit.
+
+== Deschide o declarație ==
+
+Apasă pe un rând. Fereastra arată:
+
+* starea, codul AckAdu și starea de procesare la CNAIR (//VALID//, //INVALID//, //REJECTED//);
+* **Poziții**: câte și ora primei și a ultimei;
+* **Km valizi**;
+* **Trimisă la STRR**: când, răspunsul HTTP al CNAIR și numărul de încercări;
+* **Primită de CNAIR** și **Verdict CNAIR**: când a sosit verdictul, după câte interogări de stare, și textul lui;
+* **SHA-256 al plicului semnat**: amprenta exactă a datelor trimise, pentru a le putea dovedi mai târziu;
+* **Pași**: ce s-a întâmplat cu declarația, de la cel mai recent;
+* numărul de pachete de poziții din care a fost construită.
+
+[[image:declarations-accepted.ro.png||alt="O declarație acceptată" width="640"]]
+
+**Deschide în Trasabilitate** arată pozițiile și pachetele declarației în **Trasabilitate**, unde le poți urmări din momentul în care au ajuns în Hub.
+
+== O declarație respinsă ==
+
+Pentru a-ți găsi declarațiile respinse, alege **Interval** **Ultimele 7 zile** și **Stare** **Respinsă**.
+
+[[image:declarations-rejected-list.ro.png||alt="Declarații respinse" width="900"]]
+
+Într-o declarație respinsă, **Eroare** arată răspunsul CNAIR, iar **Coduri 10xxx** listează fiecare constatare cu codul ei, explicația și poziția la care se referă.
+
+[[image:declarations-rejected.ro.png||alt="O declarație respinsă" width="640"]]
+
+Coduri frecvente:
+
+|=Cod|=Semnificație|=Ce faci
+|10103 OUT_OF_SEQUENCE|O poziție a fost măsurată înaintea celei precedente din aceeași cursă: pozițiile au fost înregistrate sau livrate în altă ordine.|Verifică dacă dispozitivul trimite pozițiile în ordinea timpului. Deschide declarația în **Trasabilitate** pentru a vedea pachetele.
+|10400 OBU_NOT_REGISTERED|CNAIR nu cunoaște OBU-ul vehiculului.|Hub-ul deschide automat un tichet (vezi //Tichete//). Verifică numărul OBU pe pagina vehiculului.
+
+{{info}}
+Când cauza respingerii este în pozițiile trimise de dispozitivele tale, corecteaz-o la sursă, ca declarațiile următoare să fie acceptate. Pentru o întrebare despre un verdict, deschide un tichet cu categoria **Sumă de taxare**.
+{{/info}}
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Nicio declarație în acest interval.|Alege un interval mai lung sau altă stare.
+|Declarațiile nu au putut fi încărcate.|Apasă **Reîmprospătează**. Dacă persistă, încearcă mai târziu.
+|Serviciul de poziții nu este disponibil; încercați mai târziu.|Serviciul care păstrează declarațiile nu răspunde. Încearcă din nou peste câteva minute.
+|Niciun pas înregistrat (păstrați 30 de zile).|Pașii declarațiilor mai vechi de 30 de zile nu se mai păstrează.
+
+{{info}}
+**Pentru integratori:** ##GET /declarations## (parametrii ##from## / ##to##, cel mult 7 zile, implicit ultimele 24 de ore), ##GET /declarations/{declaration_id}## (cu pachete, pași și constatările CNAIR) și ##GET /vehicles/{vehicle_id}/declarations##. Necesită permisiunea ##vehicles:read##.
+{{/info}}

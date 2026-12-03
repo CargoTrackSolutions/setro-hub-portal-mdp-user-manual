@@ -1,0 +1,106 @@
+= Access & API clients =
+
+**Access & API clients** shows how your systems reach SETRo Hub: your secure ingestion tunnel and the IPs allowed to send, the attempts the hub refused, and the API keys your systems send their positions with.
+
+{{toc depth="2"/}}
+
+== The Access & API clients page ==
+
+Open **Access & API clients** in the menu (**Account** group).
+
+[[image:access-page.en.png||alt="Access & API clients" width="900"]]
+
+The page has three parts: **Secure ingestion**, **Blocked ingestion attempts** and **API keys**.
+
+== Secure ingestion ==
+
+Your positions come in only through **your own tunnel**, with a **client certificate** and from an **allowed IP**. The card shows:
+
+|=Field|=Meaning
+|Name and state|Your company and the state of the tunnel (top right).
+|Certificate expires|When your client certificate expires.
+|Certificates|Opens the list of your client certificates.
+|Allowed IPs|The addresses and networks allowed to send, each with the date it was added.
+
+The Positions API accepts a package only with a valid certificate of your company; a revoked certificate is refused within 30 seconds.
+
+{{warning}}
+Renew your certificate in time: the to-do list on **Home** warns you when it expires within 30 days. A request from an IP that is not on the list is refused (see below).
+{{/warning}}
+
+You cannot change the tunnel or the IPs yourself: ask CargoTrack for the change. IP change requests are listed in **Onboarding & requests**.
+
+== Blocked ingestion attempts ==
+
+The table lists the requests the hub refused in the **last 7 days**, grouped by IP, reason and hour, the newest first. **CSV** downloads it.
+
+|=Column|=Meaning
+|Hour|The hour of the attempts.
+|IP|The address the requests came from.
+|Reason|Why they were refused (see below).
+|Attempts|How many requests were refused in that hour.
+|MDP|Your company.
+
+|=Reason|=What to do
+|IP not allowed|The request came from an address not on your list. Send from an allowed IP, or ask CargoTrack to add the address.
+|Invalid API key|The key is unknown, revoked or expired. Use a valid key.
+|Certificate missing / invalid / expired / revoked|Send with a valid client certificate of your company.
+|Transmission on hold / in quarantine / dropped|CargoTrack stopped your data (see **Control**).
+|MDP suspended|Your stage is suspended. Contact CargoTrack.
+
+When there was no refused request, the table says //No blocked attempts.//
+
+{{info}}
+The blocked attempts in the screenshot are example rows; in the portal you see your own.
+{{/info}}
+
+== API keys ==
+
+Your systems send their positions to the Positions API with an **API key** (in the ##X-API-Key## header). The table lists your keys; tick **Show revoked** to see the revoked ones too. **CSV** downloads the list.
+
+|=Column|=Meaning
+|Name|What the key is for.
+|Key|The first characters of the key. The whole key is never shown again after it was created.
+|Scopes|What the key may do (for example ##positions:write##).
+|Created / Last used / Expires|When the key was created, last used (//never// if not yet) and when it expires.
+|Status|**Active**, **Not used for 30+ days**, **Expired** or **Revoked**.
+
+A key is valid for **12 months**; the to-do list on **Home** warns you before it expires.
+
+=== Creating a key ===
+
+1. Click **+ New key**.
+1. In **What is the key for?**, enter a name (1 to 60 characters, unique among your active keys), for example the system that will use it.
+1. Click **Create**.
+1. The key is shown **once**. Click **Copy**, store it safely (for example in your systems' secret store), then click **Done**.
+
+[[image:access-new-key.en.png||alt="Create an API key" width="600"]]
+
+{{warning}}
+The key is shown only once. If you lose it, revoke it and create a new one. You can have at most **5 active keys**.
+{{/warning}}
+
+=== Replacing and revoking a key ===
+
+To replace a key (for example before it expires): create a new key, switch your systems to it, then revoke the old one.
+
+1. On the key's row, click **Revoke**.
+1. Enter the **Reason** (required; it is recorded in the log).
+1. Click **Confirm**.
+
+[[image:access-revoke.en.png||alt="Revoke the key" width="600"]]
+
+The systems using the key are refused **immediately**. A revoked key cannot be reactivated.
+
+== Messages ==
+
+|=Message|=What to do
+|You already have 5 active keys, or this name is taken. Revoke a key or choose another name.|Revoke a key you no longer use, or choose another name.
+|Only a commercial partner has API keys.|Your company has no commercial contract yet. Contact CargoTrack.
+|The key is already revoked.|Nothing to do.
+|The keys could not be loaded. / The key could not be created / revoked. Try again.|Try again; if it persists, open a ticket.
+|The service is busy. Try again in a moment.|Try again a little later.
+
+{{info}}
+**For integrators:** ##GET /access/tunnels## (tunnel, allowed IPs, certificate expiry, IP changes waiting for approval) and ##GET /access/blocked-attempts## need ##access:read##; ##GET /api-keys## needs ##api_clients:read##, ##POST /api-keys/{id}/revoke## needs ##api_clients:write##. To call the SETRo Hub API itself, your systems use a **technical account** (see the chapter **Technical accounts**).
+{{/info}}

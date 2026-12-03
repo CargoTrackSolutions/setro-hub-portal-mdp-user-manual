@@ -1,0 +1,163 @@
+= Vehicule =
+
+Un vehicul se înregistrează în **TollRo** prin SETRo Hub, iar de atunci pozițiile tale devin declarații de taxare pentru el. Fiecare vehicul aparține unuia dintre [[clienții>>Clienti]] tăi: îl adaugi din pagina clientului și îl urmărești în **Vehicule**.
+
+{{toc depth="2"/}}
+
+== Lista de vehicule ==
+
+Deschide **Vehicule** din meniu (grupul **Flotă și clienți**). **Toată flota** listează vehiculele tuturor clienților tăi, cele modificate cel mai recent primele.
+
+[[image:vehicles-list.ro.png||alt="Lista de vehicule" width="900"]]
+
+|=Coloană|=Semnificație
+|Număr|Numărul de înmatriculare. Apasă pe el pentru a deschide vehiculul.
+|Client|Clientul căruia îi aparține vehiculul.
+|Țară|Țara de înmatriculare.
+|Categorie|Categoria de taxare: **I** (3,5–7,5 t), **II** (7,5–12 t) sau **III** (12 t sau mai mult).
+|obuNo / Model OBU|Numărul și modelul unității de bord (OBU).
+|Stare vehicul|Unde se află vehiculul în ciclul lui de viață (vezi [[Stările vehiculului>>||anchor="HStC3A3rilevehiculului"]]).
+|Transmisie|Dacă Hub-ul procesează pozițiile vehiculului: **Activă**, **Oprită** sau **Suspendată**.
+|Ultima poziție|Când a sosit ultima poziție a vehiculului.
+|Ultimul cod|Ultimul cod de respingere sau refuz al vehiculului, dacă există.
+
+* Apasă pe titlul unei coloane cu săgeți (**Număr**, **Client**, **obuNo**, **Stare vehicul**) pentru a sorta după ea. Sortate după **Stare vehicul**, vehiculele active vin primele.
+* Bifează **Arată radiate** pentru a lista și vehiculele șterse (radiate).
+* **CSV** descarcă lista ca fișier de tip tabel.
+
+=== Găsește un vehicul ===
+
+Scrie o parte din număr, din VIN sau din numărul OBU în câmpul **Filtrează**.
+
+[[image:vehicles-filter.ro.png||alt="Filtrarea listei de vehicule" width="900"]]
+
+== Adaugă un vehicul ==
+
+Un vehicul nou se adaugă întotdeauna din pagina clientului căruia îi aparține.
+
+1. Deschide **Clienți** și apasă pe numele clientului.
+1. În **Vehiculele clientului**, apasă **+ Adaugă vehicul**.
+
+[[image:vehicles-client-add-button.ro.png||alt="Adaugă vehicul pe pagina clientului" width="900"]]
+
+{{warning}}
+**Numărul**, **VIN-ul** și **țara** nu se mai pot corecta după înregistrare. O greșeală înseamnă ștergerea și reînregistrarea vehiculului, așa că verifică-le cu certificatul de înmatriculare.
+{{/warning}}
+
+Completează formularul:
+
+|=Câmp|=Ce introduci
+|Număr de înmatriculare *|3–20 de litere și cifre; spațiile și cratimele se elimină (ex. //B 123 XYZ//).
+|Țara de înmatriculare *|Țara din certificatul de înmatriculare. Un vehicul românesc se verifică automat în registrele naționale; unul străin nu, deci certificatul lui de înmatriculare este esențial.
+|VIN *|17 caractere, litere și cifre, fără I, O și Q.
+|ID extern (identificator OBU)|Numărul OBU-ului vehiculului. Începe cu prefixul OBU al MDP-ului tău (primele 4 cifre, setat de CargoTrack).
+|Categorie de taxare * (după masa maximă)|**I**: peste 3,5 t și până la 7,5 t; **II**: peste 7,5 t și sub 12 t; **III**: 12 t sau mai mult (inclusiv cap tractor cu semiremorcă).
+|Norma de emisii (EURO) *|Din certificatul de înmatriculare. Dacă lipsește, se aplică tariful cel mai mare (EURO III–0).
+|Date suplimentare (opțional)|Masa maximă autorizată (3.500–100.000 kg) și numărul de axe. Categoria trebuie să corespundă masei.
+|Certificat de înmatriculare|Certificatul ca PDF sau imagine.
+
+Bifează **Confirm că datele corespund certificatului de înmatriculare**, apoi apasă **Trimite la TollRo**. Cât timp un câmp obligatoriu lipsește sau nu este valid, butonul rămâne inactiv, iar partea de jos a formularului arată câte câmpuri au rămas (**Lipsă sau invalid**).
+
+[[image:vehicles-add-form.ro.png||alt="Formularul Adaugă vehicul" width="760"]]
+
+Vehiculul apare imediat în listă cu starea **În validare**. Hub-ul îl verifică și îl trimite la TollRo (**În înregistrare**); când TollRo îl acceptă, devine **Activ**. Dacă TollRo îl refuză, devine **Inactiv**, iar **Ultimul cod** arată motivul.
+
+{{info}}
+Înregistrarea nu are un timp garantat: cât timp TollRo nu este disponibil, cererea așteaptă și se reîncearcă, iar vehiculul rămâne **În validare** sau **În înregistrare**.
+{{/info}}
+
+== Pagina vehiculului ==
+
+Apasă pe un număr de înmatriculare din orice listă de vehicule. Partea de sus a paginii arată numărul, starea vehiculului, clientul, obuNo, categoria și norma de emisii, cu butoanele de acțiune:
+
+* **Deschide tichet**: semnalezi către CargoTrack o problemă legată de acest vehicul (vezi [[Tichete>>Tichete]]);
+* **OBU Activ / Inactiv**: starea unității de bord;
+* **Activează**, **Suspendă**, **Șterge**: vezi [[Suspendă, activează sau șterge>>||anchor="HSuspendC4832CactiveazC483sauC899terge"]].
+
+Pagina are patru file.
+
+=== Taxe și traseu ===
+
+* Contoarele arată **Sesiunile de taxare** din ultimele 30 de zile, **Km taxabili**, **Estimarea** (după tarifele oficiale ale categoriei și normei vehiculului) și **Valoarea finală** a perioadelor de facturare închise.
+* **Taxare** listează, pe zile, declarațiile acceptate de CNAIR și km valizi.
+* **Traseu și poziții trimise** arată pachetele de poziții trimise în **Ziua** aleasă și traseul pe hartă. Apasă un pachet pentru traseul lui sau **Toată ziua** pentru traseul zilei.
+
+[[image:vehicles-page.ro.png||alt="Taxe și traseu ale unui vehicul" width="900"]]
+
+{{info}}
+Km valizi sunt o estimare din poziții (segmente drepte între ele), deci estimarea este un interval de la tariful drumului național la cel de autostradă. Extrasul CNAIR dă valoarea finală.
+{{/info}}
+
+=== Detalii ===
+
+Datele de înmatriculare ale vehiculului: număr, țară, VIN, id-ul vehiculului în TollRo, categoria de taxare, norma de emisii, seria certificatului, masa maximă, axele, obuNo, modelul și valabilitatea OBU, data înregistrării și a ultimei modificări.
+
+[[image:vehicles-details.ro.png||alt="Detaliile vehiculului" width="900"]]
+
+=== Editare ===
+
+Fila **Editare** separă ce poți modifica de ce nu poți:
+
+* **Nu se pot modifica**: numărul, țara, VIN-ul, masa și axele. Pentru a le corecta, vehiculul trebuie șters și reînregistrat.
+* **Se pot modifica**: **Categoria de taxare**, **Norma de emisii (EURO)**, **Seria certificatului** și **obuNo** (când înlocuiești OBU-ul). Caseta de sub categorie arată tarifele TollRo care se aplică.
+
+Modifică câmpurile și apasă **Trimite modificările**. Modificarea se trimite la TollRo și apare pe vehicul după ce TollRo a acceptat-o; dacă TollRo o refuză, vehiculul primește starea **Eroare** cu motivul.
+
+[[image:vehicles-edit.ro.png||alt="Editarea unui vehicul" width="900"]]
+
+=== Documente ===
+
+Documentele care susțin datele vehiculului, de ex. certificatul de înmatriculare. Pentru a adăuga unul:
+
+1. Alege **Tip document**: //Certificat de înmatriculare//, //Certificat de conformitate (norma Euro)//, //Contract de leasing / închiriere// sau //Altele//.
+1. Apasă **Alege fișier** și selectează un PDF sau o imagine (maximum 10 MB).
+1. Apasă **Încarcă**.
+
+Apasă pe un document din listă pentru a-l descărca.
+
+[[image:vehicles-documents.ro.png||alt="Documentele vehiculului" width="900"]]
+
+== Suspendă, activează sau șterge ==
+
+|=Buton|=Ce face
+|Suspendă|Oprește temporar taxarea pentru vehicul și trece OBU-ul în inactiv. Declarațiile lui primesc un cod de respingere până la reactivare.
+|Activează|Reia taxarea pentru un vehicul suspendat sau inactiv: Hub-ul procesează și trimite din nou datele lui.
+|Șterge|Șterge vehiculul din TollRo. Este posibil doar pentru un vehicul suspendat (OBU inactiv). O **a doua persoană** din MDP-ul tău trebuie să aprobe ștergerea.
+
+1. Deschide pagina vehiculului și apasă butonul.
+1. Introdu **Motivul** (obligatoriu; se înregistrează în jurnal).
+1. Apasă **Confirmă**.
+
+[[image:vehicles-suspend-dialog.ro.png||alt="Suspendarea unui vehicul" width="480"]]
+
+Suspendarea și activarea au efect în câteva secunde. Un vehicul șters rămâne în listă cu starea **Șters** și nu mai poate fi editat. Bifează **Arată radiate** pentru a-l vedea.
+
+{{info}}
+O înregistrare care nu a ajuns la TollRo la o zi după cerere (încă **În validare** sau **În înregistrare**) poate fi ștearsă fără suspendare prealabilă.
+{{/info}}
+
+== Stările vehiculului ==
+
+|=Stare|=Semnificație
+|În validare|Cererea de înregistrare a fost primită; Hub-ul verifică datele.
+|În înregistrare|Înregistrarea a fost trimisă la TollRo; se așteaptă răspunsul.
+|Activ|Înregistrat în TollRo; pozițiile lui sunt acceptate și declarate.
+|Suspendat|Suspendat de MDP-ul tău sau pus în carantină de CargoTrack. OBU-ul este inactiv.
+|Inactiv|Dezactivat de MDP-ul tău sau înregistrarea a fost refuzată de TollRo (vezi **Ultimul cod**).
+|Eroare|TollRo a refuzat o modificare sau o ștergere. Motivul apare pe vehicul.
+|Șters|Șters din TollRo. Rămâne în listă, doar pentru citire.
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Există deja un vehicul cu acest VIN sau număr OBU.|VIN-ul sau numărul OBU aparține altui vehicul. Verifică datele sau caută vehiculul respectiv în listă.
+|Deja înregistrat la alt MDP|Numărul, VIN-ul sau OBU-ul este înregistrat de alt MDP. CargoTrack a fost anunțat; deschide un tichet dacă ai nevoie de ajutor.
+|Numărul OBU trebuie să înceapă cu prefixul OBU al MDP-ului …|Folosește un număr OBU cu prefixul tău. Dacă MDP-ul tău nu are încă prefix, contactează CargoTrack.
+|Categoria nu corespunde masei|Alege categoria care corespunde masei maxime autorizate.
+|Vehiculul nu poate fi editat: este deregistrat sau numărul OBU aparține altui vehicul.|Un vehicul șters nu se mai poate modifica; un număr OBU nou nu poate fi folosit de alt vehicul.
+|Suspendă mai întâi vehiculul (OBU-ul devine inactiv).|Ștergerea este posibilă doar pentru un vehicul suspendat. Suspendă-l, apoi șterge-l.
+|Cererea nu a putut fi trimisă acum. Încearcă din nou.|Încearcă din nou peste câteva minute.
+
+{{info}}
+**Pentru integratori:** ##GET /vehicles##, ##POST /vehicles##, ##GET## / ##PATCH /vehicles/{vehicle_id}##, ##PUT /vehicles/{vehicle_id}/hub-status## (activare, suspendare, dezactivare), ##DELETE /vehicles/{vehicle_id}## (radiere) și ##/vehicles/{vehicle_id}/documents##. Înregistrarea, modificările și ștergerea sunt asincrone (##202##): citește vehiculul până când starea lui este finală.
+{{/info}}

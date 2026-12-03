@@ -1,0 +1,42 @@
+= Jurnal =
+
+**Jurnal** arată ce au modificat utilizatorii companiei tale în portal și prin API, cele mai noi primele: cine, când, ce înregistrare și ce valori s-au schimbat. Îl folosești ca să afli cine a modificat un client sau un vehicul și când.
+
+{{toc depth="2"/}}
+
+== Pagina Jurnal ==
+
+Deschide **Jurnal** din meniu (grupul **Cont**).
+
+[[image:audit-page.ro.png||alt="Jurnal" width="900"]]
+
+|=Coloană|=Semnificație
+|Când|Data și ora modificării.
+|Utilizator|Cine a făcut-o: adresa de e-mail a unui utilizator sau ##technical:<nume>:<id>## pentru un cont tehnic (sistemele tale care apelează API-ul; vezi capitolul **Conturi tehnice**).
+|Acțiune|**Creat**, **Modificat**, **Șters**, **Exportat** sau **Refuzat**.
+|Înregistrare|Ce s-a modificat: **Client**, **Vehicul**, **Document vehicul**, **Tichet**, **Amendă**, **Reclamație**, **Contract**, **Utilizator**, **Companie**, **Condiții comerciale** sau **Cerere**.
+|Detalii|Câmpurile modificate. O modificare arată valoarea veche și cea nouă (##status: REGISTERING → ACTIVE##); o înregistrare nouă își arată valorile. ##+N## înseamnă încă N câmpuri care nu apar în listă.
+
+Numărul de intrări apare sus în dreapta; paginile sunt jos.
+
+== Filtrare ==
+
+|=Filtru|=Ce face
+|Utilizator|Doar intrările unui utilizator sau cont tehnic.
+|Înregistrare|Doar un tip de înregistrare, de exemplu **Client**.
+|(dată)|Doar intrările de la această dată încolo (**De la**).
+
+[[image:audit-filter.ro.png||alt="Jurnal filtrat pe clienți" width="900"]]
+
+**Șterge filtrele** (apare când un filtru este setat) arată din nou toate intrările. Dacă nimic nu corespunde: //Nicio intrare nu corespunde filtrelor.//
+
+{{info}}
+Un extras din acest jurnal, cu lanțul lui de hash, face parte și din fiecare pachet de probe (vezi capitolul **Probe**).
+{{/info}}
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Nicio acțiune încă.|Nimeni din compania ta nu a modificat încă nimic.
+|Nicio intrare nu corespunde filtrelor.|Schimbă sau șterge filtrele.
+|Jurnalul nu a putut fi încărcat.|Reîncarcă pagina; dacă persistă, deschide un tichet.

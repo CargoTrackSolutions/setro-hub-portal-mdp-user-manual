@@ -1,0 +1,80 @@
+= Acasă =
+
+**Acasă** este prima pagină după autentificare. Arată ce ai de făcut acum și cum stau datele tale azi.
+
+{{toc depth="2"/}}
+
+== Pagina Acasă ==
+
+Deschide **Acasă** din meniu (grupul **Prezentare**).
+
+[[image:home-page.ro.png||alt="Acasă" width="900"]]
+
+Pagina are patru părți:
+
+* **Ce ai de făcut acum**: lista ta de sarcini, cele mai urgente primele.
+* **Fluxul de date azi**: cei cinci pași ai datelor tale, de la recepție la răspunsul CNAIR.
+* **Cardul MDP-ului tău** (în dreapta): etapa, tipul de furnizor și calitatea datelor.
+* **SLA-ul meu**: prospețimea față de prag și penalitatea.
+
+== Ce ai de făcut acum ==
+
+Fiecare rând este un lucru care cere atenția ta. Punctul arată cât de urgent este (roșu: urgent, portocaliu: curând, albastru: informativ). Butonul din dreapta deschide pagina unde îl poți rezolva.
+
+|=Element|=Ce faci|=Buton
+|CargoTrack a oprit acceptarea datelor tale|Doar CargoTrack poate ridica oprirea. Deschide un tichet pentru detalii.|Deschide Control
+|Vehiculul …: OBU este deja înregistrat|Datele vehiculului rămân în carantină până se rezolvă conflictul OBU.|Deschide vehiculul
+|Vehicul …: OBU suspendat|Datele nu se trimit până când devine activ din nou.|Deschide vehiculul
+|Tichetul TK-… așteaptă răspunsul tău|CargoTrack a cerut mai multe informații; răspunde în tichet.|Deschide tichetele
+|Expunerea ta a atins limita de avertizare / a depășit limita de credit|Plătește facturile deschise (vezi **Poziție financiară**).|Poziția financiară
+|Contul tău este blocat comercial|Plătește facturile restante; CargoTrack reactivează contul după plată.|Poziția financiară
+|Amendă nouă FN-… pentru …|CargoTrack a înregistrat-o; verific-o și cere deschiderea unui dosar dacă e nevoie (vezi **Amenzi și dispute**).|Amenzi și dosare
+|Dosarul CLM-…: termenul de contestare se apropie / a trecut|Adaugă probele sau contestă cauza înainte de termen.|Amenzi și dosare
+|Cheia API „…” expiră în curând / a expirat|Creează o cheie nouă și treci sistemele tale pe ea.|Deschide Acces
+|… încercări de ingestie refuzate în ultimele 24 h|Verifică IP-urile permise și certificatul.|Deschide Acces
+|Certificatul tău de ingestie expiră în 30 de zile|Reînnoiește-l înainte să expire.|Deschide Acces
+
+Când nu ai nimic de făcut, lista arată //Nimic nu cere atenția ta.//
+
+== Fluxul de date azi ==
+
+Cinci carduri arată ce s-a întâmplat azi cu datele tale. Apasă pe un card pentru a deschide **Fluxul meu** cu detaliile.
+
+|=Pas|=Ce numără
+|1. Ingestie|Pozițiile primite prin tunelul tău securizat; dedesubt, câte au fost refuzate la intrare.
+|2. Validare|Pozițiile verificate de regulile de validare; dedesubt, câte au fost respinse.
+|3. Transmisie|Declarațiile trimise sistemului de taxare CNAIR (STRR); dedesubt, câte nu au fost trimise.
+|4. Răspuns CNAIR|Declarațiile cu verdict CNAIR; dedesubt, câte au fost respinse sau nu au primit verdict.
+|5. Financiar|Km valizi ai zilei, baza taxei estimate.
+
+Barele mici arată tendința; **p50** și **p95** sunt timpul tipic și cel mai lent (percentila 95) de procesare.
+
+== Cardul MDP-ului tău ==
+
+|=Câmp|=Semnificație
+|Nume și tip|Compania ta și tipul de furnizor (de exemplu //Furnizor de telematică//).
+|Etapă|Unde ești în onboarding, de exemplu **CNAIR notificat** sau **Producție**.
+|Acceptate intern|Procentul pozițiilor tale care au trecut validarea.
+|AckAdu 2|Procentul declarațiilor tale acceptate de CNAIR.
+|Prospețime p95|Cât de vechi sunt pozițiile tale când ajung (percentila 95).
+|Stare|**Acceptă date**, **În așteptare**, **În carantină** sau **Date aruncate**.
+
+Dacă ceva nu e în regulă, cardul numește problema, de exemplu //prospețime p95 > 5 min// sau //certificatul mTLS expiră curând//.
+
+== SLA-ul meu ==
+
+**Prospețime p95** este comparată cu pragul din contractul tău (afișat în paranteze). **Penalitate** este suma datorată pentru depășirea lui în perioada curentă.
+
+{{info}}
+Elementele din lista de sarcini din captură sunt exemple; fluxul de date, cardul MDP și SLA-ul arată valori reale (pseudonimizate).
+{{/info}}
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Lista de sarcini nu a putut fi încărcată.|Reîncarcă pagina. Dacă persistă, deschide un tichet.
+|Încă nu există cifre de calitate.|Nu ai trimis încă destule date; cardul se completează când datele tale ajung.
+
+{{info}}
+**Pentru integratori:** ##GET /dashboard/inbox## (lista de sarcini) și ##GET /partner## (cardul MDP).
+{{/info}}

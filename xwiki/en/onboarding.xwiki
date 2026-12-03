@@ -1,0 +1,100 @@
+= Onboarding & requests =
+
+**Onboarding & requests** shows where you are on your way to production, and lists your requests to CargoTrack: quota extension, IP change and vehicle enrolment.
+
+{{toc depth="2"/}}
+
+== The Onboarding & requests page ==
+
+Open **Onboarding & requests** in the menu (**Account** group).
+
+[[image:onboarding-page.en.png||alt="Onboarding & requests" width="900"]]
+
+== Your onboarding journey ==
+
+The journey has ten steps. Completed steps carry a ✓; your current step is highlighted in blue; the grey steps are still ahead. CargoTrack moves the journey forward; every step is audited.
+
+|=Step|=What happens
+|1. Candidate|You applied to become an MDP.
+|2. Due diligence|CargoTrack checks your company.
+|3. Contract|The contract with CargoTrack is signed.
+|4. Technical integration|You connect your platform to the hub (tunnel, certificate, allowed IPs, API clients).
+|5. 7-day observation|The hub receives your data and scores it, without declaring anything to CNAIR.
+|6. Ready to integrate|Your data met the scorecard criteria. This is calculated automatically, and withdrawn automatically if your results regress.
+|7. Approved (four-eyes)|Two people at CargoTrack approved you.
+|8. CNAIR notified|CargoTrack notified CNAIR about you.
+|9. Limited production|Your declarations go to CNAIR, for a limited number of vehicles (your quota).
+|10. Production|Full production.
+
+Steps 1–4 are done by hand; steps 5–10 follow from your results and CargoTrack's decisions.
+
+{{info}}
+"Ready to integrate" is not a CNAIR approval: it only means your data met the criteria of the scorecard.
+{{/info}}
+
+=== Automatic scorecard ===
+
+During the observation, the page can also show the **Automatic scorecard**: each criterion with your **Value**, the **Threshold** and the **Result** (**OK** or **Missing**), and the day of the observation (//Day … /7//). The criteria are:
+
+|=Criterion|=What is measured
+|Vehicles reporting|How many of your vehicles send data.
+|Tollable km|The km driven in Romania.
+|Observation days|How many days you have been observed.
+|Completeness|The share of the expected data that arrived.
+|GNSS quality|The share of positions with good satellite reception.
+|Rejections|The share of positions rejected by the validation rules.
+|Freshness (p95)|How old your positions are when they arrive.
+|OBU events|Whether your OBU events arrive.
+|Registry match|Whether your vehicles match the registry.
+|Availability|The availability of your platform.
+|Security incidents|The number of security incidents.
+|Dossier complete|Whether your onboarding dossier is complete.
+
+== Requests ==
+
+Some changes are not made by you directly: you ask, CargoTrack decides. The **Requests** table lists them, newest first. **Filter** searches in it; **CSV** downloads it.
+
+|=Column|=Meaning
+|ID|The request's number (##REQ-…##).
+|Type|**Quota extension**, **IP change** or **Vehicle enrolment**.
+|Details|The new quota, the IP address or network, or the vehicle (plate or VIN), followed by your reason.
+|Requested by|Who sent the request.
+|Date|When it was sent.
+|Status|See below.
+
+|=Status|=Meaning
+|Pending|CargoTrack received the request and has not decided yet.
+|For approval|The request waits for approval at CargoTrack.
+|Approved|CargoTrack approved it.
+|Rejected|CargoTrack rejected it.
+
+{{info}}
+The requests in the screenshot are example requests; in the portal you see your own.
+{{/info}}
+
+== Requesting a quota extension ==
+
+In **limited production** you may register only a limited number of vehicles (your quota). To raise it:
+
+1. Click **Request a quota extension**.
+1. The form shows your current quota. Enter the **New quota (vehicles)**: it must be above the current one.
+1. In **Why do you need it?**, write the reason.
+1. Click **Send request**. //Request sent. It appears in a moment.// confirms it.
+
+The button is not available when:
+
+* you are not in limited production (//Only in limited production.//);
+* you are not an MDP Admin (//MDP Admin only.//);
+* a quota request is already waiting (//A quota request is already waiting.//).
+
+== Messages ==
+
+|=Message|=What to do
+|The onboarding could not be loaded. / The requests could not be loaded.|Reload the page. If it persists, open a ticket.
+|The new quota must be above the current one.|Enter a higher number.
+|A quota request is already waiting, or you are no longer in limited production.|Wait for CargoTrack's decision on the request already sent.
+|The service is busy. Try again in a moment.|Send the request again a little later.
+
+{{info}}
+**For integrators:** ##GET /onboarding## (stage, scorecard, history), ##GET /mdps/requests## (the list) and ##POST /mdps/{mdp_id}/requests## (a new request; send only the field of its type: ##quota##, ##ip## — an IPv4 address or a network no larger than /24 — or ##vehicle##). Reading needs ##requests:read##, sending ##requests:write##. At most one pending quota extension, and one pending request per IP address.
+{{/info}}

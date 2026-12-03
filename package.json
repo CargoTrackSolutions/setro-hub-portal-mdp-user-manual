@@ -1,0 +1,24 @@
+{
+  "name": "setro-hub-manual",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "i18n": "node tools/i18n.mjs",
+    "login": "node tools/login.mjs",
+    "recon": "node tools/recon.mjs",
+    "shoot": "node tools/shoot.mjs",
+    "record": "node tools/record.mjs",
+    "guard-test": "node tools/guard-test.mjs",
+    "preview": "node tools/preview.mjs",
+    "pdf": "node tools/pdf.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "type": "module",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

@@ -1,0 +1,73 @@
+= Poziție financiară =
+
+**Poziție financiară** arată cum stai față de CargoTrack: starea comercială, expunerea față de limita de credit, facturile CargoTrack către tine și fișierele pentru facturarea propriilor tăi clienți.
+
+{{toc depth="2"/}}
+
+== Pagina Poziție financiară ==
+
+Deschide **Poziție financiară** din meniu (grupul **Suport și bani**).
+
+[[image:finance-page.ro.png||alt="Poziție financiară" width="900"]]
+
+Sus, patru contoare:
+
+|=Contor|=Semnificație
+|Stare|Starea ta comercială (vezi mai jos).
+|Expunere|Suma pe care o datorezi sau o vei datora CargoTrack și cât din limita de credit folosește.
+|Limită de credit|Cel mai mult până la care poate ajunge expunerea; sub ea, nivelul de **avertizare**.
+|Termen de plată|Numărul de zile pe care le ai pentru a plăti o factură.
+
+== Expunere ==
+
+Expunerea ta este suma a trei părți:
+
+|=Parte|=Semnificație
+|Facturi neplătite|Facturile CargoTrack pe care nu le-ai plătit încă.
+|Consum în perioade închise, nefacturat|Taxele perioadelor de facturare închise, dar încă nefacturate.
+|Consum estimat, perioada curentă|O estimare a taxelor perioadei în curs.
+
+Bara arată expunerea față de limita de credit; semnul de pe bară este nivelul de avertizare.
+
+== Starea comercială ==
+
+|=Stare|=Semnificație
+|Nou|Nu ai încă niciun consum.
+|Activ|Expunerea ta este sub nivelul de avertizare.
+|Limită de avertizare|Expunerea ta a atins nivelul de avertizare. Plătește facturile neplătite pentru a o reduce.
+|Perioadă de preaviz|Rulează o perioadă de preaviz; se încheie la data afișată. Achită facturile neplătite sau contactează CargoTrack înainte de încheierea ei.
+|Blocat comercial|CargoTrack a blocat contul din punct de vedere comercial. Contactează CargoTrack.
+
+{{warning}}
+Urmărește-ți expunerea: când se apropie de limita de credit, plătește facturile emise, ca starea ta să rămână **Activ**.
+{{/warning}}
+
+== Facturi CargoTrack ==
+
+Tabelul listează facturile CargoTrack către tine, cu cea mai recentă scadență prima. **Filtrează** caută în listă; **CSV** o descarcă.
+
+|=Coloană|=Semnificație
+|Nr.|Numărul facturii.
+|Perioadă|Perioada de decontare CNAIR (luna) pentru care este factura.
+|Sumă|Suma facturii, în RON.
+|Scadență|Ziua până la care trebuie plătită.
+|Stare|**Emisă** (de plătit), **Plătită** sau **Restantă** (scadența a trecut).
+
+== Exporturi pentru facturarea clienților tăi ==
+
+După închiderea unei perioade de facturare, valorile finale sunt disponibile aici, **pe client și vehicul**, ca fișiere **CSV** și **Excel**. Folosește-le pentru a-ți factura propriii clienți. Până la închiderea primei perioade de facturare, tabelul arată //Nicio perioadă de facturare încă.//
+
+{{info}}
+Captura de ecran arată valori de exemplu; în portal vezi propria ta stare, propriile limite, termenul de plată și facturile tale.
+{{/info}}
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Situația financiară nu a putut fi încărcată.|Reîncarcă pagina. Dacă persistă, deschide un tichet cu categoria **Factură / financiar**.
+|Nicio factură.|CargoTrack nu ți-a emis încă nicio factură.
+|Nicio perioadă de facturare încă.|Nu s-a închis încă nicio perioadă de facturare.
+
+{{info}}
+**Pentru integratori:** ##GET /partner/commercial## (stare, expunere și părțile ei, limite, perioadă de preaviz) și ##GET /partner/invoices##. Necesită permisiunea ##finance:read##.
+{{/info}}

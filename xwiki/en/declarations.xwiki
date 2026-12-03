@@ -1,0 +1,82 @@
+= Declarations =
+
+The Hub turns the positions of your vehicles into **toll declarations** and sends them to CNAIR (through STRR, the national toll system). CNAIR answers each declaration with a verdict: accepted or rejected. In **Declarations** you follow your declarations and, when one is rejected, you see why.
+
+{{toc depth="2"/}}
+
+== The declaration list ==
+
+Open **Declarations** in the menu (**Fleet & clients** group).
+
+[[image:declarations-list.en.png||alt="Declaration list" width="900"]]
+
+* **Window** chooses the period: **Last hour**, **Last 24 h**, **Last 3 days** or **Last 7 days**. A declaration counts by the time of its first position. Declarations are kept 35 days.
+* **Status** shows only the declarations with one status (see below).
+* **Refresh** reloads the list; **CSV** downloads it. Use the arrows below the list to page.
+
+|=Column|=Meaning
+|APDU|CNAIR's identifier of the declaration.
+|Vehicle|The vehicle's plate.
+|Status|**Sent**, **Accepted**, **Rejected** or **Dropped**.
+|AckAdu|CNAIR's answer code: **2** accepted, **3** or **4** rejected.
+|Positions|How many positions the declaration holds.
+|Valid km|The distance it covers (an estimate).
+|First position|When the vehicle recorded its first position.
+|Sent|When the Hub sent the declaration to CNAIR.
+
+== Declaration statuses ==
+
+|=Status|=Meaning
+|Sent|The declaration was sent; CNAIR's verdict has not arrived yet. It usually comes within minutes.
+|Accepted|CNAIR accepted it (AckAdu 2, //VALID//).
+|Rejected|CNAIR rejected it (AckAdu 3 or 4), or the sending was refused. The reason is in the declaration.
+|Dropped|It was never sent, because its MDP was stopped.
+
+== Open a declaration ==
+
+Click a row. The window shows:
+
+* the status, the AckAdu code and CNAIR's processing status (//VALID//, //INVALID//, //REJECTED//);
+* **Positions**: how many, and the time of the first and the last;
+* **Valid km**;
+* **Sent to STRR**: when, CNAIR's HTTP answer and the number of attempts;
+* **Received by CNAIR** and **CNAIR verdict**: when the verdict arrived, after how many status calls, and its text;
+* **Signed envelope SHA-256**: the fingerprint of the exact data sent, to prove it later;
+* **Steps**: what happened to the declaration, newest first;
+* the number of position packages it was built from.
+
+[[image:declarations-accepted.en.png||alt="An accepted declaration" width="640"]]
+
+**Open in Traceability** shows the declaration's positions and packages in **Traceability**, where you can follow them from the moment they reached the Hub.
+
+== A rejected declaration ==
+
+To find your rejected declarations, choose **Window** **Last 7 days** and **Status** **Rejected**.
+
+[[image:declarations-rejected-list.en.png||alt="Rejected declarations" width="900"]]
+
+In a rejected declaration, **Error** gives CNAIR's answer, and **10xxx codes** lists each finding with its code, its explanation and the position it concerns.
+
+[[image:declarations-rejected.en.png||alt="A rejected declaration" width="640"]]
+
+Frequent codes:
+
+|=Code|=Meaning|=What to do
+|10103 OUT_OF_SEQUENCE|A position was measured before the previous one of the same trip: the positions were recorded or delivered out of order.|Check that the device sends its positions in time order. Open the declaration in **Traceability** to see the packages.
+|10400 OBU_NOT_REGISTERED|CNAIR does not know the vehicle's OBU.|The Hub opens a ticket for it automatically (see //Tickets//). Check the OBU number on the vehicle's page.
+
+{{info}}
+When the cause of a rejection is in the positions your devices send, fix it at the source, so that the following declarations are accepted. For a question about a verdict, open a ticket with the category **Tolling amount**.
+{{/info}}
+
+== Messages ==
+
+|=Message|=What to do
+|No declarations in this window.|Choose a longer window or another status.
+|The declarations could not be loaded.|Click **Refresh**. If it persists, try again later.
+|The position service is unavailable; try again later.|The service that keeps the declarations does not answer. Try again in a few minutes.
+|No steps recorded (kept 30 days).|The steps of declarations older than 30 days are no longer kept.
+
+{{info}}
+**For integrators:** ##GET /declarations## (parameters ##from## / ##to##, at most 7 days, default the last 24 hours), ##GET /declarations/{declaration_id}## (with packages, steps and CNAIR's findings) and ##GET /vehicles/{vehicle_id}/declarations##. They need the permission ##vehicles:read##.
+{{/info}}

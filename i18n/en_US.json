@@ -1,0 +1,3978 @@
+{
+  "Common": {
+    "signIn": "Sign in",
+    "signOut": "Sign out",
+    "signedInAs": "Signed in as",
+    "backToStart": "Back to start",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Try again",
+    "confirm": "Confirm",
+    "reasonRequired": "Reason (required, recorded in the log)",
+    "reasonLetter": "The reason must contain at least one letter",
+    "serverError": "Something went wrong. Please try again.",
+    "table": {
+      "filter": "Filter…",
+      "rows": "{{n}} rows",
+      "exportCsv": "⬇ CSV",
+      "csv": "CSV",
+      "nothingToExport": "Nothing to export",
+      "empty": "Nothing to show.",
+      "noMatch": "No rows match the filter.",
+      "previous": "Previous page",
+      "next": "Next page",
+      "pager": "Pages",
+      "prev": "Previous page",
+      "rowsOne": "{{n}} row"
+    },
+    "combo": {
+      "search": "Search…",
+      "noMatches": "No matches."
+    },
+    "paginator": {
+      "itemsPerPage": "Items per page:",
+      "next": "Next page",
+      "previous": "Previous page",
+      "first": "First page",
+      "last": "Last page",
+      "range": "{{start}} – {{end}} of {{length}}",
+      "rangeEmpty": "0 of {{length}}"
+    },
+    "date": {
+      "time": "Time",
+      "clear": "Clear",
+      "today": "Today"
+    }
+  },
+  "Shell": {
+    "api": {
+      "switch": "Switch API version",
+      "vnext": "vnext (in development)",
+      "production": "production"
+    },
+    "mainNav": "Main",
+    "subtitle": {
+      "platform": "CargoTrack operations centre",
+      "mdp": "Provider portal"
+    },
+    "status": {
+      "strr": "STRR (CNAIR) connection",
+      "hsm": "HSM (signing keys)",
+      "dr": "DR site and replication",
+      "lag": "lag {{s}} s",
+      "open": "System status: open Platform",
+      "env": {
+        "local": "Local",
+        "development": "Test",
+        "production": "Production"
+      },
+      "tone": {
+        "OK": "working",
+        "WARN": "degraded",
+        "BAD": "down",
+        "UNKNOWN": "no data"
+      }
+    }
+  },
+  "Nav": {
+    "groups": {
+      "operations": "Operations",
+      "commercial": "Commercial",
+      "control": "Control & security",
+      "audit": "Audit & platform",
+      "overview": "Overview",
+      "fleet": "Fleet & clients",
+      "support": "Support & money",
+      "account": "Account"
+    },
+    "platform": {
+      "now": {
+        "label": "Now",
+        "description": "What needs your attention, by urgency; each item leads straight to the action"
+      },
+      "flow": {
+        "label": "Live flow",
+        "description": "Ingestion → validation → transmission → CNAIR response → money, with latencies"
+      },
+      "mdps": {
+        "label": "MDP",
+        "description": "A health card per MDP; SLA, vehicles, rejections, access, control, commercial"
+      },
+      "sla": {
+        "label": "SLA",
+        "description": "Aggregate towards CNAIR and per MDP"
+      },
+      "vehicles": {
+        "label": "Vehicles",
+        "description": "Every MDP's fleet: OBU, TollRo registry, hub status and tolls"
+      },
+      "traceability": {
+        "label": "Traceability",
+        "description": "Full timeline of a vehicle or a declaration"
+      },
+      "finance": {
+        "label": "Finance",
+        "description": "Reconciliation with CNAIR, MDP invoices and limits"
+      },
+      "tickets": {
+        "label": "MDP tickets",
+        "description": "MDP tickets to CargoTrack: take, reply, resolve, SLA"
+      },
+      "fines": {
+        "label": "Fines & claims",
+        "description": "Fines matched automatically against the data; claims with a guided flow"
+      },
+      "onboarding": {
+        "label": "MDP onboarding",
+        "description": "Request, due diligence, contract, technical integration, automatic scorecard"
+      },
+      "control": {
+        "label": "Control",
+        "description": "Master and per-MDP kill switch, vehicle operations, four-eyes approvals"
+      },
+      "access": {
+        "label": "Access & tunnels",
+        "description": "Ingestion tunnels, IP allowlist, blocked attempts, keys"
+      },
+      "users": {
+        "label": "Users & roles",
+        "description": "Who can sign in and with which role; privileged roles need four-eyes approval"
+      },
+      "audit": {
+        "label": "Audit log & AI",
+        "description": "Everything operators do, with AI pattern analysis"
+      },
+      "evidence": {
+        "label": "Evidence",
+        "description": "Sealed evidence packages, usable in court"
+      },
+      "platform": {
+        "label": "Platform",
+        "description": "DR status, component health, releases"
+      },
+      "systemVariables": {
+        "label": "System variables",
+        "description": "Platform configuration variables: view, change and add"
+      },
+      "documentTemplates": {
+        "label": "Document templates",
+        "description": "Templates of the documents generated for MDPs, and their categories"
+      },
+      "declarations": {
+        "label": "Declarations",
+        "description": "Toll declarations sent to CNAIR and their verdicts"
+      }
+    },
+    "mdp": {
+      "home": {
+        "label": "Home",
+        "description": "What you need to do now and how you're doing"
+      },
+      "flow": {
+        "label": "My flow",
+        "description": "Your data from receipt to the CNAIR verdict, and why anything was rejected"
+      },
+      "clients": {
+        "label": "Clients",
+        "description": "Your end clients; click a client for its vehicles"
+      },
+      "vehicles": {
+        "label": "Vehicles",
+        "description": "Your whole fleet, across all clients"
+      },
+      "traceability": {
+        "label": "Traceability",
+        "description": "Timeline of a vehicle or a declaration"
+      },
+      "tickets": {
+        "label": "Tickets",
+        "description": "Requests and issues to CargoTrack, with replies and status"
+      },
+      "finance": {
+        "label": "Financial position",
+        "description": "CargoTrack invoices, exposure, limits and exports"
+      },
+      "fines": {
+        "label": "Fines & claims",
+        "description": "Claims that concern you; one contest allowed"
+      },
+      "control": {
+        "label": "Control",
+        "description": "Status of your data intake and stops imposed by CargoTrack"
+      },
+      "onboarding": {
+        "label": "Onboarding & requests",
+        "description": "Scorecard and requests to CargoTrack"
+      },
+      "contracts": {
+        "label": "Contracts",
+        "description": "Your contract, GDPR and terms & conditions with CargoTrack"
+      },
+      "access": {
+        "label": "Access & API clients",
+        "description": "Your tunnel, IPs and OAuth clients for API users"
+      },
+      "technicalAccounts": {
+        "label": "Technical accounts",
+        "description": "Your systems' access to the API, machine to machine"
+      },
+      "users": {
+        "label": "Users",
+        "description": "Your company's users and their roles"
+      },
+      "audit": {
+        "label": "Log",
+        "description": "Your users' actions"
+      },
+      "evidence": {
+        "label": "Evidence",
+        "description": "Export of your own data"
+      },
+      "declarations": {
+        "label": "Declarations",
+        "description": "Your toll declarations sent to CNAIR and their verdicts"
+      }
+    }
+  },
+  "Auth": {
+    "backToLogin": "Back to sign in",
+    "login": {
+      "intro": "Sign in with the username and password of your SETRo Hub account.",
+      "username": "Username",
+      "password": "Password",
+      "forgot": "Forgot your password?",
+      "errors": {
+        "usernameRequired": "Enter your username",
+        "passwordRequired": "Enter your password",
+        "invalid": "Wrong username or password.",
+        "locked": "Wrong username or password, or your user is blocked.",
+        "tooManyAttempts": "Too many failed attempts. Try again in a few minutes.",
+        "apiUser": "API users cannot sign in to the portal.",
+        "unavailable": "The server is not responding. Try again."
+      }
+    },
+    "unavailable": {
+      "title": "The server is not responding",
+      "text": "We could not connect to hub-api ({{api}}). Check that it is running, then retry.",
+      "localHint": "Locally without hub-api: npm run start:mock"
+    },
+    "password": {
+      "show": "Show password",
+      "hide": "Hide password",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "policy": "At least {{min}} characters.",
+      "errors": {
+        "currentRequired": "Enter your current password",
+        "newRequired": "Enter a new password",
+        "tooShort": "The password must have at least {{min}} characters",
+        "mismatch": "The passwords do not match",
+        "wrongCurrent": "The current password is wrong.",
+        "weak": "The password does not meet the security policy. Choose another one.",
+        "server": "Something went wrong. Try again."
+      }
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "text": "Enter the e-mail address of your account. We will send you a link to set a new password.",
+      "email": "E-mail",
+      "submit": "Send link",
+      "sent": "If the address belongs to an account, you will receive an e-mail with a reset link in a few minutes. The link is valid for a limited time.",
+      "errors": {
+        "emailRequired": "Enter your e-mail address",
+        "emailInvalid": "The e-mail address is not valid"
+      }
+    },
+    "reset": {
+      "title": "Set a new password",
+      "submit": "Save password",
+      "done": "Your password was changed. You can sign in now.",
+      "invalidLink": "The reset link has expired or is not valid.",
+      "requestNew": "Request a new link"
+    },
+    "change": {
+      "title": "Change password",
+      "forced": "Your password has expired or was set by an administrator. Choose a new password to continue.",
+      "submit": "Change password",
+      "done": "Your password was changed.",
+      "back": "Back"
+    },
+    "mfa": {
+      "setupIntro": "Set up an authenticator app (FreeOTP, Passbolt, Google Authenticator, ...): scan this QR code with it.",
+      "qrLabel": "QR code for the authenticator app",
+      "secretHint": "Cannot scan? Enter this key in the app:",
+      "setupCode": "Then enter the 6-digit code the app shows.",
+      "introTotp": "Enter the 6-digit code from your authenticator app.",
+      "code": "Verification code",
+      "verify": "Verify code",
+      "back": "Back",
+      "errors": {
+        "required": "Enter the code",
+        "format": "The code has exactly 6 digits",
+        "invalid": "Wrong or expired code. Try the current code or sign in again."
+      }
+    }
+  },
+  "Errors": {
+    "forbidden": {
+      "title": "Access denied",
+      "text": "Your role has no access to this area."
+    },
+    "notFound": {
+      "title": "Page not found"
+    }
+  },
+  "Placeholder": {
+    "text": "Not implemented yet. See docs/04-module-functionale.md and the matching screen in the mockup."
+  },
+  "Roles": {
+    "PLATFORM_ADMIN": "Super Admin",
+    "PLATFORM_APPROVER": "Approver",
+    "PLATFORM_FINANCE": "Finance",
+    "PLATFORM_NOC": "NOC Operator",
+    "PLATFORM_REGISTRY": "Registry Officer",
+    "PLATFORM_SECURITY": "Security",
+    "PLATFORM_AUDITOR": "Auditor",
+    "PLATFORM_MDP_MANAGER": "MDP management",
+    "MDP_ADMIN": "MDP Admin",
+    "MDP_FINANCE": "MDP Finance",
+    "MDP_USER": "MDP User",
+    "MDP_API": "API user"
+  },
+  "Users": {
+    "inviteUser": "+ Invite user",
+    "list": {
+      "title": "Users",
+      "subtitle": "CargoTrack staff and MDP users; MDP Admins can also manage their own users",
+      "subtitleMdp": "The users of your MDP: invite, change role, block or remove them"
+    },
+    "filter": "Search by name or e-mail",
+    "organisation": "Organisation",
+    "allOrganisations": "All organisations",
+    "cargotrack": "CargoTrack",
+    "showRemoved": "Show removed",
+    "count": "{{n}} users",
+    "loadError": "The users could not be loaded.",
+    "noMatch": "No user matches the filters.",
+    "empty": "No users yet.",
+    "col": {
+      "name": "Name",
+      "organisation": "Organisation",
+      "role": "Role",
+      "status": "Status",
+      "mfa": "MFA",
+      "lastLogin": "Last sign-in",
+      "actions": "Actions",
+      "email": "E-mail",
+      "createdAt": "Created"
+    },
+    "changeRoleOf": "Change role of {{name}}",
+    "mfaNotSet": "not set",
+    "never": "never",
+    "you": "you",
+    "fourEyes": "four-eyes",
+    "status": {
+      "ACTIVE": "Active",
+      "INVITED": "Invited",
+      "PENDING_APPROVAL": "Pending approval",
+      "BLOCKED": "Blocked",
+      "REMOVED": "Removed"
+    },
+    "actions": {
+      "block": "Block",
+      "unblock": "Unblock",
+      "resetAccess": "Reset access",
+      "resendInvite": "Resend invite",
+      "remove": "Remove",
+      "approve": "Approve",
+      "reject": "Reject",
+      "resetMfa": "Reset authenticator"
+    },
+    "confirm": {
+      "roleTitle": "Change role of {{name}}",
+      "roleText": "{{from}} → {{to}}",
+      "roleTextPrivileged": "{{from}} → {{to}}. Privileged role: needs a second person's approval.",
+      "blockTitle": "Block {{name}}",
+      "unblockTitle": "Unblock {{name}}",
+      "blockText": "The user cannot sign in until unblocked.",
+      "removeTitle": "Remove {{name}}",
+      "removeText": "The user loses access immediately; the account stays in the log.",
+      "resetMfaTitle": "Reset the authenticator of {{name}}",
+      "resetMfaText": "Use this when the phone or the app is lost. The user is signed out and sets up a new authenticator app at the next sign-in.",
+      "resetAccessTitle": "Reset the access of {{name}}",
+      "resetAccessText": "The user is signed out at once, their authenticator app is removed and they get a password reset link by e-mail, valid for 60 minutes. At the next sign-in they choose a new password and set up the app again."
+    },
+    "reason": {
+      "label": "Reason",
+      "hint": "Saved in the audit log",
+      "required": "A reason is required",
+      "tooLong": "At most 500 characters"
+    },
+    "messages": {
+      "invited": "Invitation sent",
+      "invitePending": "Sent for approval: the invitation goes out after a second person approves it",
+      "roleChanged": "Role changed",
+      "rolePending": "Role change sent for four-eyes approval",
+      "blocked": "User blocked",
+      "unblocked": "User unblocked",
+      "inviteResent": "Invitation sent again",
+      "accessReset": "Access reset: the user was signed out and got the reset link",
+      "removed": "User removed",
+      "lastAdmin": "Not allowed: each MDP must keep at least one active MDP Admin.",
+      "failed": "The change could not be saved. Try again.",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "fourEyesRequired": "Not allowed: another person than the requester must approve.",
+      "selfChange": "Not allowed: you cannot change your own account.",
+      "roleScope": "Not allowed: the role does not fit the user's organisation (CargoTrack vs. MDP role).",
+      "mfaReset": "Authenticator reset. The user sets up a new one at the next sign-in.",
+      "tooOften": "A link was sent a moment ago; try again in 5 minutes."
+    },
+    "invite": {
+      "title": "Invite user",
+      "subtitle": "Privileged roles (Super Admin, Approver, Security) need a second person's approval",
+      "fullName": "Full name",
+      "email": "E-mail",
+      "organisation": "Organisation",
+      "role": "Role",
+      "privilegedNote": "This role is privileged: the invitation is sent only after a second person approves it in Control → Four-eyes approvals.",
+      "send": "Send invitation",
+      "sendForApproval": "Send for approval",
+      "errors": {
+        "nameRequired": "Name is required",
+        "nameTooLong": "At most 255 characters",
+        "emailRequired": "E-mail is required",
+        "emailFormat": "A valid e-mail is required",
+        "roleRequired": "Role is required",
+        "duplicate": "A user with this e-mail already exists",
+        "server": "The invitation could not be sent. Try again.",
+        "roleScope": "The role does not fit the chosen organisation.",
+        "roleForbidden": "You cannot grant a role with permissions you do not have yourself."
+      },
+      "subtitleMdp": "The invited person receives an e-mail to set a password"
+    },
+    "roles": {
+      "title": "Roles",
+      "subtitle": "CargoTrack roles (left) and MDP roles (right)",
+      "loadError": "The role catalogue could not be loaded.",
+      "subtitleMdp": "Roles you can assign to your users"
+    },
+    "roleDescription": {
+      "PLATFORM_ADMIN": "Everything, including users and platform actions",
+      "PLATFORM_APPROVER": "Second person for four-eyes approvals",
+      "PLATFORM_NOC": "Live flow, stops, MDP tickets, fines & claims up to Resolved",
+      "PLATFORM_REGISTRY": "Vehicles, OBUs, deregistration proposals",
+      "PLATFORM_SECURITY": "Tunnels, IP allowlist, keys, quarantine",
+      "PLATFORM_AUDITOR": "Read-only access to everything, evidence",
+      "PLATFORM_FINANCE": "Settlement, limits, invoices; claims from Resolved (reimbursement)",
+      "MDP_ADMIN": "Everything for the MDP, including its users and API keys",
+      "MDP_FINANCE": "Financial position, invoices and exports, finance tickets; reads clients and vehicles",
+      "MDP_USER": "Clients, vehicles, tolls and tickets (no finance, no settings)"
+    },
+    "pendingRole": "Waiting for approval: {{role}}",
+    "mfaMethod": {
+      "totp": "app"
+    },
+    "csv": {
+      "export": "CSV",
+      "exportAria": "Export users to CSV",
+      "disabledLoading": "The list is loading – export is not available yet",
+      "disabledEmpty": "There are no users to export",
+      "failed": "The CSV export failed. Try again."
+    },
+    "kpi": {
+      "title": "KPIs (last {{days}} days) — CargoTrack roles",
+      "subtitle": "computed from the audit log; shown for CargoTrack's own roles only — no KPIs are set for a MDP's own staff",
+      "filter": "Search by name",
+      "exportAria": "Export KPIs to CSV",
+      "loadError": "The KPIs could not be loaded.",
+      "empty": "There are no CargoTrack users.",
+      "noMatch": "No user matches the filter.",
+      "unavailable": "Not available yet: the module that produces it is not built",
+      "col": {
+        "user": "User",
+        "metric1": "Metric 1",
+        "metric2": "Metric 2",
+        "value1": "Value 1",
+        "value2": "Value 2"
+      },
+      "metric": {
+        "four_eyes_requests": "Four-eyes requests initiated",
+        "users_invited": "Users invited",
+        "four_eyes_decisions": "Four-eyes decisions made",
+        "approved": "Approved",
+        "users_blocked": "Users blocked",
+        "actions_logged": "Actions logged",
+        "tickets_taken": "Tickets taken",
+        "registry_actions": "Registry actions (OBU status, deregister)",
+        "limits_fines_contracts": "Limits, fines & contracts handled",
+        "evidence_packages": "Evidence packages generated"
+      }
+    }
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "markAll": "Mark all as read",
+    "empty": "No notifications.",
+    "kind": {
+      "ticket_reply": "CargoTrack replied on ticket TK-{{number}}.",
+      "ticket_status": "Ticket TK-{{number}} is now: {{status}}.",
+      "ticket_taken": "CargoTrack took ticket TK-{{number}}.",
+      "fine_created": "New fine FN-{{number}} for {{plate}}: {{amount}} RON.",
+      "claim_opened": "Claim CLM-{{number}} was opened (fine FN-{{fine_number}}).",
+      "claim_updated": "Claim CLM-{{number}} moved to: {{status}}.",
+      "vehicle_error": "Vehicle {{plate}}: {{reason}}",
+      "mdp_created": "{{name}} was created from onboarding.",
+      "positions_alert": "{{outcome}} ({{plate}})",
+      "api_key_revoked": "The key “{{name}}” was revoked by CargoTrack.",
+      "vehicle_registering": "Vehicle {{plate}} sent for registration (OBU {{obu_no}}).",
+      "vehicle_active": "Vehicle {{plate}} is registered and active (OBU {{obu_no}}).",
+      "ip_added": "CargoTrack allowed the IP {{cidr}}.",
+      "ip_removed": "CargoTrack removed the IP {{cidr}}.",
+      "transmission_stopped": "CargoTrack stopped your transmission ({{mode}}).",
+      "transmission_resumed": "Your transmission runs again.",
+      "positions_alert_rule": "{{outcome}} – rule {{rule_code}} ({{plate}})"
+    },
+    "ticketStatus": {
+      "NEW": "New",
+      "IN_PROGRESS": "In progress",
+      "AWAITING_MDP": "Waiting for you",
+      "RESOLVED": "Resolved",
+      "CLOSED": "Closed"
+    },
+    "claimStage": {
+      "OPEN": "Open",
+      "EVIDENCE": "Evidence",
+      "SUBMITTED": "Submitted",
+      "RESOLVED": "Resolved",
+      "REGULARIZED": "Regularized",
+      "CLOSED": "Closed"
+    },
+    "outcome": {
+      "holding": "Your positions are on hold",
+      "sales_partner_quarantined": "Your positions are in quarantine",
+      "sales_partner_dropped": "Your positions are being dropped",
+      "vehicles_suspended": "The vehicle is suspended",
+      "declaration_rejected": "A declaration was rejected",
+      "declaration_send_failed": "A declaration could not be sent",
+      "declaration_timed_out": "A declaration got no answer in time",
+      "positions_not_chronological": "Positions were not in time order",
+      "invalid_position_values": "Positions with invalid values",
+      "position_rejected": "A position was rejected",
+      "position_outside_romania": "Positions outside Romania",
+      "position_warning": "A position was kept with a warning",
+      "position_redundant": "A weak GNSS position was dropped",
+      "ip_not_allowed": "A request came from an address not allowed",
+      "client_certificate_invalid": "A request had no valid client certificate",
+      "sales_partner_suspended": "Your positions are refused: suspended",
+      "rate_limited": "Packages over your rate limit were refused",
+      "declaration_send_retrying": "A declaration is being resent",
+      "declaration_poll_retrying": "A verdict is being read again",
+      "declaration_held": "Declarations are held by a master stop",
+      "declaration_dropped": "Queued declarations were dropped"
+    }
+  },
+  "Flow": {
+    "period": {
+      "label": "Period",
+      "today": "Today",
+      "24h": "Last 24 h",
+      "7d": "Last 7 days"
+    },
+    "mdp": "MDP",
+    "allMdps": "All MDPs",
+    "note": {
+      "today": "Counts cover today since 00:00 (Romania).",
+      "24h": "Counts cover the last 24 h.",
+      "7d": "Counts cover the last 7 days, by day."
+    },
+    "loadError": "The flow could not be loaded.",
+    "empty": "Nothing in this period.",
+    "unknownKey": "Unknown API key",
+    "byMdp": "Ingestion per MDP",
+    "unit": {
+      "positions": "positions",
+      "declarations": "declarations",
+      "km": "valid km"
+    },
+    "col": {
+      "outcome": "Outcome",
+      "what": "What it means",
+      "fix": "How to fix it",
+      "count": "Count",
+      "mdp": "MDP",
+      "received": "Positions received",
+      "refused": "Refused at the entry",
+      "rule": "Rule",
+      "effect": "Effect",
+      "positions": "Positions",
+      "declarations": "Declarations",
+      "vehicles": "Affected vehicles",
+      "freshness": "Freshness p50 / p95"
+    },
+    "step": {
+      "INGEST": {
+        "label": "Ingestion",
+        "sub": "mTLS tunnel + IP allowlist",
+        "stopped": "refused at the entry",
+        "title": "Secure ingestion",
+        "hint": "Each MDP comes in only through its own tunnel, with a client certificate and an allowlisted IP",
+        "attention": "need attention"
+      },
+      "VALIDATION": {
+        "label": "Validation",
+        "sub": "only valid data moves on",
+        "stopped": "rejected",
+        "title": "Why positions were rejected",
+        "hint": "Raw data is kept; only what passed validation goes to CNAIR",
+        "attention": "kept with a warning"
+      },
+      "TRANSMISSION": {
+        "label": "Transmission",
+        "sub": "POST declarations → STRR",
+        "stopped": "not sent",
+        "title": "Declarations sent to STRR",
+        "hint": "Declarations built from the valid positions, sent to the CNAIR toll system",
+        "attention": "held, retried or validate only"
+      },
+      "CNAIR": {
+        "label": "CNAIR response",
+        "sub": "AckAdu 2 / 3 / 4",
+        "stopped": "rejected / no verdict",
+        "title": "CNAIR verdicts",
+        "hint": "Responses to the declarations",
+        "attention": "need attention"
+      },
+      "FINANCE": {
+        "label": "Finance",
+        "sub": "valid km → estimated toll",
+        "stopped": "",
+        "attention": "",
+        "title": "From valid km to money",
+        "hint": "CNAIR calculates the toll; this is only our estimate for reconciliation"
+      }
+    },
+    "outcome": {
+      "received": {
+        "what": "Package accepted at the entry",
+        "fix": "—",
+        "effect": "moves on to validation"
+      },
+      "holding": {
+        "what": "Refused: the MDP's transmission is on hold",
+        "fix": "Resume the transmission in Control",
+        "effect": "refused at the entry"
+      },
+      "invalid_api_key": {
+        "what": "Unknown or revoked API key",
+        "fix": "Use a valid API key (Access & tunnels)",
+        "effect": "refused at the entry"
+      },
+      "invalid_request": {
+        "what": "Unreadable or invalid body",
+        "fix": "Send the package in the documented format",
+        "effect": "refused at the entry"
+      },
+      "sales_partner_quarantined": {
+        "what": "MDP in quarantine",
+        "fix": "Lift the quarantine in Control",
+        "effect": "refused at the entry"
+      },
+      "sales_partner_dropped": {
+        "what": "MDP's transmission dropped",
+        "fix": "Resume the transmission in Control",
+        "effect": "refused at the entry"
+      },
+      "vehicles_suspended": {
+        "what": "Vehicle suspended in TollRo",
+        "fix": "Clear the vehicle's registry issue",
+        "effect": "refused for the vehicle"
+      },
+      "positions_out_of_order": {
+        "what": "Positions older than the last one received",
+        "fix": "Send positions in time order",
+        "effect": "refused at the entry"
+      },
+      "event_bus_unavailable": {
+        "what": "Hub could not queue the package",
+        "fix": "Resend later; it is not kept",
+        "effect": "refused; the MDP resends"
+      },
+      "validated": {
+        "what": "Positions passed validation",
+        "fix": "—",
+        "effect": "sent on to CNAIR"
+      },
+      "positions_not_chronological": {
+        "what": "Positions not in time order",
+        "fix": "Sort the positions by time",
+        "effect": "rejected, not sent to CNAIR"
+      },
+      "invalid_position_values": {
+        "what": "Invalid values (coordinates, speed, time)",
+        "fix": "Check the GNSS data of the device",
+        "effect": "rejected, not sent to CNAIR"
+      },
+      "position_outside_romania": {
+        "what": "Position outside Romania",
+        "fix": "Only positions on Romanian territory are tolled",
+        "effect": "rejected, not sent to CNAIR"
+      },
+      "declaration_sent": {
+        "what": "Declaration sent to STRR",
+        "fix": "—",
+        "effect": "waits for the CNAIR verdict"
+      },
+      "declaration_send_failed": {
+        "what": "Declaration could not be sent to STRR",
+        "fix": "Retried automatically; check STRR",
+        "effect": "retried with backoff"
+      },
+      "declaration_accepted": {
+        "what": "Declaration accepted by CNAIR (AckAdu 2)",
+        "fix": "—",
+        "effect": "tolled by CNAIR"
+      },
+      "declaration_rejected": {
+        "what": "Declaration rejected by CNAIR (AckAdu 3 / 4)",
+        "fix": "Check the 10xxx code in Traceability",
+        "effect": "not tolled; needs a correction"
+      },
+      "declaration_timed_out": {
+        "what": "No CNAIR verdict in time",
+        "fix": "Escalate to CNAIR",
+        "effect": "polled; escalated after 60 min"
+      },
+      "sales_partner_suspended": {
+        "what": "MDP suspended (its stage)",
+        "fix": "Change the MDP's stage",
+        "effect": "refused at the entry"
+      },
+      "ip_not_allowed": {
+        "what": "Address not in the MDP's allowlist",
+        "fix": "Add the IP in Access & tunnels (four-eyes)",
+        "effect": "refused at the entry (403)"
+      },
+      "client_certificate_invalid": {
+        "what": "Client certificate missing, unknown, expired or revoked",
+        "fix": "Issue a certificate in Access & tunnels",
+        "effect": "refused at the entry (403)"
+      },
+      "rate_limited": {
+        "what": "Over the MDP's rate limit",
+        "fix": "Send more slowly, or raise the limit on the MDP's page",
+        "effect": "refused (429), resent later"
+      },
+      "position_rejected": {
+        "what": "Position rejected by a validation rule",
+        "fix": "See the rule below",
+        "effect": "rejected, not sent to CNAIR"
+      },
+      "position_redundant": {
+        "what": "Weak GNSS position next to a good one",
+        "fix": "Improve the device's GNSS reception",
+        "effect": "dropped (the good one is kept)"
+      },
+      "position_warning": {
+        "what": "Position kept with a rule warning",
+        "fix": "See the rule below",
+        "effect": "kept, sent to CNAIR"
+      },
+      "validated_only": {
+        "what": "Validated only: the MDP is not in production yet",
+        "fix": "Finish the onboarding (limited production)",
+        "effect": "stored and scored, not sent to CNAIR"
+      },
+      "declaration_send_retrying": {
+        "what": "STRR does not accept the declaration yet",
+        "fix": "Retried automatically; check STRR",
+        "effect": "retried with backoff"
+      },
+      "declaration_poll_retrying": {
+        "what": "The CNAIR verdict cannot be read yet",
+        "fix": "Retried automatically; check STRR",
+        "effect": "polled again"
+      },
+      "declaration_held": {
+        "what": "Held by the master stop",
+        "fix": "Resume the master switch in Control (four-eyes)",
+        "effect": "waits; sent in order once resumed"
+      },
+      "declaration_dropped": {
+        "what": "Dropped by the MDP's stop",
+        "fix": "Resume the MDP in Control (four-eyes)",
+        "effect": "not sent to CNAIR"
+      }
+    },
+    "rules": {
+      "title": "Validation rules",
+      "subtitle": "Why positions are rejected, what the hub does and how to fix it",
+      "loadError": "The rules could not be loaded.",
+      "empty": "No rules.",
+      "col": {
+        "code": "Rule",
+        "meaning": "Meaning",
+        "effect": "Effect",
+        "fix": "How to fix",
+        "cnair": "CNAIR code",
+        "parameters": "Parameters"
+      },
+      "effect": {
+        "WARNING": "Warning",
+        "REJECTED": "Rejected",
+        "QUARANTINE": "Quarantine"
+      },
+      "version": "rules v{{version}}",
+      "disabled": "Disabled",
+      "versions": "Published versions",
+      "inEffect": "in effect",
+      "effectiveFrom": "from",
+      "change": {
+        "open": "Change",
+        "title": "Change rule {{code}} (four-eyes)",
+        "hint": "A second person approves it in Control; it then applies as the next rules version, shortly after.",
+        "enabled": "Rule applies",
+        "fixed": "This rule cannot be switched off",
+        "submit": "Send for approval",
+        "sent": "Sent for approval.",
+        "conflict": "Nothing would change, or another rules change is waiting for approval.",
+        "invalid": "This change is not allowed for the rule (or a value is not valid)."
+      }
+    },
+    "unavailable": "The position service is not connected: the flow counts nothing.",
+    "finance": {
+      "declarations": "Valid declarations (AckAdu 2)",
+      "km": "Valid km",
+      "estimate": "Estimated toll",
+      "estimateTip": "Official rates of the vehicles' categories and EURO norms: national road rate to motorway rate (the hub does not know the road sections). Final values come from the CNAIR statement.",
+      "unknownKm": "km without a known rate (EEV, unknown vehicle)",
+      "withoutKm": "Declarations without measured km",
+      "note": "Valid km are counted over the whole days of the period (Romania); they are an estimate from the positions."
+    },
+    "codes": {
+      "ack": "Verdicts by AckAdu",
+      "issues": "10xxx codes received",
+      "none": "No codes.",
+      "declarations": "{{n}} declarations"
+    },
+    "code": {
+      "2": "valid",
+      "3": "invalid",
+      "4": "rejected",
+      "10102": "Timestamp in the future",
+      "10104": "Late reporting",
+      "10105": "Counter not increasing",
+      "10202": "Buffer zone",
+      "10300": "Speed over 200 km/h",
+      "10301": "Inconsistent speed",
+      "10400": "OBU unknown in the registry",
+      "10401": "OBU suspended",
+      "10402": "OBU inactive",
+      "10405": "OBU on several vehicles",
+      "10500": "Not found in the records",
+      "10501": "Category differs from the records",
+      "10502": "Emission standard differs from the records",
+      "10503": "Invalid category",
+      "10600": "Fewer than 4 satellites"
+    },
+    "declarationsLink": "Each declaration, with its status and AckAdu"
+  },
+  "Search": {
+    "label": "Search",
+    "trigger": "Search or command…",
+    "shortcut": "Ctrl K",
+    "placeholder": "Plate, VIN, obuNo, APDU, claim, page…",
+    "empty": "No results.",
+    "searching": "Searching…",
+    "kind": {
+      "PAGE": "Go to",
+      "WARNING": "Warning",
+      "VEHICLE": "Vehicle",
+      "DECLARATION": "Declaration",
+      "FINE": "Fine",
+      "CLAIM": "Claim",
+      "MDP": "MDP"
+    }
+  },
+  "Tickets": {
+    "fine": {
+      "vehicle": "Vehicle",
+      "occurredAt": "Date",
+      "place": "Place",
+      "amount": "Amount",
+      "notice": "Notice no.",
+      "document": "Document",
+      "title": "Fine reported"
+    },
+    "noMessages": "No messages yet."
+  },
+  "Declarations": {
+    "window": {
+      "label": "Window",
+      "1h": "Last hour",
+      "24h": "Last 24 h",
+      "3d": "Last 3 days",
+      "7d": "Last 7 days"
+    },
+    "allMdps": "All MDPs",
+    "allStatuses": "All",
+    "note": "By the time of the first position; kept 35 days.",
+    "refresh": "Refresh",
+    "empty": "No declarations in this window.",
+    "loadError": "The declarations could not be loaded.",
+    "unavailable": "The position service is unavailable; try again later.",
+    "status": {
+      "sent": "Sent",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "dropped": "Dropped"
+    },
+    "col": {
+      "apdu": "APDU",
+      "plate": "Vehicle",
+      "mdp": "MDP",
+      "status": "Status",
+      "ack": "AckAdu",
+      "positions": "Positions",
+      "km": "Valid km",
+      "first": "First position",
+      "sent": "Sent"
+    },
+    "detail": {
+      "title": "Declaration",
+      "loadError": "The declaration could not be loaded.",
+      "positions": "Positions",
+      "sent": "Sent to STRR",
+      "attempts": "{{n}} attempts",
+      "received": "Received by CNAIR",
+      "verdict": "CNAIR verdict",
+      "polls": "{{n}} status calls",
+      "error": "Error",
+      "sha": "Signed envelope SHA-256",
+      "issues": "10xxx codes",
+      "position": "position {{n}}",
+      "steps": "Steps",
+      "noSteps": "No steps recorded (kept 30 days).",
+      "packages": "From {{n}} position packages.",
+      "traceability": "Open in Traceability"
+    }
+  },
+  "mdp": {
+    "Mdp": {
+      "clients": {
+        "add": "+ Add client",
+        "filter": "Filter by name, tax ID, country",
+        "count": "{{n}} clients",
+        "showRemoved": "Show removed",
+        "loadError": "Clients could not be loaded.",
+        "empty": "You have no clients yet. Add your first client.",
+        "noMatch": "No client matches the filter.",
+        "back": "all clients",
+        "notFound": "The client does not exist or you have no access to it.",
+        "details": "Client details",
+        "since": "Client since",
+        "mdp": "MDP",
+        "col": {
+          "name": "Client",
+          "country": "Country",
+          "taxId": "Tax ID",
+          "vehicles": "Vehicles",
+          "errors": "With errors",
+          "actions": "Actions",
+          "active": "Active",
+          "registering": "Registering",
+          "status": "Status"
+        },
+        "form": {
+          "title": "Add client",
+          "name": "Name",
+          "country": "Country",
+          "taxId": "Tax ID (with country prefix)",
+          "taxIdHint": "e.g. RO18273641",
+          "eu": "European Union",
+          "otherEurope": "Other European countries",
+          "save": "Save client",
+          "errors": {
+            "nameRequired": "Name is required",
+            "nameTooLong": "Maximum 200 characters",
+            "countryRequired": "Choose the country",
+            "taxIdRequired": "Tax ID is required",
+            "taxIdFormat": "Format: country prefix + code, e.g. RO18273641",
+            "duplicate": "A client with this tax ID already exists.",
+            "server": "The client could not be saved. Please try again.",
+            "tooMany": "Too many requests. Wait a moment and try again.",
+            "invalidField": "A field was not accepted. Check the marked field.",
+            "checkField": "Check this field.",
+            "phoneTooLong": "Maximum 50 characters"
+          },
+          "titleEdit": "Edit client",
+          "phone": "Phone",
+          "phoneHint": "e.g. +40721234567"
+        },
+        "edit": "Edit",
+        "requestSent": "Request sent: client {{name}} will show in the list in a moment.",
+        "changeSent": "Change sent: client {{name}} will be updated in a moment.",
+        "registeringHint": "includes validating",
+        "vehiclesWithErrors": "Vehicles with errors",
+        "delete": {
+          "action": "Delete",
+          "title": "Delete client",
+          "question": "Delete client {{name}}?",
+          "warning": "The client leaves your list. Its tax ID can be added again later.",
+          "confirm": "Delete client",
+          "sent": "Request sent: client {{name}} will be deleted in a moment.",
+          "hasVehicles": "Deregister all the vehicles of this client first.",
+          "errors": {
+            "conflict": "The client still has vehicles that are not deregistered."
+          },
+          "reason": "Reason",
+          "reasonHint": "Required; kept in the log."
+        },
+        "vehiclesTitle": "Client's vehicles",
+        "vehiclesSub": "click a vehicle for tolls and route; Edit and Documents are on each row",
+        "addVehicle": "+ Add vehicle",
+        "noVehicles": "This client has no vehicles yet.",
+        "loadOneError": "The client could not be loaded.",
+        "countOne": "{{n}} client",
+        "status": {
+          "ACTIVE": "Active",
+          "INACTIVE": "Inactive"
+        },
+        "phone": "Phone"
+      },
+      "vehicles": {
+        "title": "Vehicles",
+        "count": "{{n}} vehicles",
+        "filter": "Filter by plate, VIN, OBU number",
+        "loadError": "Vehicles could not be loaded.",
+        "empty": "You have no vehicles yet.",
+        "noMatch": "No vehicle matches the filter.",
+        "col": {
+          "plate": "Plate",
+          "country": "Country",
+          "vin": "VIN",
+          "client": "Client",
+          "category": "Category",
+          "euro": "EURO norm",
+          "obu": "OBU",
+          "status": "Status",
+          "actions": "Actions",
+          "obuNo": "obuNo",
+          "obuModel": "OBU model",
+          "vehicleStatus": "Vehicle status",
+          "transmission": "Transmission",
+          "lastCode": "Last code",
+          "standard": "Standard",
+          "documents": "Documents",
+          "lastPosition": "Last position"
+        },
+        "status": {
+          "VALIDATING": "Validating",
+          "REGISTERING": "Registering",
+          "ACTIVE": "Active",
+          "ERROR": "Error",
+          "SUSPENDED": "Suspended",
+          "DEREGISTERED": "Deleted",
+          "DUPLICATE": "Duplicate",
+          "INACTIVE": "Inactive"
+        },
+        "category": {
+          "I": "I · 3.5–7.5 t",
+          "II": "II · 7.5–12 t",
+          "III": "III · ≥ 12 t"
+        },
+        "obuStatus": {
+          "ACTIVE": "Active",
+          "INACTIVE": "Inactive"
+        },
+        "tab": {
+          "all": "All",
+          "active": "Active",
+          "inProgress": "In progress",
+          "error": "Errors",
+          "suspended": "Suspended",
+          "deregistered": "Deregistered"
+        },
+        "edit": "Edit",
+        "requestSent": "We have received the vehicle registration request. The vehicle is in the list, where you can follow its TollRo registration.",
+        "changeSent": "The change was sent. It appears in the list in a moment.",
+        "form": {
+          "addTitle": "Add vehicle",
+          "editTitle": "Edit vehicle",
+          "lockedHint": "Plate, VIN and country cannot be changed.",
+          "sectionVehicle": "Vehicle",
+          "sectionCertificate": "Registration certificate",
+          "sectionObu": "On-board unit (OBU)",
+          "vinHint": "17 characters, without I, O and Q",
+          "mass": "Mass (kg)",
+          "certificate": "Certificate series",
+          "obuNo": "OBU number",
+          "obuModel": "OBU model",
+          "obuValidUntil": "OBU valid until",
+          "reason": "Reason for the change",
+          "send": "Send registration",
+          "saveChanges": "Send changes",
+          "errors": {
+            "clientRequired": "Choose the client",
+            "plateRequired": "Plate is required",
+            "plateFormat": "3–20 letters and digits (spaces and hyphens are removed)",
+            "countryRequired": "Choose the country",
+            "vinRequired": "VIN is required",
+            "vinFormat": "17 characters, letters and digits, without I, O and Q",
+            "massRequired": "Mass is required",
+            "massRange": "Between 3500 and 100000 kg",
+            "categoryMass": "The category does not match the mass",
+            "certificateRequired": "Certificate series is required",
+            "obuNoRequired": "The OBU number is required.",
+            "validityPast": "The validity date is in the past",
+            "reasonRequired": "The reason is required (at least one letter)",
+            "reasonTooLong": "Maximum 500 characters",
+            "tooLong": "Too long",
+            "nothingChanged": "Nothing was changed",
+            "duplicate": "A vehicle with this VIN or OBU number already exists.",
+            "conflictEdit": "The vehicle cannot be edited: it is deregistered or the OBU number belongs to another vehicle.",
+            "invalid": "Some fields are not valid.",
+            "busUnavailable": "The request could not be sent right now. Try again.",
+            "server": "Something went wrong. Try again.",
+            "categoryRequired": "Choose the toll category",
+            "euroRequired": "Choose the emission standard",
+            "axlesRange": "Between 1 and 20",
+            "certificateNotSaved": "The vehicle was registered, but the registration certificate was not saved. Save again to retry the upload.",
+            "obuPrefix": "The OBU number must start with the MDP's OBU prefix (or the MDP has no prefix yet: contact CargoTrack)."
+          },
+          "obuNoHint": "Starts with the MDP's OBU prefix (the first 4 digits, set by CargoTrack).",
+          "addTitleFor": "Add vehicle: {{name}}",
+          "subtitle": "data needed to register the vehicle in TollRo",
+          "warning": "Plate, VIN and country cannot be corrected after registration: a mistake means deleting and re-registering the vehicle.",
+          "foreignHint": "Foreign vehicle: data is not checked against national records, so the registration certificate is essential.",
+          "nationalHint": "Romanian vehicle: data is checked automatically against national records.",
+          "euroHint": "Taken from the registration certificate; if missing, the highest rate applies (EURO III–0).",
+          "chooseClient": "Choose the client",
+          "sectionConfirm": "Document and confirmation",
+          "certificateFile": "Registration certificate (PDF / image)",
+          "confirm": "I confirm the data matches the registration certificate",
+          "missing": "Missing or invalid: {{n}}",
+          "sectionRequired": "Required",
+          "plateLabel": "Plate number *",
+          "countryLabel": "Country of registration *",
+          "vinLabel": "VIN * (17 characters, no I, O, Q)",
+          "externalId": "External ID",
+          "externalIdLabel": "External ID (OBU identifier)",
+          "categoryLabel": "Toll category * (by maximum mass)",
+          "euroLabel": "Emission standard (EURO) *",
+          "choose": "— choose —",
+          "additional": "Additional data (optional)",
+          "massLabel": "Maximum authorised mass (kg)",
+          "axlesLabel": "Number of axles",
+          "sendToTollro": "Send to TollRo"
+        },
+        "deregister": {
+          "action": "Deregister",
+          "obuActive": "The OBU must be inactive before the vehicle can be deregistered",
+          "title": "Deregister vehicle",
+          "question": "Deregister {{plate}}?",
+          "warning": "The vehicle is deleted from TollRo and stays in the list as deregistered. This cannot be undone.",
+          "confirm": "Deregister",
+          "sent": "The deregistration of {{plate}} was sent. The vehicle shows as deregistered in a moment.",
+          "errors": {
+            "conflict": "The vehicle is already deregistered or its OBU is not inactive."
+          }
+        },
+        "page": {
+          "back": "all vehicles",
+          "notFound": "The vehicle does not exist or you have no access to it.",
+          "registration": "Registration data",
+          "tollroId": "vehicleId (TollRo)",
+          "registered": "Registered in the hub",
+          "updated": "Last change",
+          "tabs": {
+            "details": "Details",
+            "documents": "Documents",
+            "route": "Tolls and route",
+            "edit": "Edit",
+            "documentsShort": "Documents"
+          },
+          "backToClient": "back to {{name}}",
+          "openTicket": "Open ticket",
+          "summary": "{{client}} · obuNo {{obu}} · vehicleId {{id}} · {{category}} · {{euro}}",
+          "obuChip": "OBU {{status}}",
+          "tollCategory": "Toll category",
+          "emission": "Emission standard",
+          "maxMass": "Maximum mass",
+          "axlesSeats": "Axles / seats",
+          "makeColour": "Make / colour",
+          "obuModel": "Model OBU",
+          "obuValidity": "OBU validity",
+          "registeredTollro": "Registered in TollRo",
+          "lastChange": "Last change",
+          "obuHistory": "OBU history"
+        },
+        "documents": {
+          "title": "Documents",
+          "sub": "Documents that support the vehicle data, e.g. the registration certificate.",
+          "loadError": "The documents could not be loaded.",
+          "empty": "No documents uploaded.",
+          "download": "Download",
+          "uploadTitle": "Upload document",
+          "upload": "Upload",
+          "sent": "Document {{name}} was sent. It appears in the list in a moment.",
+          "col": {
+            "type": "Type",
+            "file": "File",
+            "uploaded": "Uploaded",
+            "by": "By",
+            "download": "Download"
+          },
+          "type": {
+            "REGISTRATION_CERTIFICATE": "Registration certificate",
+            "CONFORMITY_CERTIFICATE": "Certificate of conformity (Euro standard)",
+            "LEASING_CONTRACT": "Leasing / rental contract",
+            "OTHER": "Other"
+          },
+          "errors": {
+            "tooLarge": "The file is too large.",
+            "unsupported": "Only PDF or image files are accepted.",
+            "empty": "The file is empty or not valid.",
+            "lost": "The file is no longer in storage. Contact CargoTrack.",
+            "download": "The file could not be downloaded. Try again."
+          },
+          "chooseFile": "Choose file",
+          "noFile": "No file chosen",
+          "typeLabel": "Document type",
+          "fileLabel": "File (PDF / image)",
+          "uploadSub": "documents support the category and standard; foreign vehicles have no cross-check against national records"
+        },
+        "hub": {
+          "sent": "The change was sent.",
+          "conflict": "Not possible any more: the vehicle moved on or a request is waiting.",
+          "ACTIVE": {
+            "action": "Activate",
+            "title": "Activate {{plate}}",
+            "text": "Resumes tolling for this vehicle: the Hub processes and sends its data again."
+          },
+          "SUSPENDED": {
+            "action": "Suspend",
+            "title": "Suspend {{plate}}",
+            "text": "Temporarily stops tolling for this vehicle and makes its OBU inactive; its declarations get a rejection code until it's reactivated. A suspended vehicle can be deleted."
+          },
+          "delete": {
+            "action": "Delete",
+            "title": "Delete {{plate}}",
+            "text": "A second person must approve; then the vehicle is deleted from TollRo.",
+            "sent": "Sent for approval.",
+            "needs": "Suspend the vehicle first (its OBU becomes inactive). If its registration did not reach TollRo, you can delete it after a day."
+          }
+        },
+        "categoryLong": {
+          "I": "I: maximum authorised mass over 3.5 t and up to 7.5 t",
+          "II": "II: maximum authorised mass over 7.5 t and under 12 t",
+          "III": "III: maximum authorised mass of 12 t or more (incl. tractor with semi-trailer)"
+        },
+        "transmission": {
+          "RUNNING": "Running",
+          "STOPPED": "Stopped",
+          "SUSPENDED": "Suspended"
+        },
+        "list": {
+          "banner": "Here you see your whole fleet across all clients. A new vehicle is added from the page of the client it belongs to.",
+          "goClients": "Go to Clients",
+          "showRemoved": "Show removed",
+          "cardTitle": "Whole fleet",
+          "cardSub": "click a vehicle for tolls, route, editing and documents"
+        },
+        "editTab": {
+          "warning": "Plate, VIN and country cannot be changed: the vehicle must be deleted and re-registered. Mass, axles, make and colour cannot be changed after registration.",
+          "locked": "Cannot be changed",
+          "editable": "Can be changed",
+          "massAxles": "Mass / axles",
+          "obuNoReplace": "obuNo * (OBU replacement)",
+          "rate": "TollRo rate, category {{category}} (RON/km incl. VAT; EURO VI / V–IV / III–0):",
+          "rateRoads": "motorway and expressway: {{motorway}} · national road: {{national}}",
+          "rateBand": "For {{band}}: {{motorway}} RON/km on motorways, {{national}} RON/km on national roads",
+          "massNote": "Note: a maximum authorised mass of {{mass}} kg corresponds to category {{category}}.",
+          "source": "Source: Ministry of Transport Order no. 1,925/2025.",
+          "readOnly": "This vehicle can no longer be edited."
+        },
+        "tolls": {
+          "sessions": "Tolling sessions",
+          "last30": "last 30 days",
+          "km": "Tollable km",
+          "estimate": "Estimate",
+          "rates": "official rates: cat. {{category}}, {{euro}}",
+          "final": "Final value",
+          "closed": "closed billing periods",
+          "title": "Tolling",
+          "sub": "click a session for its route and sections",
+          "col": {
+            "start": "Start",
+            "route": "Route",
+            "road": "Road",
+            "km": "km",
+            "estimate": "Estimate",
+            "final": "Final value",
+            "status": "Status",
+            "day": "Day",
+            "declarations": "Declarations"
+          },
+          "empty": "No tolling yet: the vehicle isn't registered or hasn't used toll roads.",
+          "loadError": "The tolling could not be loaded.",
+          "daysSub": "per day: declarations CNAIR accepted and their valid km",
+          "withoutKm": "some declarations of the day have no measured km",
+          "note": "Valid km are an estimate from the positions (straight legs); the estimate ranges from the national road rate to the motorway rate. CNAIR's statement gives the final value."
+        },
+        "duplicateReason": "Refused: the plate, VIN or OBU is already registered with another MDP. CargoTrack has been notified.",
+        "duplicateShort": "Already registered with another MDP",
+        "countOne": "{{n}} vehicle",
+        "code": {
+          "400": "Duplicate at registration",
+          "10104": "Late reporting",
+          "10202": "Buffer zone",
+          "10300": "Speed over 200 km/h",
+          "10301": "Inconsistent speed",
+          "10400": "OBU unknown in the registry",
+          "10401": "OBU suspended",
+          "10402": "OBU inactive",
+          "10405": "OBU on several vehicles",
+          "10500": "Not found in the records (normal for foreign vehicles)",
+          "10501": "Category differs from the records",
+          "10502": "Emission standard differs from the records",
+          "10503": "Invalid category",
+          "10600": "Fewer than 4 satellites"
+        },
+        "ack": {
+          "3": "Declaration invalid",
+          "4": "Declaration rejected"
+        }
+      },
+      "finance": {
+        "kpi": {
+          "status": "Status",
+          "exposure": "Exposure",
+          "exposureHint": "{{pct}}% of the credit limit",
+          "creditLimit": "Credit limit",
+          "creditLimitHint": "warning at {{amount}}",
+          "paymentTerm": "Payment term",
+          "days": "{{n}} days"
+        },
+        "exposure": {
+          "title": "Exposure",
+          "subtitle": "unpaid invoices + usage in closed periods not yet invoiced + estimated usage in the current period",
+          "bar": "Exposure against the credit limit",
+          "unpaid": "Unpaid invoices",
+          "closedNotInvoiced": "Usage in closed periods, not invoiced",
+          "estimatedCurrent": "Estimated usage, current period"
+        },
+        "invoices": {
+          "title": "CargoTrack invoices",
+          "empty": "No invoices."
+        },
+        "exports": {
+          "title": "Exports for invoicing your clients",
+          "subtitle": "by client and vehicle; available once the billing period closes (final values)",
+          "empty": "No billing periods yet."
+        },
+        "col": {
+          "number": "No.",
+          "period": "Period",
+          "amount": "Amount",
+          "due": "Due date",
+          "status": "Status",
+          "billingPeriod": "Billing period",
+          "files": "Files (CSV / Excel)"
+        },
+        "loadError": "The financial position could not be loaded.",
+        "status": {
+          "NEW": "New",
+          "ACTIVE": "Active",
+          "WARNING_LIMIT": "Warning limit",
+          "NOTICE_PERIOD": "Notice period",
+          "COMMERCIALLY_BLOCKED": "Commercially blocked"
+        },
+        "invoiceStatus": {
+          "ISSUED": "Issued",
+          "PAID": "Paid",
+          "OVERDUE": "Overdue"
+        }
+      },
+      "tickets": {
+        "new": "New ticket",
+        "kpi": {
+          "open": "Open",
+          "awaiting": "Waiting for you",
+          "done": "Resolved / closed"
+        },
+        "tabsLabel": "Ticket list",
+        "tab": {
+          "open": "Open",
+          "done": "Resolved",
+          "all": "All"
+        },
+        "loadError": "The tickets could not be loaded.",
+        "empty": "No tickets.",
+        "col": {
+          "ticket": "Ticket",
+          "category": "Category",
+          "priority": "Priority",
+          "status": "Status",
+          "firstReply": "First reply",
+          "messages": "Messages",
+          "updated": "Updated"
+        },
+        "dueAt": "First reply due by {{date}}",
+        "sent": "Ticket sent. CargoTrack replies by {{date}}.",
+        "status": {
+          "NEW": "New",
+          "IN_PROGRESS": "In progress",
+          "AWAITING_MDP": "Waiting for you",
+          "RESOLVED": "Resolved",
+          "CLOSED": "Closed"
+        },
+        "priority": {
+          "URGENT": "Urgent",
+          "HIGH": "High",
+          "NORMAL": "Normal"
+        },
+        "category": {
+          "FINE": "Fine",
+          "VEHICLE_REGISTRATION": "Vehicle registration",
+          "TOLLING_AMOUNT": "Tolling amount",
+          "INVOICE_FINANCE": "Invoice / finance",
+          "TECHNICAL_API": "Technical / API",
+          "ACCOUNT_ACCESS": "Account / access",
+          "OTHER": "Other"
+        },
+        "sla": {
+          "ON_TIME": "Answered in time",
+          "LATE_REPLY": "Answered late",
+          "OVERDUE": "Overdue",
+          "RUNNING": "Waiting",
+          "NONE": "–"
+        },
+        "side": {
+          "MDP": "You",
+          "CARGOTRACK": "CargoTrack",
+          "SYSTEM": "System"
+        },
+        "form": {
+          "title": "New ticket to CargoTrack",
+          "category": "Category",
+          "priority": "Priority",
+          "priorityHint": "First reply: urgent 2 h, high 8 h, normal 24 h",
+          "vehicle": "Vehicle",
+          "optional": "optional",
+          "subject": "Subject",
+          "subjectAuto": "Filled in automatically if left empty",
+          "body": "Describe the problem",
+          "bodyHint": "At least 10 characters",
+          "attachments": "Attachments",
+          "attachmentsHint": "PDF or images, at most {{n}} files",
+          "send": "Send ticket",
+          "fine": {
+            "title": "Reported fine",
+            "amount": "Amount",
+            "notice": "Notice number",
+            "occurredAt": "Date of the fine",
+            "location": "Place",
+            "document": "Fine document (required)",
+            "note": "Fine received by the client: CargoTrack checks the data against the notice and records it in Fines & claims. Follow the reply here."
+          },
+          "errors": {
+            "body": "The text needs at least 10 characters.",
+            "title": "The subject is required.",
+            "vehicle": "Choose one of your vehicles.",
+            "fine": "A fine ticket needs the amount and the fine document.",
+            "files": "At most 5 files, none empty.",
+            "server": "The ticket could not be sent. Try again.",
+            "tooLarge": "A file is too large.",
+            "unsupported": "Only PDF or image files are accepted.",
+            "busUnavailable": "The service is busy. Try again in a moment.",
+            "category": "Choose the category",
+            "fineAmount": "Enter the fine amount: a number above 0.",
+            "fineDocument": "Attach the fine notice (PDF or image)."
+          },
+          "firstReply": "first reply time: Urgent 2 h · High 8 h · Normal 24 h",
+          "choose": "— choose —",
+          "contact": "CargoTrack is your single point of contact for tolling, vehicle registrations and invoices.",
+          "subjectOptional": "Subject (optional, filled in automatically)",
+          "subjectRequired": "Subject *",
+          "bodyRequired": "Description *",
+          "notes": "Notes (optional)",
+          "attachmentsOptional": "Attachments (optional)"
+        },
+        "thread": {
+          "send": "Send",
+          "resolve": "Issue resolved",
+          "closed": "This ticket is closed. Open a new ticket if you need more help.",
+          "readOnly": "You can read this ticket, but you do not have permission to reply or mark it resolved.",
+          "sent": "Reply sent on {{number}}.",
+          "resolvedSent": "{{number}} marked as resolved.",
+          "errors": {
+            "download": "The file could not be downloaded.",
+            "conflict": "The ticket changed in the meantime. Check its status and try again.",
+            "invalid": "The reply is empty or a file is not valid."
+          },
+          "details": "Details",
+          "replyPlaceholder": "Write a reply…",
+          "resolvedPlaceholder": "The ticket is resolved; write if the issue persists (this reopens it).",
+          "sendReopen": "Send and reopen",
+          "closeWindow": "Close window",
+          "opened": "opened {{date}}"
+        },
+        "source": {
+          "MDP": "Opened by you",
+          "AUTOMATIC": "Created automatically"
+        }
+      },
+      "fines": {
+        "loadError": "The fines and claims could not be loaded.",
+        "finesTitle": "Fines received",
+        "finesSub": "Fines for your vehicles. CargoTrack records them (from your tickets after verification, or directly).",
+        "noFines": "No fines.",
+        "boardTitle": "Claims by stage",
+        "noClaims": "No claims.",
+        "fromFine": "from fine {{n}}",
+        "deadlineIn": "{{n}} days left",
+        "deadlineExceeded": "overdue",
+        "col": {
+          "id": "ID",
+          "vehicle": "Vehicle",
+          "route": "Route",
+          "date": "Date",
+          "amount": "Amount",
+          "source": "Source",
+          "status": "Status",
+          "claim": "Claim"
+        },
+        "fineStatus": {
+          "NEW": "New",
+          "CLAIM": "Claim opened",
+          "CLOSED": "Closed"
+        },
+        "source": {
+          "TICKET": "Your ticket",
+          "MANUAL": "CargoTrack"
+        },
+        "stage": {
+          "OPEN": "Open",
+          "EVIDENCE": "Evidence",
+          "SUBMITTED": "Submitted",
+          "RESOLVED": "Resolved",
+          "REGULARIZED": "Regularized",
+          "CLOSED": "Closed"
+        },
+        "cause": {
+          "CNAIR": "CNAIR",
+          "HUB": "Hub",
+          "MDP": "MDP",
+          "CLIENT": "Client",
+          "OBU": "OBU"
+        },
+        "claim": {
+          "title": "Claim",
+          "subject": "Subject",
+          "fine": "Fine",
+          "amount": "Amount",
+          "deadline": "Contest deadline",
+          "cause": "Cause",
+          "notDetermined": "not determined",
+          "contested": "Contested by you",
+          "yes": "yes",
+          "no": "no",
+          "reimbursed": "Reimbursed to you",
+          "evidence": "Evidence",
+          "noEvidence": "No evidence yet.",
+          "byYou": "you",
+          "byCargoTrack": "CargoTrack",
+          "addEvidence": "Add evidence",
+          "evidenceSent": "Evidence sent. It appears in a moment.",
+          "contest": "Contest",
+          "contestReason": "Why do you contest the cause?",
+          "contestOnce": "You can contest only once.",
+          "contestSent": "Contest sent. The claim goes back to the evidence stage.",
+          "errors": {
+            "lost": "The file is no longer in storage. Contact CargoTrack.",
+            "download": "The file could not be downloaded.",
+            "conflict": "The claim changed in the meantime. Check its stage and try again.",
+            "tooLarge": "The file is too large.",
+            "unsupported": "Only PDF or image files are accepted.",
+            "invalid": "The file is empty or not valid.",
+            "busUnavailable": "The service is busy. Try again in a moment.",
+            "server": "The request could not be sent. Try again.",
+            "forbidden": "You do not have the permission for this step."
+          },
+          "updated": "Change sent. It appears in a moment.",
+          "setCause": "Cause",
+          "refundAmount": "Reimbursed amount",
+          "recordRefund": "Record reimbursement",
+          "moveTo": "Move to: {{stage}}",
+          "confirm": {
+            "title": "Confirm the change",
+            "stage": "Claim {{n}} moves to the “{{stage}}” stage.",
+            "cause": "The cause of claim {{n}} becomes “{{cause}}”.",
+            "refund": "A reimbursement of {{amount}} RON is recorded for {{n}}, and the claim moves to “{{stage}}”."
+          }
+        },
+        "kpi": {
+          "fines": "Fines received",
+          "openClaims": "Claims in progress",
+          "overdue": "Deadline passed",
+          "overdueHint": "claims past the contest deadline",
+          "inDispute": "Amount in dispute"
+        },
+        "count": "{{n}} fines",
+        "boardSub": "Click a claim for its details, evidence and contest",
+        "openClaim": "Open claim",
+        "register": {
+          "open": "Register fine",
+          "title": "Register a fine",
+          "partner": "Source (MDP)",
+          "plate": "Vehicle (plate)",
+          "route": "Road / location",
+          "date": "Fine date",
+          "amount": "Amount (RON)",
+          "notice": "Fine notice number",
+          "save": "Create fine",
+          "errors": {
+            "invalid": "Some values are not valid. Check them and try again.",
+            "plate": "The vehicle is required",
+            "date": "Date and time are required",
+            "route": "Road / location is required",
+            "amount": "Amount is required",
+            "notice": "Notice number is required",
+            "partner": "Choose the source",
+            "fieldInvalid": "The server refused this value. Check it."
+          },
+          "subtitle": "recorded by CargoTrack; check the data against the fine notice",
+          "platePlaceholder": "e.g. B-123-ABC",
+          "routePlaceholder": "e.g. A1, km 45 or DN1 Brașov",
+          "amountPlaceholder": "e.g. 2500",
+          "noticePlaceholder": "e.g. CNAIR-PV-123456"
+        },
+        "deadlineToday": "due today",
+        "deadlineInOne": "1 day left",
+        "deadlineExceededBy": "exceeded by {{n}} days",
+        "deadlineExceededOne": "exceeded by 1 day",
+        "kind": {
+          "fineReceived": "Fine received"
+        },
+        "platform": {
+          "finesSub": "Fines for the MDPs' vehicles. CargoTrack records them (from the MDP tickets after verification, or directly).",
+          "contested": "Contested by the MDP",
+          "reimbursed": "Reimbursed to the MDP",
+          "byMdp": "MDP"
+        }
+      },
+      "contracts": {
+        "title": "Your contract & annexes",
+        "sub": "The commercial contract, GDPR, terms & conditions and any other documents CargoTrack sent you.",
+        "loadError": "The contracts could not be loaded.",
+        "empty": "Nothing sent yet.",
+        "download": "Download",
+        "upload": "Upload signed copy",
+        "uploadAdminOnly": "Only an Admin of your company can upload the signed copy",
+        "uploading": "Uploading…",
+        "col": {
+          "category": "Category",
+          "document": "Document",
+          "status": "Status",
+          "sent": "Sent",
+          "signed": "Signed",
+          "actions": "Actions"
+        },
+        "category": {
+          "COMMERCIAL": "Commercial contract",
+          "GDPR": "GDPR",
+          "TERMS": "Terms & conditions",
+          "OTHER": "Other"
+        },
+        "status": {
+          "GENERATED": "Generated",
+          "SENT": "Awaiting your signature",
+          "SIGNED": "Signed"
+        },
+        "errors": {
+          "fileMissing": "The file is no longer in storage. Contact CargoTrack.",
+          "download": "The file could not be downloaded. Try again.",
+          "upload": "The file could not be uploaded. Try again.",
+          "notPdf": "Only a PDF is accepted.",
+          "tooLarge": "The file is too large."
+        }
+      },
+      "audit": {
+        "title": "Your users’ actions",
+        "sub": "What the users of your company changed, newest first.",
+        "loadError": "The log could not be loaded.",
+        "empty": "No actions yet.",
+        "noMatch": "No entries match the filters.",
+        "filter": {
+          "user": "User",
+          "entity": "Record",
+          "from": "From",
+          "all": "All",
+          "clear": "Clear filters"
+        },
+        "col": {
+          "when": "When",
+          "user": "User",
+          "action": "Action",
+          "object": "Record",
+          "detail": "Detail"
+        },
+        "operation": {
+          "CREATED": "Created",
+          "UPDATED": "Changed",
+          "DELETED": "Deleted",
+          "EXPORTED": "Exported",
+          "REFUSED": "Refused"
+        },
+        "entity": {
+          "sales_partner_vehicles": "Vehicle",
+          "sales_partner_vehicle_documents": "Vehicle document",
+          "sales_partner_clients": "Client",
+          "sales_partner_tickets": "Ticket",
+          "sales_partner_fines": "Fine",
+          "sales_partner_claims": "Claim",
+          "sales_partner_contracts": "Contract",
+          "users": "User",
+          "sales_partners": "Company",
+          "sales_partner_commercial": "Commercial terms",
+          "sales_partner_requests": "Request"
+        },
+        "count": "{{n}} entries"
+      },
+      "access": {
+        "title": "API keys",
+        "sub": "The keys your systems send their data with. A key is shown only once, when it is created.",
+        "add": "New key",
+        "count": "{{n}} rows",
+        "csvAria": "Export API keys to CSV",
+        "empty": "No keys yet.",
+        "never": "never",
+        "loadError": "The keys could not be loaded.",
+        "col": {
+          "name": "Name",
+          "key": "Key",
+          "created": "Created",
+          "lastUsed": "Last used",
+          "status": "Status",
+          "actions": "Actions",
+          "scopes": "Scopes",
+          "expires": "Expires"
+        },
+        "status": {
+          "active": "Active",
+          "revoked": "Revoked",
+          "idle": "Not used for 30+ days",
+          "expired": "Expired"
+        },
+        "create": {
+          "title": "Create an API key",
+          "name": "What is the key for?",
+          "nameHint": "1 to 60 characters, unique among your active keys",
+          "submit": "Create",
+          "once": "Copy the key now and keep it safe. It will not be shown again; if you lose it, revoke it and create a new one.",
+          "copy": "Copy",
+          "copied": "Copied.",
+          "done": "Done"
+        },
+        "revoke": {
+          "action": "Revoke",
+          "title": "Revoke the key",
+          "question": "Revoke the key “{{name}}”? The systems using it will be refused immediately. This cannot be undone: create a new key to replace it.",
+          "warning": "The systems using it will be refused from now on. This cannot be undone: create a new key to replace it.",
+          "confirm": "Revoke"
+        },
+        "errors": {
+          "limit": "You already have 5 active keys, or this name is taken. Revoke a key or choose another name.",
+          "busUnavailable": "The service is busy. Try again in a moment.",
+          "create": "The key could not be created. Try again.",
+          "revoke": "The key could not be revoked. Try again.",
+          "alreadyRevoked": "The key is already revoked.",
+          "notCommercial": "Only a commercial partner has API keys."
+        },
+        "showRevoked": "Show revoked ({{n}})",
+        "tunnelSub": "Your tunnel and the IPs allowed to send; ask CargoTrack for a change with a request"
+      },
+      "traceability": {
+        "back": "Back",
+        "placeholder": "Plate, VIN or OBU number",
+        "search": "Trace",
+        "notFound": "“{{q}}” was not found in your vehicles.",
+        "recent": "Recent searches",
+        "noRecent": "No searches yet.",
+        "problems": "Vehicles with problems now",
+        "problemsSub": "errors, duplicates and suspensions",
+        "noProblems": "No vehicle has problems.",
+        "loadError": "The vehicle could not be loaded.",
+        "obuModel": "OBU model",
+        "timeline": "Timeline",
+        "timelineSub": "each step with its time and the latency from the previous step; click a declaration below to narrow it",
+        "positions": "{{n}} positions",
+        "noSteps": "No steps recorded yet.",
+        "declarations": "All of the vehicle’s declarations",
+        "declarationsSub": "Click one to see only its steps.",
+        "noDeclarations": "No declarations yet.",
+        "col": {
+          "declaration": "Declaration",
+          "outcome": "Last step",
+          "positions": "Positions",
+          "first": "Started",
+          "last": "Last activity"
+        },
+        "step": {
+          "received": "Positions received",
+          "validated": "Positions validated",
+          "declaration_sent": "Declaration sent",
+          "declaration_accepted": "Declaration accepted",
+          "declaration_rejected": "Declaration rejected",
+          "declaration_send_failed": "Declaration could not be sent",
+          "declaration_timed_out": "Declaration got no answer in time",
+          "invalid_api_key": "Unknown API key",
+          "invalid_request": "Invalid request",
+          "invalid_position_values": "Invalid position values",
+          "position_outside_romania": "Position outside Romania",
+          "positions_out_of_order": "Positions out of order",
+          "positions_not_chronological": "Positions not chronological",
+          "holding": "Positions on hold",
+          "sales_partner_quarantined": "Partner in quarantine",
+          "sales_partner_dropped": "Partner positions dropped",
+          "vehicles_suspended": "Vehicle suspended",
+          "event_bus_unavailable": "Event bus unavailable",
+          "sales_partner_suspended": "MDP suspended",
+          "ip_not_allowed": "IP not allowed",
+          "client_certificate_invalid": "Certificate not valid",
+          "rate_limited": "Over the rate limit",
+          "position_warning": "Kept with a warning",
+          "position_rejected": "Rejected by a rule",
+          "position_redundant": "Redundant (weak GNSS)",
+          "validated_only": "Validated only",
+          "declaration_held": "Held (master stop)",
+          "declaration_dropped": "Dropped (stop)",
+          "declaration_send_retrying": "Resending",
+          "declaration_poll_retrying": "Verdict read again"
+        },
+        "partner": "MDP",
+        "rulesVersion": "rules v{{version}}",
+        "client": "client {{name}}",
+        "details": "Details",
+        "categoryEuro": "Category / EURO",
+        "openVehicle": "Open the vehicle page",
+        "timelineOf": "Timeline {{id}}",
+        "allSteps": "All steps"
+      },
+      "control": {
+        "loadError": "The control status could not be loaded.",
+        "kpi": {
+          "acceptance": "Acceptance of your data",
+          "active": "active",
+          "stopped": "stopped by CargoTrack"
+        },
+        "stop": {
+          "HOLD": "on hold",
+          "QUARANTINE": "in quarantine",
+          "DROP": "being dropped"
+        },
+        "stoppedNotice": "CargoTrack has stopped accepting your data ({{stop}}). Only CargoTrack can lift the stop; open a ticket for details.",
+        "own": {
+          "title": "Transmission is stopped from your own system",
+          "sub": "SETRo Hub has no stop button for MDPs",
+          "text": "If you need to stop sending data (fault at source, maintenance, suspicious data), do it from your own platform with the stop mechanism verified during onboarding. That way the control and proof of when you stopped stay with you and do not depend on the hub being available.",
+          "noteLabel": "Note:",
+          "note": "while you send no data, vehicles travel untolled through CargoTrack. The risk of fines for that period stays with the MDP, under the contract.",
+          "tell": "Tell CargoTrack before a planned stop and right after an unplanned one, so we know the missing data is intentional."
+        },
+        "announce": {
+          "action": "Announce a transmission stop",
+          "ticketTitle": "Transmission stop announcement",
+          "sent": "Ticket sent. CargoTrack will reply here."
+        },
+        "masterStopped": "CargoTrack has stopped the whole transmission to CNAIR for now.",
+        "suspended": "Your stage is suspended: your positions are refused.",
+        "validateOnly": "Validate only: your positions are checked, stored and scored, but nothing is declared to CNAIR before limited production."
+      },
+      "onboarding": {
+        "loadError": "The onboarding could not be loaded.",
+        "journey": {
+          "title": "Your onboarding journey",
+          "sub": "Every step is audited; “ready to integrate” is calculated automatically from the scorecard and withdrawn automatically if results regress.",
+          "manual": "Manual (steps 1–4)",
+          "automatic": "Automatic (steps 5–10)",
+          "note": "Completed steps (✓) are behind you. CargoTrack moves the journey forward."
+        },
+        "scorecard": {
+          "title": "Automatic scorecard",
+          "note": "“Ready to integrate” ≠ CNAIR approval. Day {{n}}/7 of observation.",
+          "status": {
+            "NOT_STARTED": "Not started",
+            "NOT_READY": "Not ready",
+            "READY": "Ready to integrate"
+          },
+          "col": {
+            "criterion": "Criterion",
+            "value": "Value",
+            "threshold": "Threshold",
+            "result": "Result"
+          },
+          "ok": "OK",
+          "missing": "Missing",
+          "yes": "yes",
+          "no": "no"
+        },
+        "requests": {
+          "title": "Requests",
+          "sub": "Quota extension, IP change, vehicle enrolment: the MDP asks, CargoTrack decides.",
+          "quota": "Request a quota extension",
+          "onlyAdmin": "MDP Admin only.",
+          "onlyLimited": "Only in limited production.",
+          "waiting": "A quota request is already waiting.",
+          "empty": "No requests.",
+          "loadError": "The requests could not be loaded.",
+          "col": {
+            "id": "ID",
+            "type": "Type",
+            "detail": "Details",
+            "requestedBy": "Requested by",
+            "date": "Date",
+            "status": "Status"
+          },
+          "type": {
+            "QUOTA_EXTENSION": "Quota extension",
+            "IP_CHANGE": "IP change",
+            "VEHICLE_ENROLMENT": "Vehicle enrolment"
+          },
+          "status": {
+            "PENDING": "Pending",
+            "FOR_APPROVAL": "For approval",
+            "APPROVED": "Approved",
+            "REJECTED": "Rejected"
+          }
+        },
+        "quotaDialog": {
+          "title": "Request a quota extension",
+          "current": "Current quota: {{n}} vehicles.",
+          "newQuota": "New quota (vehicles)",
+          "reason": "Why do you need it?",
+          "send": "Send request",
+          "sent": "Request sent. It appears in a moment.",
+          "errors": {
+            "conflict": "A quota request is already waiting, or you are no longer in limited production.",
+            "notAbove": "The new quota must be above the current one.",
+            "busUnavailable": "The service is busy. Try again in a moment.",
+            "server": "The request could not be sent. Try again."
+          }
+        },
+        "step": {
+          "candidate": "Candidate",
+          "dueDiligence": "Due diligence",
+          "contract": "Contract",
+          "techIntegration": "Technical integration",
+          "observation": "7-day observation",
+          "ready": "Ready to integrate",
+          "approved": "Approved (four-eyes)",
+          "cnairNotified": "CNAIR notified",
+          "limitedProduction": "Limited production",
+          "production": "Production"
+        },
+        "criterion": {
+          "vehicles": "Vehicles reporting",
+          "km": "Tollable km",
+          "duration": "Observation days",
+          "completeness": "Completeness",
+          "gnss": "GNSS quality",
+          "rejections": "Rejections",
+          "freshness": "Freshness (p95)",
+          "obu_events": "OBU events",
+          "registry": "Registry match",
+          "availability": "Availability",
+          "security": "Security incidents",
+          "dossier": "Dossier complete"
+        }
+      },
+      "home": {
+        "loadError": "The to-do list could not be loaded.",
+        "todo": {
+          "title": "What you need to do now",
+          "sub": "Things that need your attention, most urgent first.",
+          "empty": "Nothing needs your attention.",
+          "stopped": {
+            "title": "CargoTrack stopped accepting your data ({{state}})",
+            "why": "Only CargoTrack can lift the stop. Open a ticket for details."
+          },
+          "duplicate": {
+            "title": "Vehicle {{plate}}: the OBU is already registered",
+            "why": "The vehicle’s data stays in quarantine until the OBU conflict is resolved."
+          },
+          "ticket": {
+            "title": "Ticket TK-{{number}} is waiting for your reply",
+            "why": "CargoTrack asked for more information."
+          },
+          "commercial": {
+            "WARNING_LIMIT": {
+              "title": "Your exposure reached the warning limit ({{pct}}%)",
+              "why": "Pay open invoices to stay below the credit limit."
+            },
+            "NOTICE_PERIOD": {
+              "title": "Your exposure passed the credit limit ({{pct}}%)",
+              "why": "A notice period is running; pay the open invoices to avoid a commercial block."
+            },
+            "COMMERCIALLY_BLOCKED": {
+              "title": "Your account is commercially blocked",
+              "why": "Pay the overdue invoices; CargoTrack reactivates it after payment."
+            }
+          },
+          "fine": {
+            "title": "New fine FN-{{number}} for {{plate}}",
+            "why": "CargoTrack recorded it; check it and ask to open a claim if needed."
+          },
+          "claim": {
+            "passed": "Claim CLM-{{number}}: the contest deadline passed",
+            "soon": "Claim CLM-{{number}}: the contest deadline is near",
+            "why": "Add your evidence or contest the cause before the deadline."
+          },
+          "key": {
+            "expired": "API key “{{name}}” expired",
+            "expiring": "API key “{{name}}” expires soon",
+            "why": "Create a new key and switch your systems to it."
+          },
+          "blocked": {
+            "title": "{{n}} refused ingestion attempts in the last 24 hours",
+            "why": "Check your allowed IPs and certificate"
+          },
+          "certificate": {
+            "title": "Your ingestion certificate expires within 30 days",
+            "why": "Renew it before it expires"
+          },
+          "suspended": {
+            "title": "Vehicle {{plate}}: OBU suspended",
+            "why": "Its data is not sent until it is active again"
+          }
+        },
+        "cta": {
+          "control": "Open Control",
+          "vehicle": "Open vehicle",
+          "tickets": "Open tickets",
+          "finance": "Financial position",
+          "fines": "Fines & claims",
+          "access": "Open Access"
+        },
+        "flow": {
+          "title": "Data flow today",
+          "sub": "From receipt to the CNAIR answer. Click for the details.",
+          "stopped": "{{n}} stopped",
+          "ok": "nothing stopped"
+        },
+        "card": {
+          "status": {
+            "RUNNING": "Accepting data",
+            "HOLD": "On hold",
+            "QUARANTINE": "In quarantine",
+            "DROP": "Data dropped"
+          },
+          "stage": {
+            "CANDIDATE": "Candidate",
+            "OBSERVATION": "Observation",
+            "APPROVED": "Approved",
+            "CNAIR_NOTIFIED": "CNAIR notified",
+            "LIMITED_PRODUCTION": "Limited production",
+            "PRODUCTION": "Production",
+            "SUSPENDED": "Suspended"
+          },
+          "accepted": "Accepted internally",
+          "ackadu": "AckAdu 2",
+          "freshness": "p95 freshness",
+          "noHealth": "No data quality figures yet.",
+          "type": {
+            "TELEMATICS": "Telematics provider",
+            "OBU_SUPPLIER": "OBU supplier",
+            "PLATFORM": "Platform"
+          },
+          "issue": {
+            "stopped": "transmission stopped",
+            "rejections": "rejections above threshold",
+            "ackadu": "high AckAdu 3/4",
+            "freshness": "p95 freshness > 5 min",
+            "collision": "OBU ID collision",
+            "certificate": "mTLS certificate expiring soon"
+          },
+          "certExpires": "certificate expires in {{n}} days"
+        },
+        "sla": {
+          "title": "My SLA",
+          "freshness": "p95 freshness",
+          "threshold": "(threshold {{n}} min)",
+          "penalty": "Penalty"
+        },
+        "finance": {
+          "label": "Finance",
+          "sub": "valid km → estimated toll",
+          "km": "valid km",
+          "claims": "open claims / fines"
+        }
+      },
+      "route": {
+        "title": "Route and sent positions",
+        "sub": "The packages of positions sent on a day and the route on the map. Click a package for its own route.",
+        "day": "Day",
+        "today": "Today",
+        "wholeDay": "Whole day",
+        "summary": "{{positions}} positions · {{packages}} packages",
+        "col": {
+          "time": "Time",
+          "package": "Package",
+          "positions": "Positions",
+          "speed": "Speed avg / max (km/h)",
+          "status": "Status"
+        },
+        "empty": "No positions on this day.",
+        "loadError": "The route could not be loaded.",
+        "sampled": "The route is thinned to keep the map fast.",
+        "tollsPending": "Tolling sessions, road sections and tolls are not available yet.",
+        "state": {
+          "pending": "Not declared yet",
+          "sent": "Sent, awaiting verdict",
+          "accepted": "Accepted",
+          "rejected": "Rejected"
+        },
+        "jump": "Jump (no positions, ≥ 5 km)"
+      },
+      "technical": {
+        "title": "Technical accounts",
+        "sub": "Your systems call the SETRo Hub API with OAuth 2.0 client credentials and a private key (private_key_jwt). A technical account has one of your users' roles and never signs in to the portal.",
+        "add": "New technical account",
+        "count": "{{n}} accounts",
+        "showRevoked": "Show revoked ({{n}})",
+        "loadError": "The technical accounts could not be loaded.",
+        "empty": "No technical accounts yet.",
+        "anyNetwork": "Any network",
+        "activeKeys": "{{n}} active keys",
+        "never": "Never",
+        "keysAction": "Keys",
+        "edit": "Edit",
+        "col": {
+          "name": "Name / client ID",
+          "role": "Role",
+          "networks": "Allowed networks",
+          "keys": "Keys",
+          "lastUsed": "Last used",
+          "status": "Status",
+          "actions": "Actions"
+        },
+        "status": {
+          "active": "Active",
+          "expired": "Expired",
+          "revoked": "Revoked"
+        },
+        "revoke": {
+          "action": "Revoke",
+          "title": "Revoke technical account",
+          "question": "Revoke {{name}}? Its system loses access at once, with all its keys. A revoked account cannot be reactivated."
+        },
+        "form": {
+          "createTitle": "New technical account",
+          "editTitle": "Edit technical account",
+          "createSubtitle": "Choose a role, as for a user, and paste the public key of the key pair your system generated. The private key never leaves your system.",
+          "editSubtitle": "Changes apply to the account's next call. The reason is kept in the audit log.",
+          "name": "Name",
+          "role": "Role",
+          "networks": "Allowed networks",
+          "networksHint": "IPv4 / IPv6 addresses or networks, one per line; empty: any network",
+          "create": "Create account",
+          "save": "Save"
+        },
+        "key": {
+          "title": "Keys of {{name}}",
+          "subtitle": "A key is valid 12 months. To rotate it without interruption: add the new key, switch your system to it, then revoke the old one.",
+          "listAria": "Keys of the account",
+          "name": "Key name",
+          "algorithmLabel": "Key type",
+          "algorithm": {
+            "EdDSA": "Ed25519 (EdDSA)",
+            "ES256": "P-256 (ES256)",
+            "RS256": "RSA 2048+ (RS256)"
+          },
+          "publicKey": "Public key (PEM)",
+          "publicKeyHint": "Paste only the public key (-----BEGIN PUBLIC KEY-----); the private key stays on your system.",
+          "created": "Created",
+          "expires": "Expires",
+          "lastUsed": "Last used",
+          "revokedBecause": "Revoked: {{reason}}",
+          "revoke": "Revoke key",
+          "revokeTitle": "Revoke key",
+          "revokeQuestion": "Revoke the key {{name}}? Client assertions signed with it are refused at once.",
+          "empty": "No keys.",
+          "add": "Add key",
+          "limit": "At most 2 active keys: revoke one first."
+        },
+        "created": {
+          "title": "Technical account created",
+          "text": "Configure your system with these two values; they are not secret and stay visible in the list.",
+          "clientId": "Client ID (iss / sub)",
+          "kid": "Key ID (kid)",
+          "copy": "Copy",
+          "copied": "Copied",
+          "howTo": "Your system signs a client assertion (a JWT) with its private key and calls POST /oauth/token with grant_type=client_credentials; the API documentation describes the steps.",
+          "done": "Done"
+        },
+        "errors": {
+          "nameRequired": "Give the account a name.",
+          "nameTooLong": "At most 100 characters.",
+          "roleRequired": "Choose a role.",
+          "network": "Not an IP address or network: {{values}}",
+          "keyNameRequired": "Give the key a name.",
+          "keyRequired": "Paste the public key.",
+          "privateKey": "This is a PRIVATE key: never send it anywhere. Paste the public key.",
+          "notPem": "Not a public key in PEM format (-----BEGIN PUBLIC KEY-----).",
+          "reasonRequired": "Give a reason (with at least one letter).",
+          "roleRefused": "This role cannot be given to a technical account.",
+          "roleForbidden": "You cannot give a role with permissions you do not hold.",
+          "conflict": "The name is taken, you already have 10 accounts, the key is registered, or the role cannot be given.",
+          "invalid": "Some values are invalid (for example a key that is not of the chosen type).",
+          "server": "The change could not be saved; try again.",
+          "roles": "The roles could not be loaded.",
+          "keyConflict": "The account already has 2 active keys, or this key is registered.",
+          "keyRevoked": "The key is already revoked.",
+          "revoked": "The account is already revoked."
+        }
+      }
+    }
+  },
+  "platform": {
+    "Platform": {
+      "onboarding": {
+        "candidates": {
+          "title": "MDP in onboarding",
+          "subtitle": "pick the MDP to follow or record a new request",
+          "new": "+ New MDP request",
+          "formOpen": "Form open",
+          "loadError": "The requests could not be loaded.",
+          "pick": "MDP",
+          "empty": "No requests yet."
+        },
+        "state": {
+          "CANDIDATE": "Candidate",
+          "DUE_DILIGENCE": "Due diligence",
+          "CONTRACTED": "Contract",
+          "REQUEST_REJECTED": "Request rejected",
+          "TECH_INTEGRATION": "Technical integration"
+        },
+        "type": {
+          "TELEMATICS": "Telematics",
+          "OBU_SUPPLIER": "OBU supplier",
+          "PLATFORM": "Platform"
+        },
+        "form": {
+          "name": "Name",
+          "taxCode": "Tax ID",
+          "type": "Type",
+          "contact": "Contact (name, e-mail, phone)",
+          "estimatedVehicles": "Estimated vehicles",
+          "estimatedVehiclesPlaceholder": "ex. 300",
+          "estimatedClients": "Estimated clients",
+          "estimatedClientsPlaceholder": "ex. 10",
+          "save": "Record request",
+          "created": "The MDP request “{{name}}” has been added.",
+          "errors": {
+            "nameRequired": "Name is required",
+            "taxCodeRequired": "Tax ID is required",
+            "contactRequired": "Contact is required",
+            "tooLong": "Too long",
+            "wholeNumber": "Whole number",
+            "duplicate": "This tax ID already has an open request or is already a MDP.",
+            "server": "The request could not be saved. Please try again.",
+            "adminEmailRequired": "The administrator e-mail is required",
+            "adminEmailFormat": "The e-mail address is not valid",
+            "adminEmailTaken": "An account with this e-mail already exists."
+          },
+          "adminEmail": "MDP administrator e-mail",
+          "adminEmailPlaceholder": "admin@company.com",
+          "adminEmailHint": "Gets an invitation to the portal as the MDP administrator, then creates their colleagues."
+        },
+        "journey": {
+          "title": "{{name}}: onboarding journey",
+          "subtitle": "steps 1–4 are ticked manually and logged; from step 5 everything is automatic",
+          "manual": "Manual (steps 1–4)",
+          "automatic": "Automatic (steps 5–10)",
+          "viewOnly": "Completed steps (✓) open in view-only mode.",
+          "viewOnlyTag": "view only",
+          "done": "Completed: click to view (read-only)",
+          "current": "Current step",
+          "notReached": "Not reached yet",
+          "noLog": "No log entries for this step.",
+          "step": {
+            "candidate": "Candidate",
+            "dueDiligence": "Due diligence",
+            "contract": "Contract",
+            "techIntegration": "Technical integration",
+            "observation": "7-day observation",
+            "ready": "Ready to integrate",
+            "approved": "Approved (four-eyes)",
+            "cnairNotified": "CNAIR notified",
+            "limitedProduction": "Limited production",
+            "production": "Production"
+          }
+        },
+        "step": {
+          "title": "Step {{n}} · {{name}}"
+        },
+        "step1": {
+          "name": "Request",
+          "subtitle": "the request is recorded; decide whether to start due diligence",
+          "company": "Company",
+          "contact": "Contact",
+          "estimate": "Estimate",
+          "estimateValue": "{{vehicles}} vehicles · {{clients}} clients",
+          "received": "Received",
+          "startDueDiligence": "Start due diligence",
+          "reject": "Reject request",
+          "rejectTitle": "Reject request {{name}}",
+          "rejectText": "The request is closed and the reason is logged; the tax ID can then be requested again.",
+          "conflict": "The request has meanwhile moved on or been rejected: reload the page."
+        },
+        "rejected": {
+          "title": "Request rejected",
+          "text": "The request was rejected; the reason is in the log."
+        },
+        "history": {
+          "title": "History (log)",
+          "empty": "No actions yet.",
+          "recorded": "Request recorded",
+          "dueDiligence": "Due diligence started",
+          "rejected": "Request rejected",
+          "moved": "Moved to step {{step}}",
+          "dueDiligenceComplete": "Due diligence complete",
+          "contractSigned": "Contract signed: MDP created",
+          "observation": "Observation started",
+          "approved": "Approved (four-eyes)",
+          "cnairNotified": "CNAIR notified",
+          "limitedProduction": "Limited production started",
+          "approvalRequested": "Approval requested (four-eyes)",
+          "approvalRejected": "Approval rejected"
+        },
+        "step2": {
+          "subtitle": "technical and financial: every check must be ticked",
+          "next": "Due diligence complete → Contract",
+          "incomplete": "Due diligence incomplete: tick every check first"
+        },
+        "checks": {
+          "dd_kyc": "Company and beneficial owner identification (KYC)",
+          "dd_tech": "Technical check: OBU types, platform, transmission capacity",
+          "dd_fin": "Financial check: creditworthiness, financial statements, guarantee (if needed)",
+          "owner": {
+            "SUPER_ADMIN": "Super Admin",
+            "FINANCE": "Finance"
+          },
+          "ownerLabel": "Owner: {{owner}}",
+          "due": "due {{date}}",
+          "attachFile": "Attach file",
+          "replaceFile": "Replace file",
+          "errors": {
+            "changed": "The request has meanwhile moved on: reload the page.",
+            "type": "This file type is not accepted (PDF, images or text).",
+            "tooLarge": "The file is too large."
+          },
+          "ct_signed": "CargoTrack – MDP contract signed (technical and commercial parts)",
+          "ti_tunnel": "Tunnel configured (mTLS / IPsec)",
+          "ti_cert": "Client certificate issued and valid",
+          "ti_allow": "IP allowlist configured",
+          "ti_admin": "MDP administrator invited to the portal",
+          "ti_staging": "Staging tests passed (formats, 10xxx codes, resends)",
+          "ti_247": "24/7 contact and incident procedure",
+          "ti_stop": "Own transmission stop mechanism in the MDP's system, tested in staging",
+          "done": "Done",
+          "open": "Not done yet"
+        },
+        "step3": {
+          "title": "Contract and commercial terms",
+          "subtitle": "limits use four-eyes approval (Finance or Super Admin proposes, the Approver approves)",
+          "next": "Contract signed → Technical integration",
+          "incomplete": "The contract is not signed or the commercial terms are not approved"
+        },
+        "terms": {
+          "limits": "Credit / warning limit",
+          "markup": "Markup",
+          "paymentTerm": "Payment term",
+          "notice": "Notice period",
+          "days": "{{n}} days",
+          "status": "Status",
+          "approved": "approved (four-eyes) ✓",
+          "pending": "waiting for approval (four-eyes)",
+          "proposedBy": "proposed by {{user}}",
+          "wasRejected": "The last proposal was rejected by {{user}}: propose new terms.",
+          "none": "No terms proposed yet.",
+          "creditLabel": "Credit limit (RON) *",
+          "warningLabel": "Warning limit (RON), default 80%",
+          "markupLabel": "CargoTrack markup (%)",
+          "paymentTermLabel": "Payment term (days)",
+          "noticeLabel": "Notice period (days) *",
+          "propose": "Propose terms (four-eyes)",
+          "errors": {
+            "credit": "Credit limit is required (number > 0)",
+            "warning": "A number above 0, not above the credit limit",
+            "markup": "A percentage between 0 and 100",
+            "wholeNumber": "Whole number",
+            "notice": "Notice period is required (whole number ≥ 1)",
+            "fourEyes": "A second person must approve: you proposed these terms.",
+            "changed": "The terms have meanwhile changed: reload the page."
+          }
+        },
+        "step4": {
+          "subtitle": "at the end, the MDP enters the 7-day observation (automatic scorecard)",
+          "next": "Start 7-day observation",
+          "incomplete": "Technical integration incomplete: tick every check first"
+        },
+        "scorecard": {
+          "title": "Automatic scorecard",
+          "status": {
+            "NOT_STARTED": "Not started",
+            "NOT_READY": "Not ready",
+            "READY": "Ready to integrate"
+          },
+          "criterion": {
+            "vehicles": "Vehicles under observation (daily)",
+            "km": "Km driven in the window",
+            "duration": "Duration (consecutive days with data)",
+            "completeness": "Series completeness",
+            "gnss": "GNSS quality",
+            "rejections": "Validation rejections",
+            "freshness": "p95 freshness",
+            "obu_events": "OBU events ≤ 15 min",
+            "registry": "Registry without mismatches",
+            "availability": "Interface availability",
+            "security": "Security (critical/high findings)",
+            "dossier": "Valid file (steps 2–4)"
+          },
+          "threshold": {
+            "vehicles": "≥ {{t}}",
+            "km": "≥ {{t}} km / 7 days",
+            "duration": "{{t}} days",
+            "completeness": "≥ {{t}}% at 30 s",
+            "gnss": "≥ {{t}}% without warning",
+            "rejections": "≤ {{t}}%; zero clock/order",
+            "freshness": "≤ {{t}} min",
+            "obu_events": "in the test scenarios",
+            "registry": "zero",
+            "availability": "≥ {{t}}%",
+            "security": "zero",
+            "dossier": "all documents valid"
+          },
+          "clockOrder": "clock/order: {{n}}",
+          "ok": "OK",
+          "missing": "missing",
+          "yes": "yes",
+          "no": "no",
+          "footer": "“Ready to integrate” ≠ CNAIR approval. Day {{day}}/7 of observation.",
+          "notStarted": "“Ready to integrate” ≠ CNAIR approval. The observation has not started yet.",
+          "col": {
+            "criterion": "Criterion",
+            "value": "Measured value",
+            "threshold": "Threshold",
+            "result": "Result"
+          }
+        },
+        "automatic": {
+          "text": "Steps 5–6 are calculated from the scorecard; then a second person approves, CNAIR is notified (at least 30 days ahead) and the limited production starts.",
+          "request": "Request approval (four-eyes)",
+          "notify": "Mark CNAIR as notified",
+          "limited": "Start limited production",
+          "done": "Step already done",
+          "awaitingApproval": "Awaiting approval",
+          "scorecardIncomplete": "Scorecard incomplete",
+          "approvalFirst": "Approval first",
+          "cnairFirst": "CNAIR notification first",
+          "pending": "Approval requested by {{user}} on {{date}}: a second person must approve.",
+          "approved": "Approved",
+          "decided": "by {{user}} on {{date}}",
+          "rejected": "Approval rejected by {{user}} on {{date}}: the MDP stays in observation.",
+          "errors": {
+            "fourEyes": "You requested the approval: a second person must approve.",
+            "changed": "The MDP has changed meanwhile: reload the page."
+          },
+          "skip": "Step 5: 7-day observation — Skip (needs an approver)",
+          "skipWaiting": "Waiting for a second person's approval",
+          "skipReady": "The MDP is ready to integrate: ask for the approval",
+          "skipPending": "Skipping this step waits for a second person (Control → Four-eyes approvals).",
+          "needsIp": "Allow at least one IP (or *) in Access & tunnels first",
+          "needsCertificate": "Issue a client certificate in Access & tunnels first",
+          "ipCheck": "Allowed IP (or *)",
+          "certificateCheck": "Valid client certificate"
+        },
+        "requests": {
+          "title": "Requests",
+          "subtitle": "quota extension, IP change, vehicle enrolment: the MDP asks, CargoTrack decides",
+          "loadError": "The requests could not be loaded.",
+          "col": {
+            "id": "ID",
+            "mdp": "MDP",
+            "type": "Type",
+            "detail": "Detail",
+            "requestedBy": "Requested by",
+            "date": "Date",
+            "status": "Status"
+          },
+          "type": {
+            "QUOTA_EXTENSION": "Quota extension",
+            "IP_CHANGE": "IP change",
+            "VEHICLE_ENROLMENT": "Vehicle enrolment"
+          },
+          "status": {
+            "PENDING": "Pending",
+            "FOR_APPROVAL": "For approval",
+            "APPROVED": "Approved",
+            "REJECTED": "Rejected"
+          },
+          "quota": "{{from}} → {{to}} vehicles",
+          "quotaDecided": "{{to}} vehicles",
+          "send": "Send for approval",
+          "errors": {
+            "fourEyes": "You sent it for approval: a second person must approve.",
+            "changed": "The request has changed meanwhile: reload the page."
+          }
+        },
+        "decideInControl": "Decide in Control → Four-eyes approvals"
+      },
+      "mdps": {
+        "internal": "internal MDP",
+        "noHealth": "No health data yet.",
+        "healthy": "healthy",
+        "loadError": "The MDP could not be loaded.",
+        "empty": "No MDP yet.",
+        "kpi": {
+          "accepted": "accepted internally",
+          "ackadu2": "AckAdu 2",
+          "freshness": "p95 freshness"
+        },
+        "issue": {
+          "transmissionStopped": "transmission stopped",
+          "rejections": "rejections above threshold",
+          "ackadu": "high AckAdu 3/4",
+          "freshness": "p95 freshness > 5 min",
+          "collision": "OBU ID collision",
+          "certificate": "mTLS certificate expiring soon"
+        },
+        "badge": {
+          "certExpires": "certificate expires in {{n}} days ({{date}})",
+          "noticeLeft": "notice period: {{n}} days left",
+          "noticeEnded": "notice period ended {{n}} days ago"
+        },
+        "stage": {
+          "CANDIDATE": "Candidate",
+          "OBSERVATION": "Observation",
+          "LIMITED_PRODUCTION": "Limited production",
+          "PRODUCTION": "Production",
+          "SUSPENDED": "Suspended",
+          "APPROVED": "Approved",
+          "CNAIR_NOTIFIED": "CNAIR notified"
+        },
+        "status": {
+          "RUNNING": "Running",
+          "HOLD": "Hold",
+          "QUARANTINE": "Quarantine",
+          "DROP": "Drop",
+          "VALIDATE_ONLY": "Validate only",
+          "SUSPENDED": "Suspended"
+        },
+        "type": {
+          "TELEMATICS": "telematics",
+          "OBU_SUPPLIER": "OBU supplier",
+          "PLATFORM": "platform"
+        },
+        "commercial": {
+          "NEW": "New",
+          "ACTIVE": "Active",
+          "WARNING_LIMIT": "Warning limit",
+          "NOTICE_PERIOD": "Notice period",
+          "COMMERCIALLY_BLOCKED": "Commercially blocked"
+        },
+        "limits": {
+          "title": "MDP credit limits",
+          "subtitle": "exposure = invoiced unpaid + confirmed by CNAIR not invoiced + estimated not confirmed; limit changes need four-eyes approval (Finance or Super Admin proposes, the Approver approves)",
+          "filter": "Filter…",
+          "count": "{{n}} rows",
+          "csv": "CSV",
+          "loadError": "The credit limits could not be loaded.",
+          "empty": "No data available in table.",
+          "internal": "Internal MDP: direct clients, no limit",
+          "days": "{{n}} days",
+          "edit": "Edit limit",
+          "pendingLimits": "limits awaiting approval",
+          "pendingBlock": "block awaiting approval",
+          "col": {
+            "name": "MDP",
+            "status": "Commercial status",
+            "exposure": "Exposure",
+            "utilization": "Utilization",
+            "limits": "Warning / credit limit",
+            "warningLimit": "Warning limit",
+            "creditLimit": "Credit limit",
+            "markup": "Markup (internal)",
+            "term": "Payment term"
+          }
+        },
+        "limitForm": {
+          "title": "Credit limit · {{name}}",
+          "subtitle": "credit and warning limits apply after a second person approves (four-eyes); markup, payment term and notice period are saved directly and logged",
+          "status": "Status",
+          "exposureNow": "Exposure now",
+          "ofCurrent": "{{n}}% of the current limit",
+          "withNew": "With the new limit",
+          "stillOver": "still over the limit",
+          "atWarning": "at warning",
+          "subWarning": "sub warning",
+          "credit": "Credit limit (RON)",
+          "warning": "Warning limit (RON), default 80%",
+          "markup": "CargoTrack markup (%)",
+          "paymentTerm": "Payment term (days)",
+          "notice": "Notice period (days)",
+          "reason": "Reason for the limit change (goes into the four-eyes request and the log)",
+          "save": "Save",
+          "sendForApproval": "Send for approval (four-eyes)",
+          "requested": "The limit change for “{{name}}” has been sent for approval (four-eyes).",
+          "saved": "The commercial terms of “{{name}}” have been saved.",
+          "errors": {
+            "creditRequired": "Credit limit is required (number > 0)",
+            "warning": "Warning limit must be lower than the credit limit",
+            "number": "Number, at most 2 decimals",
+            "wholeNumber": "Whole number",
+            "noticeRequired": "Notice period is required",
+            "reason": "A reason with at least one letter is required for the approval request",
+            "pending": "A limit change request is already pending",
+            "server": "The changes could not be saved. Please try again."
+          }
+        },
+        "tabs": {
+          "health": "Health & SLA",
+          "vehicles": "Vehicles",
+          "rejections": "Rejections & reasons",
+          "access": "Access & tunnel",
+          "control": "Control",
+          "commercial": "Commercial",
+          "contracts": "Contracts",
+          "pushes": "Pushes"
+        },
+        "detail": {
+          "back": "all MDP",
+          "notFound": "MDP not found.",
+          "loadError": "The MDP could not be loaded.",
+          "accessText": "Access & tunnels is managed on the global page. Open it filtered for {{name}}.",
+          "controlText": "Transmission control is managed on the global Control page. Open it for {{name}}.",
+          "open": "Open",
+          "comingSoon": "This tab is coming in a next step."
+        },
+        "health": {
+          "freshness": "p95 freshness",
+          "completeness": "Completeness",
+          "gnss": "GNSS quality",
+          "contribution": "Contribution to the aggregate SLA",
+          "penalty": "Bilateral penalty",
+          "thresholdMin": "threshold {{n}} min",
+          "thresholdPct": "threshold {{n}}%",
+          "estimate": "estimate",
+          "chartTitle": "p95 freshness, 30 days (MDP's own SLA)"
+        },
+        "vehicles": {
+          "col": {
+            "plate": "Plate",
+            "obuNo": "obuNo",
+            "producer": "OBU producer",
+            "client": "Client",
+            "registry": "STRR registry",
+            "transmission": "Transmission",
+            "lastPosition": "Last position"
+          },
+          "minutes": "{{n}} min",
+          "loadError": "The vehicles could not be loaded."
+        },
+        "rejections": {
+          "col": {
+            "rule": "Rule",
+            "meaning": "What it means",
+            "effect": "Effect",
+            "fix": "How to fix it",
+            "positions": "Positions",
+            "vehicles": "Affected vehicles"
+          },
+          "loadError": "The rejection reasons could not be loaded."
+        },
+        "commercialTab": {
+          "loadError": "The commercial data could not be loaded.",
+          "status": "Commercial status",
+          "exposure": "Exposure",
+          "ofCredit": "{{n}}% of credit limit",
+          "endClients": "End clients",
+          "vehicles": "Vehicles",
+          "exposureTitle": "Exposure against limits",
+          "exposureSubtitle": "invoiced unpaid + confirmed by CNAIR not invoiced + estimated not confirmed",
+          "unpaid": "Invoiced, unpaid",
+          "unbilled": "Confirmed by CNAIR, not invoiced",
+          "estimated": "Estimated, not confirmed",
+          "total": "Total exposure",
+          "notice": "Notice period",
+          "noticeBlocked": "ended: commercially blocked (four-eyes)",
+          "noticeExpired": "started {{date}}, {{n}} days → EXPIRED",
+          "noticeRunning": "started {{date}}, {{n}} days → ends {{end}}",
+          "termsTitle": "Commercial terms (from contract)",
+          "termsSubtitle": "the markup is not shown to the MDP; the CNAIR → CargoTrack commission is separate",
+          "taxCode": "Tax ID",
+          "contract": "Contract",
+          "limits": "Warning / credit limit",
+          "markup": "CargoTrack markup",
+          "paymentTerm": "Payment term",
+          "creditLimit": "Credit limit",
+          "warningLimit": "Warning limit",
+          "edit": "Edit (limits need four-eyes)",
+          "limitPending": "Limit request pending",
+          "block": {
+            "button": "Request commercial block (four-eyes)",
+            "afterNotice": "Only after the notice period ends",
+            "pending": "Block request pending",
+            "title": "Request commercial block of {{name}} (four-eyes)",
+            "text": "{{n}} vehicles become SUSPENDED and are removed from the TollRo registry once their last declarations are confirmed. Data transmission does NOT stop: this is different from the kill switch in the Control tab. Reactivation needs re-registration (new vehicleId).",
+            "conflict": "The block cannot be requested now: the notice period has not ended, the MDP is already blocked or a block is already waiting for approval.",
+            "done": "The commercial block of “{{name}}” has been sent for approval (four-eyes)."
+          },
+          "reactivate": {
+            "button": "Reactivate after payment",
+            "title": "Reactivate {{name}} after payment",
+            "text": "Vehicles are re-registered in TollRo (new POST, new vehicleId linked to the old registration) and wait for propagation (≤ 60 min).",
+            "conflict": "The MDP is not commercially blocked any more.",
+            "done": "“{{name}}” has been reactivated."
+          },
+          "clients": {
+            "title": "End clients",
+            "empty": "No clients yet.",
+            "col": {
+              "name": "Client",
+              "country": "Country",
+              "taxCode": "Tax ID",
+              "vehicles": "Vehicles",
+              "errors": "With errors"
+            }
+          },
+          "invoices": {
+            "title": "CargoTrack → MDP invoices",
+            "subtitle": "data handed to the finance system (e-invoicing stays outside the hub)",
+            "empty": "No invoices.",
+            "col": {
+              "number": "Nr.",
+              "period": "CNAIR period",
+              "amount": "Amount",
+              "dueDate": "Due date",
+              "status": "Status"
+            },
+            "status": {
+              "ISSUED": "Issued",
+              "PAID": "Paid",
+              "OVERDUE": "Overdue"
+            }
+          },
+          "history": {
+            "title": "Commercial history (log)",
+            "empty": "No actions yet.",
+            "kind": {
+              "TERMS_EDITED": "Terms edited",
+              "REACTIVATED": "Reactivated after payment",
+              "LIMIT_CHANGE": "Limit change requested",
+              "BLOCK_COMMERCIAL": "Commercial block requested"
+            },
+            "request": {
+              "PENDING": "awaiting approval",
+              "APPROVED": "approved",
+              "REJECTED": "rejected",
+              "WITHDRAWN": "withdrawn",
+              "EXPIRED": "expired"
+            }
+          },
+          "noTerms": "This MDP has no commercial terms yet: they are set at the contract step of onboarding."
+        },
+        "contracts": {
+          "title": "Contracts & annexes",
+          "subtitle": "commercial contract, GDPR, terms & conditions and other annexes for {{name}} — CargoTrack generates and sends; the MDP uploads the signed copy in their own portal",
+          "loadError": "The contracts could not be loaded.",
+          "empty": "No contracts yet.",
+          "category": {
+            "COMMERCIAL": "Commercial contract",
+            "GDPR": "GDPR / Data Processing Agreement",
+            "TERMS": "Terms & Conditions",
+            "OTHER": "Other annex"
+          },
+          "status": {
+            "GENERATED": "Generated",
+            "SENT": "Sent",
+            "SIGNED": "Signed"
+          },
+          "col": {
+            "category": "Category",
+            "document": "Document",
+            "status": "Status",
+            "generated": "Generated",
+            "sent": "Sent",
+            "signed": "Signed",
+            "actions": "Actions"
+          },
+          "upload": "Upload document",
+          "generate": "Generate from template",
+          "notYet": "Coming in a next step",
+          "uploadForm": {
+            "title": "Upload document",
+            "subtitle": "for a document you already have signed — filed directly, no send step",
+            "file": "File",
+            "submit": "Upload",
+            "done": "“{{name}}” has been uploaded.",
+            "errors": {
+              "notPdf": "Only PDF files are accepted.",
+              "tooLarge": "The file is too large."
+            }
+          },
+          "generateForm": {
+            "title": "Generate from template",
+            "choose": "— choose —",
+            "merged": "Merged from the MDP's record:",
+            "field": {
+              "partner": "MDP",
+              "contractRef": "Contract reference",
+              "creditLimit": "Credit limit",
+              "warningLimit": "Warning limit",
+              "markup": "Markup",
+              "paymentTerm": "Payment term",
+              "notice": "Notice period"
+            },
+            "missingValue": "missing",
+            "submit": "Generate",
+            "done": "“{{name}}” has been generated.",
+            "errors": {
+              "missing": "Some values are missing from the MDP's record: complete them before generating."
+            },
+            "noTemplate": "no template"
+          },
+          "download": "Download",
+          "errors": {
+            "fileMissing": "The document's file is missing from storage."
+          }
+        },
+        "settings": {
+          "title": "MDP settings",
+          "save": "Save",
+          "saved": "Saved"
+        },
+        "rateLimits": {
+          "sub": "Above them the position API answers 429; empty = the default",
+          "refusedToday": "{{n}} refused today (429)",
+          "positions": "Positions per second",
+          "requests": "Packages per second",
+          "default": "default",
+          "invalid": "A limit is a whole number of at least 1 (or empty)."
+        },
+        "obuPrefix": {
+          "title": "OBU prefix",
+          "sub": "First 4 digits of the MDP's vehicles' OBU numbers; unique across MDPs",
+          "mdpId": "MDP id",
+          "mdpIdHint": "In CTS: the config variable tollro_hub_sales_partner_id",
+          "copy": "Copy",
+          "copied": "Copied",
+          "none": "not set – the MDP cannot register vehicles",
+          "invalid": "The prefix has exactly 4 digits.",
+          "taken": "Another MDP already has this prefix."
+        },
+        "push": {
+          "sub": "The hub POSTs every vehicle status change to this url, signed with the secret (HMAC-SHA256)",
+          "url": "Push url",
+          "secret": "Secret",
+          "secretSet": "set",
+          "secretUnset": "not set",
+          "secretKept": "leave empty to keep the current one",
+          "secretNew": "at least 16 characters",
+          "secretHint": "In CTS: the config variable tollro_hub_push_secret, with the same value",
+          "none": "not set – nothing is pushed",
+          "invalid": "An http(s) url and a secret of at least 16 characters are needed."
+        },
+        "pushes": {
+          "title": "Pushes sent to the MDP",
+          "sub": "Every vehicle status change the hub pushed to the MDP's push url: what was sent and what the MDP answered",
+          "from": "From",
+          "to": "To",
+          "total": "{{n}} pushes",
+          "empty": "No push on these days.",
+          "when": "Stored at",
+          "vehicle": "Vehicle (OBU)",
+          "status": "Status pushed",
+          "answer": "Answer",
+          "attempts": "Attempts",
+          "gaveUp": "no answer, dropped",
+          "pending": "waiting",
+          "url": "Url",
+          "error": "Error",
+          "payload": "Payload sent",
+          "response": "MDP answer",
+          "more": "Load more"
+        },
+        "showRemoved": "Show deleted",
+        "removed": "Deleted",
+        "delete": {
+          "button": "Delete MDP",
+          "remove": "Remove",
+          "pending": "Deletion pending",
+          "title": "Delete {{name}}?",
+          "text": "A second person must approve the deletion in Control. Only possible when every vehicle and every user of the MDP is deleted, except its MDP admins, who are deleted with the MDP.",
+          "conflict": "The MDP cannot be deleted: it is the internal one, it still has vehicles that are not deleted or users other than its MDP admins, or a request already waits.",
+          "sent": "Deletion requested: a second person must approve it in Control.",
+          "usersLeft": "{{name}} still has {{n}} user(s) besides its MDP admins: delete them first in Users."
+        }
+      },
+      "tickets": {
+        "status": {
+          "NEW": "New",
+          "IN_PROGRESS": "In progress",
+          "AWAITING_MDP": "Awaiting MDP reply",
+          "RESOLVED": "Resolved",
+          "CLOSED": "Closed"
+        },
+        "priority": {
+          "URGENT": "Urgent",
+          "HIGH": "High",
+          "NORMAL": "Normal"
+        },
+        "category": {
+          "FINE": "Fine",
+          "VEHICLE_REGISTRATION": "Vehicle / TollRo registration",
+          "TOLLING_AMOUNT": "Tolling / amount",
+          "INVOICE_FINANCE": "Invoice / finance",
+          "TECHNICAL_API": "Technical / API integration",
+          "ACCOUNT_ACCESS": "Account / access",
+          "OTHER": "Other"
+        },
+        "source": {
+          "MDP": "Opened by MDP",
+          "AUTOMATIC": "Created automatically"
+        },
+        "tab": {
+          "open": "Open",
+          "awaiting": "Awaiting MDP",
+          "done": "Resolved / closed",
+          "all": "All"
+        },
+        "kpi": {
+          "open": "Open",
+          "new": "New, not taken",
+          "overdue": "SLA breached",
+          "awaiting": "Awaiting MDP",
+          "overdueHint": "click: breached only"
+        },
+        "col": {
+          "ticket": "Ticket",
+          "category": "Category",
+          "priority": "Priority",
+          "status": "Status",
+          "owner": "Owner",
+          "sla": "First-reply SLA",
+          "messages": "Messages",
+          "updated": "Updated"
+        },
+        "sla": {
+          "ON_TIME": "On time",
+          "LATE_REPLY": "Late reply",
+          "OVERDUE": "Overdue",
+          "RUNNING": "Running",
+          "NONE": "—"
+        },
+        "side": {
+          "MDP": "MDP",
+          "CARGOTRACK": "CargoTrack",
+          "SYSTEM": "System"
+        },
+        "tabsLabel": "Filter tickets",
+        "take": "Take",
+        "taken": "Ticket {{number}} taken",
+        "takeConflict": "Ticket {{number}} was already taken or is closed",
+        "takeError": "Ticket {{number}} could not be taken",
+        "slaDue": "First reply due: {{date}}",
+        "lastFrom": "last: {{side}}",
+        "empty": "No tickets.",
+        "loadError": "The tickets could not be loaded.",
+        "dialog": {
+          "close": "Close",
+          "opened": "Opened {{date}}",
+          "mdp": "MDP {{id}}",
+          "owner": "Owner: {{name}}",
+          "noOwner": "No owner",
+          "slaTarget": "First reply target: {{hours}} h",
+          "details": "Details",
+          "replyLabel": "Reply",
+          "attach": "Attach file",
+          "removeFile": "Remove file",
+          "send": "Send",
+          "sendAwait": "Send and await MDP",
+          "resolve": "Resolved",
+          "closePermanently": "Close permanently",
+          "reopen": "Reopen",
+          "resolvedNote": "The ticket is resolved. You can close it permanently or reopen it.",
+          "closedNote": "The ticket is closed. You can reopen it.",
+          "loadError": "The ticket could not be loaded.",
+          "sent": "Reply sent",
+          "taken": "Ticket {{number}} taken",
+          "updated": "Ticket {{number}} updated",
+          "fine": {
+            "title": "Reported fine",
+            "toVerify": "to be verified by CargoTrack",
+            "occurredAt": "Date and time",
+            "location": "Road / location",
+            "amount": "Amount",
+            "notice": "Fine notice number",
+            "create": "Create fine from ticket",
+            "unavailable": "The Fines module is not available yet"
+          },
+          "errors": {
+            "conflict": "The ticket changed in the meantime (taken by someone else, resolved or closed). It was reloaded.",
+            "blank": "Write a reply.",
+            "fileEmpty": "The file is empty.",
+            "fileTooLarge": "The file is too large.",
+            "fileType": "This file type is not accepted.",
+            "generic": "The action failed. Try again."
+          },
+          "replyPlaceholder": "Write a reply…",
+          "slaLine": "first-reply SLA: {{sla}} (target {{hours}} h)",
+          "closeWindow": "Close window"
+        },
+        "list": {
+          "title": "Received tickets",
+          "subtitle": "Tickets opened by MDPs; click a row to open the conversation"
+        },
+        "count": "{{n}} tickets",
+        "countOne": "{{n}} ticket"
+      },
+      "finance": {
+        "estimateTip": "Estimate: calculated by the hub from the positions sent and the official rates. Final values come from the CNAIR statement.",
+        "tabs": {
+          "periods": "Periods",
+          "reconciliation": "Reconciliation",
+          "commercial": "Commercial MDP",
+          "invoices": "Invoices"
+        },
+        "kpi": {
+          "currentPeriod": "Current period",
+          "currentPeriodHint": "reconciliation —",
+          "invoicedByCnair": "Invoiced by CNAIR",
+          "inDispute": "In dispute",
+          "omitted": "TollRo omitted",
+          "allPeriods": "all periods",
+          "cnairCost": "1 · CNAIR cost (MDP share)",
+          "allocated": "2 · Allocated to MDP",
+          "allocatedHint": "differences under review are not allocated",
+          "toInvoice": "3 · To invoice to MDP",
+          "toInvoiceHint": "allocated cost + markup",
+          "currentPeriodReconciled": "reconciliation {{pct}}%"
+        },
+        "periods": {
+          "title": "Settlement periods with CNAIR",
+          "subtitle": "The hub holds no wallet and invoices no clients; it only reconciles.",
+          "empty": "No settlement periods yet."
+        },
+        "reconciliation": {
+          "title": "Three-level reconciliation (MDP with a commercial relationship)",
+          "subtitle": "the CNAIR → CargoTrack commission is separate from the markup and is not shown to MDP",
+          "empty": "Nothing to reconcile yet.",
+          "differences": "Vehicles with differences (not allocated until clarified):",
+          "noDifferences": "No vehicles with differences."
+        },
+        "pab": {
+          "title": "PAB by MDP (commercial)",
+          "subtitle": "estimated (km × 0.62 RON/km, I-1) vs. confirmed by CNAIR · excludes the internal MDP (CargoTrack direct clients)",
+          "empty": "No MDP with a commercial relationship yet."
+        },
+        "limits": {
+          "title": "MDP credit limits",
+          "subtitle": "exposure = invoiced unpaid + confirmed by CNAIR not invoiced + estimated not confirmed; limit changes need four-eyes approval (Finance or Super Admin proposes, the Approver approves)",
+          "empty": "No MDP yet."
+        },
+        "invoices": {
+          "title": "CargoTrack → MDP invoices",
+          "subtitle": "“To invoice (calculated)” is the hub's figure for the last closed period (CNAIR cost + markup); the hub hands data to the finance system and does not issue e-invoices",
+          "empty": "No invoices."
+        },
+        "col": {
+          "period": "Period",
+          "status": "Status",
+          "invoiced": "Invoiced",
+          "reconciled": "Reconciled",
+          "dispute": "Dispute",
+          "due": "Due date",
+          "paid": "Paid",
+          "mdp": "MDP",
+          "allocated": "Allocated (CNAIR cost)",
+          "markup": "Markup",
+          "toInvoice": "To invoice",
+          "vehicle": "Vehicle",
+          "client": "Client",
+          "amount": "Amount",
+          "cause": "Likely cause",
+          "vehicles": "Vehicles",
+          "estimatedCurrent": "Estimated, current period",
+          "estimatedClosed": "Estimated, last closed period",
+          "confirmed": "Confirmed by CNAIR",
+          "difference": "Difference",
+          "commercialStatus": "Commercial status",
+          "exposure": "Exposure",
+          "utilization": "Utilization",
+          "limits": "Warning / credit limit",
+          "markupInternal": "Markup (internal)",
+          "paymentTerm": "Payment term",
+          "number": "No.",
+          "calculated": "To invoice (calculated)"
+        },
+        "periodStatus": {
+          "OPEN": "OPEN",
+          "RECONCILING": "RECONCILING",
+          "CLOSED": "CLOSED"
+        }
+      },
+      "now": {
+        "empty": "Nothing in this category.",
+        "loadError": "The start page could not be loaded.",
+        "health": "MDPs",
+        "noMdp": "No MDPs yet.",
+        "cta": {
+          "control": "Control",
+          "decide": "Decide",
+          "vehicle": "View vehicle",
+          "tickets": "MDP tickets",
+          "onboarding": "MDP onboarding",
+          "commercial": "Commercial",
+          "fines": "Fines & claims",
+          "access": "Access & tunnels",
+          "audit": "Audit log",
+          "vehicles": "Vehicles",
+          "platform": "Platform"
+        },
+        "inbox": {
+          "transmission": {
+            "title": "{{mdp}}: transmission {{state}}",
+            "why": "declarations are held back or dropped"
+          },
+          "approval": {
+            "title": "Four-eyes approval: {{label}}",
+            "why": "{{mdp}} · waiting for your decision",
+            "waiting": "waiting for your decision",
+            "mine": "initiated by you; waiting for a second person"
+          },
+          "duplicate": {
+            "title": "OBU ID collision {{obu}}",
+            "why": "{{plate}} ({{mdp}}): data in quarantine until clarified"
+          },
+          "ticket": {
+            "title": "Ticket TK-{{number}} · {{mdp}}",
+            "overdue": "Ticket TK-{{number}} · {{mdp}}: SLA breached",
+            "why": "{{label}}"
+          },
+          "onboarding": {
+            "title": "New MDP request: {{name}}",
+            "why": "current step:"
+          },
+          "commercial": {
+            "WARNING_LIMIT": {
+              "title": "{{mdp}}: warning limit reached ({{pct}}%)",
+              "why": "MDP and Finance notified"
+            },
+            "NOTICE_PERIOD": {
+              "title": "{{mdp}}: credit limit exceeded, notice period running",
+              "why": "after the notice period, vehicles may be removed from the TollRo registry"
+            },
+            "COMMERCIALLY_BLOCKED": {
+              "title": "{{mdp}}: commercially blocked",
+              "why": "vehicles are suspended; reactivation follows payment"
+            }
+          },
+          "request": {
+            "title": "MDP request · {{mdp}}",
+            "why": "{{label}}"
+          },
+          "fine": {
+            "title": "New fine {{plate}} (no claim yet)",
+            "why": "{{mdp}}: open a claim if it is contestable"
+          },
+          "claim": {
+            "title": "Claim {{label}}",
+            "passed": "{{mdp}}: contest deadline passed",
+            "soon": "{{mdp}}: contest deadline within 2 days"
+          },
+          "apiKey": {
+            "expired": "API key {{name}} expired",
+            "expiring": "API key {{name}} expires within 30 days",
+            "why": "{{mdp}}: switch its systems to a new key"
+          },
+          "technicalKey": {
+            "expired": "Technical account key {{name}} expired",
+            "expiring": "Technical account key {{name}} expires within 30 days",
+            "why": "{{mdp}}: switch its system to a new key"
+          },
+          "registration": {
+            "title": "New vehicle registration request: {{plate}} · {{mdp}}",
+            "NEW": "request received; being sent for processing",
+            "IN_PROGRESS": "being registered with TollRo"
+          },
+          "blocked": {
+            "title": "{{mdp}}: {{n}} refused ingestion attempts (24 h)",
+            "why": "IP not allowed or invalid certificate: see Access & tunnels"
+          },
+          "certificate": {
+            "partner": "{{mdp}}: ingestion certificate expires within 30 days",
+            "signing": "CargoTrack's CNAIR partner certificate expires within 30 days",
+            "why": "Renew it at least 30 days before it expires"
+          },
+          "auditChain": {
+            "title": "Audit log hash chain is broken (entry {{seq}})",
+            "why": "The log may have been altered: investigate"
+          },
+          "master": {
+            "title": "Whole transmission to CNAIR is stopped",
+            "why": "Declarations are held back until a second person approves the resumption"
+          },
+          "suspended": {
+            "title": "OBU suspended: {{plate}} ({{mdp}})",
+            "why": "OBU {{obu}}: its data is not sent"
+          },
+          "tollroConfig": {
+            "title": "Vehicle registrations are waiting: TollRo config variables are missing",
+            "why": "to set in the .env of tollro-core-process and tollro-setro-hub-api: {{missing}}"
+          },
+          "drLag": {
+            "title": "DR replication lag is {{s}} s",
+            "why": "Above 30 s: a failover would lose data"
+          }
+        },
+        "domain": {
+          "flow": "Data flow",
+          "registry": "Registry and vehicles",
+          "commercial": "Commercial and finance",
+          "claims": "Claims and fines",
+          "mdp": "MDP: tickets and onboarding",
+          "security": "Security and platform",
+          "approvals": "Four-eyes approvals"
+        },
+        "owner": {
+          "label": "Owner: {{who}}",
+          "flow": "NOC",
+          "registry": "Registry",
+          "commercial": "Finance",
+          "claims": "Registry · Finance",
+          "mdp": "NOC · Super Admin",
+          "security": "Security",
+          "approvals": "Approver"
+        },
+        "tab": {
+          "BAD": "Act now",
+          "WARN": "Today",
+          "INFO": "FYI",
+          "ALL": "All"
+        },
+        "tabHint": {
+          "BAD": "blocking the flow, money or a deadline",
+          "WARN": "to resolve today",
+          "INFO": "no urgent action",
+          "ALL": "all items, by urgency"
+        },
+        "headline": {
+          "blocking": "{{n}} items are blocking something now",
+          "today": "Nothing urgent. {{n}} to resolve today",
+          "clear": "All clear",
+          "blockingOne": "1 item is blocking something now"
+        },
+        "viewingAll": "Viewing as {{role}}: all {{n}} items.",
+        "viewingSome": "Viewing as {{role}}: {{n}} of {{total}} items.",
+        "hiddenByRole": "Hidden by the role filter:",
+        "forMyRole": "For my role",
+        "everything": "Everything",
+        "filter": "Filter:",
+        "showHealthy": "Show {{n}} healthy MDP(s)"
+      },
+      "control": {
+        "approvals": {
+          "title": "Four-eyes approvals",
+          "pending": " ({{n}} pending)",
+          "subtitle": "requests waiting for a second person",
+          "loadError": "The approvals could not be loaded.",
+          "empty": "No approval requests.",
+          "col": {
+            "id": "ID",
+            "what": "What",
+            "initiator": "Initiator",
+            "when": "When",
+            "status": "Status",
+            "approver": "Approver",
+            "decision": "Decision"
+          },
+          "status": {
+            "PENDING": "Pending",
+            "APPROVED": "Approved",
+            "REJECTED": "Rejected",
+            "WITHDRAWN": "Withdrawn",
+            "EXPIRED": "Expired"
+          },
+          "what": {
+            "LIMIT_CHANGE": "Credit limit · {{subject}}: {{from}} → {{to}} RON",
+            "BLOCK_COMMERCIAL": "Commercial block · {{subject}}",
+            "ONBOARDING_TERMS": "Onboarding terms · {{subject}}: credit limit {{to}} RON",
+            "ONBOARDING_APPROVAL": "Onboarding approval · {{subject}}",
+            "MDP_REQUEST": "MDP request · {{subject}} {{ip}}",
+            "ALLOWLIST": "Allowlist {{action}} · {{subject}} {{ip}}",
+            "RESUME_MASTER": "Resume all transmission",
+            "RESUME_FPD": "Resume {{subject}}",
+            "RELEASE_QUARANTINE": "Release quarantine · {{subject}}",
+            "DEREGISTER_VEHICLE": "Delete vehicle {{plate}} · {{subject}}",
+            "DR_FAILOVER": "DR failover to {{to}}",
+            "PROMOTE": "Promote {{version}} to production",
+            "ROLLBACK": "Roll back to {{version}}",
+            "ONBOARDING_SKIP": "Onboarding step skip · {{subject}}",
+            "VALIDATION_RULES": "Change of validation rules {{rules}}",
+            "PARTNER_CERTIFICATE_REVOKE": "Revoke certificate {{serial}} of {{subject}}",
+            "DELETE_MDP": "MDP deletion · {{subject}}"
+          },
+          "approve": "Approve",
+          "reject": "Reject",
+          "ownRequest": "You can't approve your own request",
+          "approveTitle": "Approve: {{what}}",
+          "rejectTitle": "Reject: {{what}}",
+          "approveText": "What it changes is applied at once; the reason is recorded in the log.",
+          "rejectText": "Nothing changes; the reason is recorded in the log.",
+          "conflict": "The request was decided meanwhile, or what it changes moved on: reload the page.",
+          "withdraw": "Withdraw"
+        },
+        "kill": {
+          "title": "Kill switch",
+          "subtitle": "Stop the transmission to CNAIR, all at once or per MDP. Resuming needs a second person.",
+          "loadError": "Could not load the kill switch state.",
+          "partners": "MDPs",
+          "col": {
+            "partner": "MDP",
+            "state": "State",
+            "action": "Stop"
+          },
+          "master": {
+            "title": "Master switch",
+            "running": "The transmission to CNAIR is running.",
+            "stopped": "Stopped",
+            "stop": "Stop all",
+            "resume": "Request master resume (four-eyes)",
+            "stopTitle": "Stop all transmission",
+            "stopText": "Every declaration to CNAIR is held back until a second person approves the resumption.",
+            "resumeTitle": "Request master resume",
+            "heading": "Master switch: all traffic to CNAIR",
+            "transmitting": "Transmitting",
+            "stoppedTitle": "STOPPED",
+            "runningText": "An authorised person can stop immediately; it takes effect within seconds. Resuming needs two people. Mandatory review within 4 h.",
+            "resumeWaiting": "A resume request is waiting for a second person in Four-eyes approvals.",
+            "held": "{{n}} declarations held today; sent in order once resumed."
+          },
+          "partner": {
+            "stopTitle": "{{mode}}: {{name}}",
+            "resumeTitle": "Request resume: {{name}}",
+            "resume": "Request resume",
+            "text": {
+              "HOLD": "Its data is refused at ingestion and its queued declarations are dropped (for now, like Drop).",
+              "DROP": "Its data is thrown away. This cannot be undone.",
+              "QUARANTINE": "Its data is refused at ingestion (security) and its queued declarations are dropped."
+            },
+            "running": "transmitting normally",
+            "validateOnly": "validate only (onboarding)",
+            "stopped": {
+              "HOLD": "on hold: data refused, nothing sent to CNAIR",
+              "DROP": "dropped: data thrown away",
+              "QUARANTINE": "security quarantine: data refused"
+            },
+            "why": {
+              "running": "Already running",
+              "role": "Your role cannot request a resume",
+              "pending": "A resume request is already waiting for approval"
+            },
+            "suspended": "suspended (stage): data refused",
+            "dropped": "{{n}} queued declarations dropped today"
+          },
+          "mode": {
+            "HOLD": "Hold",
+            "DROP": "Drop",
+            "QUARANTINE": "Quarantine",
+            "RUNNING": "Running"
+          },
+          "typeToConfirm": "Type {{word}} to confirm",
+          "resumeText": "A second person must approve the resumption; it is not applied before.",
+          "resumePending": "Resume pending",
+          "errors": {
+            "conflict": "Not possible any more: a stop only escalates, or a request is waiting.",
+            "forbidden": "Only Security may quarantine or release a quarantine."
+          },
+          "partnersHeading": "Per MDP: an MDP cannot lift a stop imposed by CargoTrack",
+          "segment": {
+            "current": "Current state",
+            "useResume": "Use “Request resume”",
+            "notAvailable": "Not available for your role or in this state",
+            "switch": "Switch to this state"
+          }
+        },
+        "vehicle": {
+          "title": "Vehicle / OBU",
+          "subtitle": "DELETE and REVOKE are never automatic: only proposed and approved by two people",
+          "search": "Search plate, obuNo or client",
+          "select": "Vehicle",
+          "matches": "{{n}} matches",
+          "matchesOne": "{{n}} match",
+          "none": "No vehicle found.",
+          "registry": "Registry (CargoTrack only):",
+          "obu": "OBU {{status}}",
+          "noPermission": "Registry Officer only",
+          "deregistered": "The vehicle is deregistered",
+          "deregisteredNote": "Deregistered — register it again as a new vehicle to resume use.",
+          "current": "Current state",
+          "notNow": "Not available in this state",
+          "deleteNeeds": "Deregister first (the OBU must be INACTIVE), or wait a day if the registration did not reach TollRo",
+          "sent": "Change sent. It shows in a moment.",
+          "conflict": "Not possible any more: the vehicle changed or a request is waiting.",
+          "ACTIVE": {
+            "action": "Activate",
+            "title": "Activate {{plate}}",
+            "text": "Resumes tolling for this vehicle."
+          },
+          "SUSPENDED": {
+            "action": "Suspend",
+            "title": "Suspend {{plate}}",
+            "text": "Temporarily stops tolling for this vehicle; its declarations get a rejection code until it is reactivated."
+          },
+          "INACTIVE": {
+            "action": "Deregister",
+            "title": "Deregister {{plate}}",
+            "text": "Stops tolling for this vehicle and prepares it for deletion (required before Delete)."
+          },
+          "delete": {
+            "action": "Delete",
+            "title": "Delete {{plate}}",
+            "text": "A soft delete, approved by a second person: the vehicle keeps its history and stays visible, greyed out. Its plate, VIN and obuNo become free for a new registration.",
+            "sent": "Deletion proposed: waiting for a second person in Four-eyes approvals."
+          }
+        }
+      },
+      "systemVariables": {
+        "title": "System variables",
+        "empty": "No variables.",
+        "loadError": "The variables could not be loaded.",
+        "save": "Save",
+        "saved": "“{{name}}” saved. It updates in a moment.",
+        "showRemoved": "Show removed",
+        "removedLabel": "removed",
+        "remove": {
+          "action": "Remove",
+          "title": "Remove “{{name}}”?",
+          "text": "The variable is removed (soft delete, kept in the audit log): the services read it as missing and its name can be added again. Removed variables stay visible with “Show removed”.",
+          "done": "“{{name}}” removed."
+        },
+        "col": {
+          "variable": "Variable",
+          "value": "Value",
+          "description": "Description"
+        },
+        "add": {
+          "action": "Add variable",
+          "title": "Add a variable",
+          "save": "Add"
+        },
+        "errors": {
+          "exists": "A variable with this name already exists.",
+          "invalid": "Some values are not valid.",
+          "readonly": "This variable is read-only.",
+          "server": "The request could not be sent. Try again."
+        }
+      },
+      "audit": {
+        "log": {
+          "title": "Full operator log",
+          "subtitle": "Every action, refusals included, hash-chained"
+        },
+        "chain": {
+          "intact": "hash chain intact",
+          "broken": "CHAIN BROKEN",
+          "verify": "Verify chain now",
+          "verifiedIntact": "Verified {{n}} entries: chain intact",
+          "verifiedBroken": "Verified {{n}} entries: chain broken at entry #{{seq}}",
+          "lastCheck": "last check"
+        },
+        "filter": {
+          "user": "Operator",
+          "action": "Action",
+          "mdp": "MDP",
+          "from": "From",
+          "all": "All",
+          "clear": "Clear filters"
+        },
+        "col": {
+          "when": "When",
+          "user": "Operator",
+          "action": "Action",
+          "object": "Object",
+          "detail": "Detail",
+          "hash": "Hash"
+        },
+        "count": "{{n}} entries",
+        "empty": "No actions yet.",
+        "noMatch": "No entries match the filters.",
+        "loadError": "The log could not be loaded.",
+        "system": "System",
+        "operation": {
+          "CREATED": "Created",
+          "UPDATED": "Updated",
+          "DELETED": "Deleted",
+          "EXPORTED": "Exported",
+          "REFUSED": "Refused"
+        },
+        "entity": {
+          "sales_partners": "MDP",
+          "sales_partner_commercial": "Commercial terms",
+          "sales_partner_contracts": "MDP contract",
+          "sales_partner_requests": "MDP request",
+          "sales_partner_clients": "Client",
+          "sales_partner_vehicles": "Vehicle",
+          "sales_partner_vehicle_documents": "Vehicle document",
+          "sales_partner_tickets": "Ticket",
+          "sales_partner_fines": "Fine",
+          "sales_partner_claims": "Claim",
+          "onboarding_candidates": "Onboarding request",
+          "approvals": "Four-eyes approval",
+          "users": "User",
+          "evidence_packages": "Evidence package",
+          "refused_actions": "Refused action"
+        },
+        "ai": {
+          "title": "✦ AI log analysis",
+          "subtitle": "assistive: flags patterns; humans decide",
+          "summary": "{{actions}} actions by {{operators}} operators in the last 30 days.",
+          "toReview": "{{n}} patterns to review.",
+          "nothing": "No abnormal patterns.",
+          "noActions": "No actions yet.",
+          "loadError": "The analysis could not be loaded.",
+          "score": "score {{score}}",
+          "severity": {
+            "HIGH": "High",
+            "INFO": "Info"
+          },
+          "rule": {
+            "KILL_SWITCH": "{{n}} kill switch stops in the current window: check they are justified",
+            "EXPORTS": "{{n}} data exports: possible exfiltration; compare with the usual pattern",
+            "REFUSED": "{{n}} refused actions (permissions / four-eyes): an attempt to bypass?",
+            "OUT_OF_HOURS": "{{n}} out-of-hours actions (00–06 RO time)"
+          }
+        }
+      },
+      "evidence": {
+        "build": {
+          "title": "Build evidence package",
+          "subtitle": "For court: one vehicle's data over at most a week, with hashes and a Merkle root",
+          "from": "From",
+          "to": "To",
+          "mdp": "MDP",
+          "allPartners": "All MDPs",
+          "vehicle": "Vehicle",
+          "vehicleHint": "Choose a vehicle (current or previous)",
+          "claim": "Linked claim (optional)",
+          "none": "None",
+          "reason": "Reason",
+          "contents": "Contents: A. raw packets · B. validation results and rule versions · C. signed declarations · D. AckAdu and 10xxx codes (for one MDP or vehicle) · E. switch states · F. log extract with hash chain · the vehicles and the claim.",
+          "submit": "Generate and seal",
+          "sealing": "Sealing…",
+          "forbidden": "You may not generate evidence packages",
+          "incomplete": "Fill in the period and a reason (at least 5 characters)",
+          "done": "Package {{id}} generated and sealed",
+          "error": "The package could not be generated.",
+          "tooLong": "The period is at most 7 days",
+          "invalid": "The package could not be generated: check the period (7 days at most), the vehicle and the claim.",
+          "positionsUnavailable": "The position service could not export the period now (archive); try again later.",
+          "previous": "previous",
+          "vehicleRequired": "Choose the vehicle"
+        },
+        "list": {
+          "title": "Packages issued",
+          "subtitle": "The Merkle root seals the files; verifying recomputes the hashes"
+        },
+        "col": {
+          "id": "ID",
+          "scope": "Scope",
+          "root": "Merkle root",
+          "issued": "Issued",
+          "by": "By",
+          "actions": "Actions"
+        },
+        "download": "Download",
+        "verify": "Verify hash",
+        "verified": "hash verified ✓",
+        "mismatch": "hash mismatch ✗",
+        "empty": "No packages yet.",
+        "loadError": "The packages could not be loaded.",
+        "downloadError": "The package could not be downloaded.",
+        "verifyError": "The verification could not be done."
+      },
+      "sla": {
+        "period": {
+          "label": "Period",
+          "month": "{{month}} (to date)",
+          "previous_month": "{{month}}",
+          "90d": "Last 90 days"
+        },
+        "note": "Averages of the daily values; trend compared with the previous period. Green: met with margin · amber: close to the threshold · red: missed.",
+        "loadError": "The SLA could not be loaded.",
+        "empty": "No data for this period.",
+        "threshold": "threshold",
+        "vsLast": "vs previous period",
+        "noData": "no data source yet",
+        "noPrevious": "no previous data",
+        "penalties": "Total MDP penalties",
+        "estimate": "estimate for the period",
+        "aggregate": {
+          "title": "Aggregate SLA towards CNAIR",
+          "subtitle": "What CNAIR sees: a single hub. Thresholds come from the contract."
+        },
+        "perMdp": {
+          "title": "SLA per MDP",
+          "subtitle": "who is pulling the aggregate down"
+        },
+        "chart": {
+          "freshness": "p95 freshness by MDP",
+          "freshnessSub": "minutes · dashed line = threshold 5 min (lower is better)",
+          "quality": "Completeness and GNSS quality by MDP",
+          "qualitySub": "percent · dashed lines = thresholds 98% and 99.5% (higher is better)",
+          "freshnessSeries": "p95 freshness (min)",
+          "completenessSeries": "Completeness (%)",
+          "gnssSeries": "GNSS quality (%)"
+        },
+        "col": {
+          "mdp": "MDP",
+          "freshness": "p95 freshness (≤ 5 min)",
+          "completeness": "Completeness (≥ 98%)",
+          "gnss": "GNSS quality (≥ 99.5%)",
+          "penalty": "Penalty"
+        },
+        "kpi": {
+          "AVAILABILITY": "Interface availability",
+          "FRESHNESS": "p95 freshness",
+          "COMPLETENESS": "Completeness",
+          "ACKADU2": "AckAdu 2 rate",
+          "REJECTED": "Rejected by CNAIR (4)",
+          "OBU_EVENTS": "OBU event reporting",
+          "REGISTRY": "Registry propagated ≤ 24 h",
+          "INCIDENT_RESPONSE": "Critical incident response"
+        },
+        "penaltyTip": "Estimate of the bilateral penalty CargoTrack may charge the MDP"
+      },
+      "access": {
+        "tabs": {
+          "tunnels": "Tunnels & IPs",
+          "blocked": "Blocked attempts",
+          "signing": "Keys & signing",
+          "keys": "API keys"
+        },
+        "loadError": "Could not load the data.",
+        "tunnel": {
+          "title": "Secure ingestion",
+          "subtitle": "Tunnels and allowed IPs of each MDP; IP changes need a second person",
+          "cert": "Certificate expires",
+          "ips": "Allowed IPs",
+          "addIp": "+ IP (four-eyes)",
+          "remove": "Remove",
+          "noIps": "No allowed IP: the MDP can send nothing.",
+          "pending": "Removal pending",
+          "pendingAdd": "Waiting for approval: add {{cidr}}",
+          "empty": "No tunnels.",
+          "status": {
+            "UP": "Up",
+            "DEGRADED": "Degraded",
+            "DOWN": "Down",
+            "UNKNOWN": "Unknown"
+          },
+          "transport": {
+            "MTLS": "mTLS",
+            "VPN": "VPN",
+            "PRIVATE_LINK": "Private link"
+          },
+          "anyAddress": "Any address (*)"
+        },
+        "ip": {
+          "addTitle": "Add IP (four-eyes)",
+          "removeTitle": "Remove IP (four-eyes)",
+          "addText": "A second person must approve; then the IP is active at once and {{name}} is told.",
+          "removeText": "A second person must approve; then the IP is removed and {{name}} is told.",
+          "ip": "IPv4 address, CIDR (up to /24) or * (any address)",
+          "send": "Send for approval",
+          "sent": "Sent for approval.",
+          "errors": {
+            "alreadyAllowed": "That IP or a range containing it is already allowed.",
+            "invalid": "Only an IPv4 address, a CIDR of at most /24, or *.",
+            "notFound": "That IP is not in the list.",
+            "waiting": "A change of this IP is already waiting for approval."
+          },
+          "anyWarning": "* removes the IP restriction: the MDP may send from any address (the API key and client certificate are still checked).",
+          "anyRemove": "Without * and without other IPs, the MDP can send nothing."
+        },
+        "blocked": {
+          "title": "Blocked ingestion attempts",
+          "subtitle": "Last 7 days, grouped by IP, reason and hour",
+          "count": "{{n}} rows",
+          "csv": "Export CSV",
+          "empty": "No blocked attempts.",
+          "col": {
+            "hour": "Hour",
+            "ip": "IP",
+            "reason": "Reason",
+            "attempts": "Attempts",
+            "partner": "MDP"
+          },
+          "reason": {
+            "IP_NOT_ALLOWED": "IP not allowed",
+            "CERT_INVALID": "Invalid certificate",
+            "CERT_EXPIRED": "Certificate expired",
+            "CERT_REVOKED": "Certificate revoked",
+            "PARTNER_DROP": "Partner dropped",
+            "PARTNER_QUARANTINE": "Partner in quarantine",
+            "INVALID_API_KEY": "Invalid API key",
+            "CERT_MISSING": "No client certificate",
+            "PARTNER_HOLD": "Partner on hold",
+            "PARTNER_SUSPENDED": "Partner suspended"
+          }
+        },
+        "signing": {
+          "title": "Keys and signing",
+          "subtitle": "Read only: HSM, CargoTrack's CNAIR certificate, key rotation",
+          "hsm": "HSM",
+          "subject": "Certificate subject",
+          "serial": "Serial",
+          "expires": "Expires",
+          "renewBy": "Renew by",
+          "rotation": "Partner key rotation",
+          "rotationText": "Keys are valid {{months}} months, with {{days}} days of overlap.",
+          "note": "The certificate is renewed outside the hub.",
+          "hsmNotUsed": "Not used (key file, not required by CNAIR)"
+        },
+        "keys": {
+          "title": "MDP API keys",
+          "subtitle": "The partners' own systems send data with these; CargoTrack may revoke",
+          "showRevoked": "Show revoked ({{n}})",
+          "hideRevoked": "Hide revoked",
+          "empty": "No API keys.",
+          "loadError": "The API keys could not be loaded.",
+          "col": {
+            "id": "ID",
+            "mdp": "MDP",
+            "name": "Name",
+            "key": "Key",
+            "scopes": "Scopes",
+            "created": "Created",
+            "lastUsed": "Last used",
+            "expires": "Expires",
+            "status": "Status",
+            "actions": "Actions"
+          },
+          "status": {
+            "active": "Active",
+            "idle": "Idle",
+            "expired": "Expired",
+            "revoked": "Revoked"
+          },
+          "revoke": {
+            "action": "Revoke",
+            "title": "Revoke API key",
+            "question": "Revoke the key {{key}}? The partner's systems stop being accepted at once and the partner is told.",
+            "conflict": "The key was revoked already."
+          },
+          "create": {
+            "action": "Add API key",
+            "title": "New API key for an MDP",
+            "mdp": "MDP",
+            "name": "Name",
+            "nameHint": "What the key is for, e.g. Positions – CTS (unique among the MDP's active keys)",
+            "submit": "Create",
+            "once": "The key of {{mdp}}, shown only now: copy it, it cannot be read again.",
+            "copy": "Copy",
+            "copied": "Copied",
+            "done": "Done",
+            "errors": {
+              "notFound": "The MDP is not active.",
+              "limit": "The name is taken, or the MDP already has 5 active keys: revoke one first.",
+              "create": "The key could not be created, try again."
+            }
+          },
+          "show": {
+            "action": "Show",
+            "title": "API key {{key}}",
+            "audited": "The key in clear: it is written in the audit log that you saw it. Hand it only to the MDP it belongs to.",
+            "notKept": "This key was created before the keys were kept: it cannot be shown. Revoke it and create another.",
+            "error": "The key could not be read, try again."
+          }
+        },
+        "certs": {
+          "open": "Certificates",
+          "title": "Client certificates · {{name}}",
+          "hint": "The position API accepts a package only with a valid certificate of the MDP; a revoked one is refused within 30 s.",
+          "state": {
+            "valid": "Valid",
+            "expired": "Expired",
+            "revoked": "Revoked"
+          },
+          "revocationPending": "Revocation pending",
+          "revoke": "Revoke (four-eyes)",
+          "revokeSend": "Send for approval",
+          "revokedAt": "Revoked",
+          "none": "No certificate: the MDP cannot send positions.",
+          "issueTitle": "Issue from the MDP's CSR",
+          "csr": "Certificate signing request (PEM)",
+          "validDays": "Valid days (optional)",
+          "issue": "Issue certificate",
+          "waiting": "Waiting for the partner CA…",
+          "issued": "Certificate issued.",
+          "download": "Download certificate + CA chain",
+          "failed": "Not issued: {{error}}",
+          "stillWaiting": "Not issued yet: reopen the certificates later.",
+          "errors": {
+            "csr": "Not a PEM certificate signing request with a valid signature.",
+            "revoke": "Revoked already, or a revocation is waiting for approval."
+          }
+        }
+      },
+      "platform": {
+        "loadError": "The platform state could not be loaded.",
+        "sent": "Sent for approval: a second person decides in Control.",
+        "conflict": "Not possible any more: a request is waiting or the version changed.",
+        "healthy": "healthy",
+        "unhealthy": "not healthy",
+        "rpo": "RPO target {{n}} min",
+        "nextTest": "next {{date}}",
+        "current": "current",
+        "tiles": {
+          "active": "Active site",
+          "standby": "Standby",
+          "lag": "Replication lag",
+          "rto": "RTO target",
+          "test": "Last DR test"
+        },
+        "health": {
+          "title": "Component health",
+          "subtitle": "HSM, STRR, declaration queue, replication, backups",
+          "HSM": "HSM",
+          "STRR": "STRR connection",
+          "QUEUE": "Declaration queue",
+          "REPLICATION": "Database replication",
+          "BACKUPS": "Backups"
+        },
+        "danger": {
+          "title": "Danger zone",
+          "subtitle": "Failover needs a second person",
+          "text": "Failing over makes {{site}} the active site; estimated data loss {{loss}}. STRR and the HSM are checked and CNAIR is told outside the Hub."
+        },
+        "failoverPending": "Failover waiting for approval",
+        "failover": {
+          "action": "Initiate failover → {{site}}",
+          "title": "Fail over to {{site}}",
+          "text": "{{site}} becomes the active site; estimated data loss {{loss}}. A second person must approve."
+        },
+        "releases": {
+          "title": "Release history",
+          "subtitle": "PROD and STAGING versions with their regression tests",
+          "empty": "No releases.",
+          "col": {
+            "version": "Version",
+            "environment": "Environment",
+            "regression": "Regression tests",
+            "released": "Released",
+            "notes": "Notes",
+            "actions": "Actions"
+          }
+        },
+        "env": {
+          "PROD": "Production",
+          "STAGING": "Staging"
+        },
+        "regression": {
+          "PASSED": "Passed",
+          "FAILED": "Failed",
+          "PENDING": "Pending"
+        },
+        "promote": {
+          "action": "Promote to production",
+          "title": "Promote {{version}} to production",
+          "text": "Only the latest staging version with passed regression tests is promoted. A second person must approve."
+        },
+        "rollback": {
+          "action": "Roll back to this",
+          "title": "Roll back to {{version}}",
+          "text": "Production returns to this earlier version. A second person must approve."
+        }
+      },
+      "documentTemplates": {
+        "title": "Document templates",
+        "loadError": "Could not load the templates.",
+        "empty": "No templates yet.",
+        "add": "+ Add template",
+        "edit": "Edit",
+        "delete": "Delete",
+        "saved": "Template saved.",
+        "deleted": "Template deleted.",
+        "deleteTitle": "Delete template",
+        "deleteText": "Delete “{{name}}”? Documents of its category cannot be generated until it gets a template again.",
+        "col": {
+          "name": "Name",
+          "category": "Category",
+          "updated": "Updated",
+          "by": "By",
+          "actions": "Actions"
+        },
+        "categories": {
+          "open": "Categories",
+          "title": "Document categories",
+          "subtitle": "A category has at most one template; a category with a template or documents cannot be deleted.",
+          "newName": "New category name",
+          "add": "Add",
+          "withTemplate": "with template",
+          "withoutTemplate": "no template",
+          "documents": "{{n}} documents",
+          "hasTemplate": "It has a template: delete the template first.",
+          "hasDocuments": "MDP documents use this category.",
+          "deleteTitle": "Delete category",
+          "deleteText": "Delete the category “{{name}}”?",
+          "empty": "No categories yet.",
+          "errors": {
+            "duplicate": "A category with this name already exists.",
+            "invalid": "Enter a name.",
+            "inUse": "The category has a template or documents and cannot be deleted."
+          }
+        },
+        "form": {
+          "addTitle": "Add template",
+          "editTitle": "Edit template",
+          "name": "Name",
+          "category": "Category",
+          "chooseCategory": "— choose —",
+          "noFreeCategory": "Every category has a template: add a category first.",
+          "draft": "Draft",
+          "insertVariable": "Insert variable…",
+          "variablesTitle": "Available variables",
+          "variablesHint": "Write a variable in the draft as shown; generating the document replaces it with the MDP's data.",
+          "save": "Save",
+          "errors": {
+            "name": "Enter a name.",
+            "category": "Choose a category.",
+            "draft": "Write the draft.",
+            "taken": "This category already has a template.",
+            "invalid": "Check the name, the category and the draft."
+          },
+          "newCategory": "New category"
+        },
+        "variables": {
+          "SalesPartnerName": "MDP name",
+          "SalesPartnerTaxCode": "MDP tax code (CUI)",
+          "ContractRef": "Contract number",
+          "CreditLimit": "Credit limit",
+          "WarningLimit": "Warning limit",
+          "Markup": "CargoTrack markup",
+          "PaymentTermDays": "Payment term (days)",
+          "NoticeDays": "Notice period (days)",
+          "Date": "Generation date",
+          "DocumentTitle": "Name of the document category"
+        }
+      }
+    }
+  }
+}

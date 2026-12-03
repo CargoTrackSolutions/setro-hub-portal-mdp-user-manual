@@ -1,0 +1,91 @@
+= Utilizatori =
+
+**Utilizatori** arată persoanele din compania ta care se pot autentifica în portal, cu rolurile lor. Un **Admin MDP** invită aici utilizatori noi, le schimbă rolul, îi blochează sau îi elimină și îi ajută când își pierd parola sau aplicația de autentificare.
+
+{{toc depth="2"/}}
+
+== Pagina Utilizatori ==
+
+Deschide **Utilizatori** din meniu (grupul **Cont**).
+
+[[image:users-page.ro.png||alt="Utilizatori" width="900"]]
+
+**Caută după nume sau e-mail** filtrează lista; bifează **Arată eliminații** ca să vezi și utilizatorii eliminați. **CSV** descarcă lista.
+
+|=Coloană|=Semnificație
+|Nume|Numele și adresa de e-mail a utilizatorului.
+|Rol|Rolul utilizatorului. Ca să-l schimbi, alege alt rol din listă (vezi **Schimbarea rolului**).
+|Stare|**Activ**, **Invitat** (nu și-a setat încă parola), **Așteaptă aprobare**, **Blocat** sau **Eliminat**.
+|MFA|//aplicație// dacă utilizatorul și-a configurat aplicația de autentificare; //nesetat// dacă nu încă.
+|Ultima autentificare|Când s-a autentificat ultima dată; //niciodată// pentru un utilizator nou.
+|Acțiuni|Ce poți face cu utilizatorul; depinde de stare (vezi mai jos).
+
+Rândul tău este marcat //tu//: nu îți poți modifica propriul cont. Cere unui alt Admin MDP al companiei.
+
+Cardul **Roluri** de jos arată rolurile pe care le poți atribui:
+
+|=Rol|=Ce poate face
+|Admin MDP|Tot pentru MDP, inclusiv utilizatorii și cheile API.
+|Financiar MDP|Poziție financiară, facturi și exporturi, tichete financiare; citește clienții și vehiculele.
+|Utilizator MDP|Clienți, vehicule, taxe și tichete (fără financiar, fără setări).
+
+{{info}}
+Colegii din capturi sunt utilizatori de exemplu; în portal îi vezi pe ai tăi.
+{{/info}}
+
+== Invitarea unui utilizator ==
+
+1. Apasă **+ Invită utilizator**.
+1. Completează **Nume complet** și adresa de **E-mail**.
+1. Alege **Rolul**; descrierea rolului apare dedesubt.
+1. Apasă **Trimite invitația**.
+
+[[image:users-invite.ro.png||alt="Invită utilizator" width="600"]]
+
+//Invitație trimisă// confirmă. Utilizatorul apare cu starea **Invitat** și primește un e-mail pentru a-și seta parola; la prima autentificare își configurează și aplicația de autentificare (vezi capitolul **Autentificarea**).
+
+Dacă e-mailul nu a ajuns, apasă **Retrimite invitația** pe rândul utilizatorului.
+
+== Schimbarea rolului ==
+
+1. În coloana **Rol**, alege noul rol al utilizatorului.
+1. Portalul cere confirmarea și arată schimbarea (de exemplu //Utilizator MDP → Financiar MDP//).
+1. Scrie **Motivul** (obligatoriu, maximum 500 de caractere); se salvează în jurnalul de audit.
+1. Apasă **Confirmă**. //Rol schimbat// confirmă.
+
+[[image:users-role.ro.png||alt="Schimbă rolul" width="600"]]
+
+Apasă **Anulează** ca să păstrezi rolul vechi.
+
+{{warning}}
+Fiecare MDP trebuie să păstreze cel puțin **un Admin MDP activ**: portalul refuză orice modificare care l-ar lăsa fără niciunul. Nu poți acorda un rol cu drepturi pe care nu le ai tu.
+{{/warning}}
+
+== Acțiunile asupra unui utilizator ==
+
+Fiecare acțiune cere mai întâi confirmarea.
+
+|=Acțiune|=Apare când|=Ce face
+|Blochează|Activ|Utilizatorul nu se poate autentifica până la deblocare.
+|Deblochează|Blocat|Utilizatorul se poate autentifica din nou.
+|Resetează accesul|Activ|Utilizatorul este deconectat imediat, aplicația de autentificare îi este ștearsă și primește pe e-mail un link de resetare a parolei, valabil 60 de minute. La următoarea autentificare își alege o parolă nouă și configurează din nou aplicația.
+|Resetează autentificatorul|Activ, Blocat|Pentru telefon sau aplicație pierdute: utilizatorul este deconectat și configurează o aplicație nouă la următoarea autentificare.
+|Retrimite invitația|Invitat|E-mailul de invitație se trimite din nou.
+|Elimină|oricând|Utilizatorul pierde accesul imediat; contul rămâne în jurnal.
+
+[[image:users-reset-access.ro.png||alt="Resetează accesul" width="600"]]
+
+{{info}}
+**Resetează accesul** este soluția când un utilizator și-a uitat parola //și// a pierdut aplicația. Dacă s-a pierdut doar telefonul, ajunge **Resetează autentificatorul**.
+{{/info}}
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Numele este obligatoriu / E-mailul este obligatoriu / Este necesar un e-mail valid / Rolul este obligatoriu|Completează corect câmpul.
+|Există deja un utilizator cu acest e-mail|Persoana are deja cont; bifează **Arată eliminații** dacă nu îl vezi.
+|Nu poți acorda un rol cu drepturi pe care nu le ai tu.|Alege alt rol sau cere unui Admin MDP.
+|Nepermis: fiecare MDP trebuie să păstreze cel puțin un MDP Admin activ.|Fă mai întâi alt utilizator Admin MDP.
+|Nepermis: nu îți poți modifica propriul cont.|Cere unui alt Admin MDP al companiei.
+|Un link a fost trimis acum câteva momente; încearcă din nou peste 5 minute.|Așteaptă 5 minute înainte de a reseta din nou accesul.
+|Invitația nu a putut fi trimisă. Încearcă din nou. / Modificarea nu a putut fi salvată. Încearcă din nou.|Încearcă din nou; dacă persistă, deschide un tichet.

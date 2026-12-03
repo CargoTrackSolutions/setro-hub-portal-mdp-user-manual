@@ -1,0 +1,91 @@
+= Users =
+
+**Users** lists the people of your company who can sign in to the portal, with their roles. An **MDP Admin** invites new users here, changes their role, blocks or removes them, and helps them when they lose their password or authenticator app.
+
+{{toc depth="2"/}}
+
+== The Users page ==
+
+Open **Users** in the menu (**Account** group).
+
+[[image:users-page.en.png||alt="Users" width="900"]]
+
+**Search by name or e-mail** filters the list; tick **Show removed** to see the removed users too. **CSV** downloads the list.
+
+|=Column|=Meaning
+|Name|The user's name and e-mail address.
+|Role|The user's role. To change it, choose another role in the list (see **Changing a role**).
+|Status|**Active**, **Invited** (has not set a password yet), **Pending approval**, **Blocked** or **Removed**.
+|MFA|//app// if the user has set up an authenticator app; //not set// if not yet.
+|Last sign-in|When the user last signed in; //never// for a new user.
+|Actions|What you can do with the user; it depends on the status (see below).
+
+Your own row is marked //you//: you cannot change your own account. Ask another MDP Admin of your company.
+
+The **Roles** card at the bottom lists the roles you can give:
+
+|=Role|=What it may do
+|MDP Admin|Everything for the MDP, including its users and API keys.
+|MDP Finance|Financial position, invoices and exports, finance tickets; reads clients and vehicles.
+|MDP User|Clients, vehicles, tolls and tickets (no finance, no settings).
+
+{{info}}
+The colleagues in the screenshots are example users; in the portal you see your own.
+{{/info}}
+
+== Inviting a user ==
+
+1. Click **+ Invite user**.
+1. Enter the **Full name** and the **E-mail** address.
+1. Choose the **Role**; the description of the role appears under it.
+1. Click **Send invitation**.
+
+[[image:users-invite.en.png||alt="Invite user" width="600"]]
+
+//Invitation sent// confirms it. The user appears with the status **Invited** and receives an e-mail to set a password; at the first sign-in they also set up the authenticator app (see the chapter **Signing in**).
+
+If the e-mail did not arrive, click **Resend invite** on the user's row.
+
+== Changing a role ==
+
+1. In the **Role** column, choose the new role for the user.
+1. The portal asks for confirmation and shows the change (for example //MDP User → MDP Finance//).
+1. Write the **Reason** (required, at most 500 characters); it is saved in the audit log.
+1. Click **Confirm**. //Role changed// confirms it.
+
+[[image:users-role.en.png||alt="Change role" width="600"]]
+
+Click **Cancel** to keep the old role.
+
+{{warning}}
+Each MDP must keep at least **one active MDP Admin**: the portal refuses any change that would leave none. You cannot give a role with permissions you do not have yourself.
+{{/warning}}
+
+== The actions on a user ==
+
+Every action asks for confirmation first.
+
+|=Action|=Shown when|=What it does
+|Block|Active|The user cannot sign in until unblocked.
+|Unblock|Blocked|The user can sign in again.
+|Reset access|Active|The user is signed out at once, their authenticator app is removed and they get a password reset link by e-mail, valid for 60 minutes. At the next sign-in they choose a new password and set up the app again.
+|Reset authenticator|Active, Blocked|For a lost phone or app: the user is signed out and sets up a new authenticator app at the next sign-in.
+|Resend invite|Invited|The invitation e-mail is sent again.
+|Remove|always|The user loses access immediately; the account stays in the log.
+
+[[image:users-reset-access.en.png||alt="Reset access" width="600"]]
+
+{{info}}
+**Reset access** is the answer when a user forgot the password //and// lost the app. If only the phone is lost, **Reset authenticator** is enough.
+{{/info}}
+
+== Messages ==
+
+|=Message|=What to do
+|Name is required / E-mail is required / A valid e-mail is required / Role is required|Fill in the field correctly.
+|A user with this e-mail already exists|The person already has an account; tick **Show removed** if you do not see it.
+|You cannot grant a role with permissions you do not have yourself.|Choose another role, or ask an MDP Admin.
+|Not allowed: each MDP must keep at least one active MDP Admin.|First make another user MDP Admin.
+|Not allowed: you cannot change your own account.|Ask another MDP Admin of your company.
+|A link was sent a moment ago; try again in 5 minutes.|Wait 5 minutes before resetting the access again.
+|The invitation could not be sent. Try again. / The change could not be saved. Try again.|Try again; if it persists, open a ticket.

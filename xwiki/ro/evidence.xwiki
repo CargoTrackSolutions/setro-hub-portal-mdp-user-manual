@@ -1,0 +1,64 @@
+= Probe =
+
+**Probe** exportă propriile tale date ca **pachet de probe sigilat**: tot ce a primit, verificat, declarat și primit înapoi Hub-ul pentru un vehicul, pe cel mult o săptămână. Îl folosești, de exemplu, pentru a contesta o amendă sau în instanță. Fiecare fișier al pachetului are un hash, iar o **rădăcină Merkle** le sigilează pe toate, astfel încât oricine poate verifica ulterior că nu s-a schimbat nimic.
+
+{{toc depth="2"/}}
+
+== Pagina Probe ==
+
+Deschide **Probe** din meniu (grupul **Cont**).
+
+[[image:evidence-page.ro.png||alt="Probe" width="900"]]
+
+Pagina are două părți: **Construiește pachet de probe** (formularul) și **Pachete emise** (lista).
+
+== Construirea unui pachet ==
+
+1. Completează **De la** și **Până la**: perioada, de cel mult **7 zile**. Alege datele din calendar (pictograma din dreapta).
+1. Alege **Vehiculul**. Lista conține și vehiculele pe care nu le mai ai (marcate //anterior//).
+1. Dacă pachetul este pentru o reclamație, alege-o la **Reclamație legată (opțional)**; altfel lasă //Niciuna//.
+1. Scrie **Motivul** (cel puțin 5 caractere), de exemplu amenda pe care o contești.
+1. Apasă **Generează și sigilează**. Cât timp se construiește pachetul, butonul arată //Se sigilează…//; apoi //Pachetul EVP-… a fost generat și sigilat// confirmă, iar pachetul apare în listă.
+
+Pachetul conține:
+
+|=Parte|=Conținut
+|A|Pachetele brute trimise de sistemele tale.
+|B|Rezultatele validării și versiunile regulilor aplicate.
+|C|Declarațiile semnate.
+|D|Verdictele AckAdu și codurile 10xxx primite de la CNAIR.
+|E|Stările comutatoarelor (opririlor) în perioadă.
+|F|Un extras din jurnal, cu lanțul lui de hash.
+|(și)|Vehiculul și reclamația legată.
+
+{{info}}
+Pentru a atașa pachetul la o reclamație, descarcă-l de aici și adaugă-l la reclamație ca probă (vezi capitolul **Amenzi și dispute**).
+{{/info}}
+
+== Pachete emise ==
+
+|=Coloană|=Semnificație
+|ID|Numărul pachetului (##EVP-…##).
+|Domeniu|Vehiculul, perioada și reclamația legată.
+|Rădăcină Merkle|Începutul hash-ului rădăcină care sigilează pachetul; ține mouse-ul deasupra ca să-l vezi întreg.
+|Emis|Când a fost generat pachetul.
+|De către|Cine l-a generat.
+|(acțiuni)|**Descarcă** și **Verifică hash**.
+
+**Verifică hash** recalculează hash-urile fișierelor păstrate și le compară cu rădăcina Merkle: //hash verificat ✓// înseamnă că pachetul este neschimbat; //hash diferit ✗// înseamnă că nu este — contactează CargoTrack.
+
+**Filtrează** caută în listă; **CSV** o descarcă.
+
+{{info}}
+Pachetele din captură sunt exemple; în portal vezi pachetele tale.
+{{/info}}
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Alegeți vehiculul. / Completează perioada și un motiv (cel puțin 5 caractere).|Completează câmpul lipsă; până atunci butonul rămâne inactiv.
+|Perioada este de cel mult 7 zile|Scurtează perioada; pentru una mai lungă, construiește mai multe pachete.
+|Pachetul nu a putut fi generat: verificați perioada (cel mult 7 zile), vehiculul și reclamația.|Corectează formularul și încearcă din nou.
+|Serviciul de poziții nu a putut exporta perioada acum (arhivă); încercați mai târziu.|Perioada este în arhivă; încearcă mai târziu.
+|Nu ai dreptul să generezi pachete de probe|Rolul tău nu permite; cere unui Admin al companiei tale.
+|Pachetul nu a putut fi descărcat. / Verificarea nu a putut fi făcută.|Încearcă din nou; dacă persistă, deschide un tichet.

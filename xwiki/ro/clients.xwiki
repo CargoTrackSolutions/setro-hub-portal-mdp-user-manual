@@ -1,0 +1,97 @@
+= Clienți =
+
+**Clienții** tăi sunt firmele (clienții finali) ale căror vehicule le înregistrezi în SETRo Hub. Fiecare vehicul aparține unui singur client, deci adaugi mai întâi clientul și apoi vehiculele lui.
+
+{{toc depth="2"/}}
+
+== Lista de clienți ==
+
+Deschide **Clienți** din meniu (grupul **Flotă și clienți**). Lista arată toți clienții activi ai MDP-ului tău:
+
+|=Coloană|=Semnificație
+|Client|Numele clientului. Apasă pe el pentru a deschide pagina clientului.
+|Țară|Țara clientului.
+|Cod fiscal|Codul de identificare fiscală, cu prefixul țării (ex. RO18273641).
+|Vehicule|Câte vehicule are clientul.
+|Cu erori|Câte dintre vehiculele lui au o eroare care cere atenția ta.
+|Stare|**Activ** sau **Inactiv** (șters).
+
+[[image:clients-list.ro.png||alt="Lista de clienți" width="900"]]
+
+* Apasă pe titlul unei coloane cu săgeți (**Client**, **Țară**, **Cod fiscal**, **Stare**) pentru a sorta după ea; apasă din nou pentru ordinea inversă.
+* În partea de jos a listei alegi câți clienți arată o pagină și treci de la o pagină la alta cu săgețile.
+* Clienții șterși sunt ascunși. Bifează **Arată eliminații** pentru a-i lista și pe ei, după cei activi.
+
+=== Găsește un client ===
+
+Scrie o parte din nume, din codul fiscal sau țara în câmpul **Filtrează** de deasupra listei. Lista păstrează doar clienții care corespund, iar numărul de lângă câmp arată câte rânduri au rămas. Apasă **×** din câmp pentru a șterge filtrul.
+
+[[image:clients-filter.ro.png||alt="Filtrarea listei de clienți" width="900"]]
+
+== Adaugă un client ==
+
+1. În **Clienți**, apasă **+ Adaugă client** (dreapta sus).
+1. Completează formularul:
+1*. **Nume** (obligatoriu, maximum 200 de caractere).
+1*. **Țara** (obligatoriu). Lista arată mai întâi țările din Uniunea Europeană, apoi celelalte țări europene.
+1*. **Cod fiscal (cu prefixul țării)** (obligatoriu), de exemplu //RO18273641//.
+1*. **Telefon** (opțional, maximum 50 de caractere), de exemplu //+40721234567//.
+1. Apasă **Salvează clientul**.
+
+[[image:clients-add-form.ro.png||alt="Formularul Adaugă client" width="560"]]
+
+Portalul confirmă cu //Cererea a fost trimisă: clientul … apare în listă într-un moment.// Clientul apare imediat în listă; acum îi poți adăuga vehiculele.
+
+{{warning}}
+Un cod fiscal poate aparține unui singur client activ al MDP-ului tău. Dacă apare mesajul //Există deja un client cu acest cod fiscal.//, caută clientul existent în listă (și cu **Arată eliminații**).
+{{/warning}}
+
+== Pagina clientului ==
+
+Apasă pe numele unui client din listă. Pagina clientului arată:
+
+* **contoarele** vehiculelor lui: **Vehicule**, **Active**, **În înregistrare** (inclusiv cele în validare) și **Cu erori**;
+* **Date client**: nume, cod fiscal, țară, telefon, data de când este clientul tău (**Client din**) și **MDP**-ul;
+* **Vehiculele clientului**: lista vehiculelor acestui client, cu filtru propriu, export **CSV** și butonul **+ Adaugă vehicul**. Apasă pe un număr de înmatriculare pentru a deschide vehiculul; **Editează** și **Documente** sunt pe fiecare rând. Vezi capitolul [[Vehicule>>Vehicule]].
+
+[[image:clients-details.ro.png||alt="Pagina clientului" width="900"]]
+
+Apasă **Toți clienții** (stânga sus) pentru a reveni la listă.
+
+== Editează un client ==
+
+1. Deschide pagina clientului și apasă **Editează** (dreapta sus), sau apasă **Editează** pe rândul clientului din listă.
+1. Modifică **Nume**, **Țara**, **Cod fiscal** sau **Telefon**. Pentru a elimina numărul de telefon, golește câmpul.
+1. Apasă **Salvează clientul**.
+
+[[image:clients-edit-form.ro.png||alt="Formularul Editează clientul" width="560"]]
+
+Portalul confirmă cu //Modificarea a fost trimisă: clientul … se actualizează într-un moment.//
+
+== Șterge un client ==
+
+Poți șterge un client doar dacă **niciunul dintre vehiculele lui nu mai este înregistrat**: radiază mai întâi toate vehiculele lui. Până atunci, butonul **Șterge** de pe pagina clientului este inactiv.
+
+[[image:clients-delete-disabled.ro.png||alt="Șterge este inactiv cât timp clientul are vehicule" width="900"]]
+
+1. Deschide pagina clientului și apasă **Șterge**.
+1. Introdu **Motiv** (obligatoriu; se păstrează în jurnal).
+1. Apasă **Șterge clientul**.
+
+[[image:clients-delete-dialog.ro.png||alt="Fereastra Șterge clientul" width="500"]]
+
+Clientul dispare din lista ta. Nu se pierde: bifează **Arată eliminații** pentru a-l vedea, cu starea **Inactiv**. Codul lui fiscal poate fi adăugat din nou mai târziu.
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Numele este obligatoriu / Alege țara / Codul fiscal este obligatoriu|Completează câmpul marcat.
+|Format: prefixul țării + cod, ex. RO18273641|Introdu codul fiscal cu prefixul de două litere al țării, fără spații.
+|Există deja un client cu acest cod fiscal.|Codul fiscal este deja folosit de unul dintre clienții tăi. Caută-l în listă.
+|Radiază mai întâi toate vehiculele acestui client.|Clientul are încă vehicule care nu sunt radiate. Radiază-le, apoi șterge clientul.
+|Prea multe cereri. Așteaptă puțin și încearcă din nou.|Așteaptă câteva secunde, apoi salvează din nou.
+|Clientul nu a putut fi salvat. Încearcă din nou.|Încearcă din nou. Dacă problema persistă, deschide un tichet.
+
+{{info}}
+**Pentru integratori:** aceleași operații sunt disponibile în API-ul SETRo Hub: ##GET /clients##, ##POST /clients##, ##GET /clients/{client_id}## și ##PATCH /clients/{client_id}## (ștergerea este ##status: INACTIVE## cu ##reason##; restaurarea este ##status: ACTIVE##).
+{{/info}}

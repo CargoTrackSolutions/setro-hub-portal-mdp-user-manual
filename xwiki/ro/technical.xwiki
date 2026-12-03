@@ -1,0 +1,108 @@
+= Conturi tehnice =
+
+Un **cont tehnic** permite unuia dintre sistemele tale (de exemplu ERP-ul sau platforma de flotă) să apeleze singur API-ul SETRo Hub, de la mașină la mașină. Are unul dintre rolurile utilizatorilor tăi, se autentifică cu **OAuth 2.0 client credentials și o cheie privată** (##private_key_jwt##) și nu intră niciodată în portal.
+
+{{info}}
+**Cheile** API (capitolul **Acces și clienți API**) servesc la trimiterea pozițiilor către API-ul de poziții. **Conturile tehnice** servesc la apelarea API-ului SETRo Hub: clienți, vehicule, declarații, tichete și restul.
+{{/info}}
+
+{{toc depth="2"/}}
+
+== Pagina Conturi tehnice ==
+
+Deschide **Conturi tehnice** din meniu (grupul **Cont**).
+
+[[image:technical-page.ro.png||alt="Conturi tehnice" width="900"]]
+
+Tabelul listează conturile tale tehnice; bifează **Arată revocate** ca să le vezi și pe cele revocate.
+
+|=Coloană|=Semnificație
+|Nume / client ID|Numele contului și **client ID**-ul lui, cu care se autentifică sistemul tău.
+|Rol|Ce are voie să facă contul: aceleași roluri ca pentru utilizatori (vezi mai jos).
+|Rețele permise|Adresele sau rețelele de pe care poate apela contul; //Orice rețea// dacă nu e restricționat.
+|Chei|Câte chei active are contul și când expiră următoarea.
+|Ultima utilizare|Când a apelat contul ultima dată API-ul.
+|Stare|**Activ**, **Expirat** sau **Revocat**.
+|(acțiuni)|**Chei**, **Editează** și **Revocă**.
+
+|=Rol|=Ce poate face
+|Admin MDP|Tot pentru MDP, inclusiv utilizatorii și cheile API.
+|Financiar MDP|Poziție financiară, facturi și exporturi, tichete financiare; citește clienții și vehiculele.
+|Utilizator MDP|Clienți, vehicule, taxe și tichete (fără financiar, fără setări).
+
+{{warning}}
+Dă unui cont tehnic doar rolul de care are nevoie sistemul lui. Nu poți da un rol cu permisiuni pe care nu le ai tu însuți.
+{{/warning}}
+
+== Crearea unui cont tehnic ==
+
+Mai întâi, **sistemul tău generează o pereche de chei**. Cheia privată rămâne pe sistemul tău și nu îl părăsește niciodată; în portal se lipește doar cheia publică. De exemplu, cu OpenSSL:
+
+{{code language="bash"}}
+openssl genpkey -algorithm ed25519 -out private.pem
+openssl pkey -in private.pem -pubout -out public.pem
+{{/code}}
+
+Apoi:
+
+1. Apasă **+ Cont tehnic nou**.
+1. Introdu un **Nume** (de exemplu sistemul care îl va folosi) și alege un **Rol**.
+1. La **Rețele permise**, introdu adresele sau rețelele IPv4 / IPv6 de pe care apelează sistemul tău, una pe linie. Lasă gol pentru orice rețea.
+1. Introdu **Numele cheii**, alege **Tipul cheii** (**Ed25519 (EdDSA)**, **P-256 (ES256)** sau **RSA 2048+ (RS256)**) și lipește **Cheia publică (PEM)**, care începe cu ##-----BEGIN PUBLIC KEY-----##.
+1. Apasă **Creează contul**.
+
+[[image:technical-new.ro.png||alt="Cont tehnic nou" width="600"]]
+
+Portalul arată apoi **Client ID (iss / sub)** și **ID cheie (kid)**. Configurează sistemul tău cu aceste două valori; nu sunt secrete și rămân vizibile în listă. Apasă **Gata**.
+
+{{warning}}
+Nu lipi niciodată cheia **privată**. Dacă o faci, portalul o refuză: //Aceasta este o cheie PRIVATĂ: nu o trimiteți nicăieri. Lipiți cheia publică.//
+{{/warning}}
+
+=== Cum se autentifică sistemul tău ===
+
+Sistemul tău semnează o aserțiune de client (un JWT) cu cheia privată și apelează ##POST /oauth/token## cu ##grant_type=client_credentials##. Primește un token de acces și apelează API-ul cu el. Documentația API descrie pașii.
+
+== Cheile și reînnoirea lor ==
+
+Apasă **Chei** pe rândul unui cont ca să vezi cheile lui: nume, tip, ID cheie, când a fost creată, când expiră și când a fost folosită ultima dată.
+
+[[image:technical-keys.ro.png||alt="Cheile contului" width="600"]]
+
+O cheie este valabilă **12 luni**. Pentru a o reînnoi fără întrerupere:
+
+1. Apasă **+ Adaugă cheie** și lipește cheia publică a unei perechi noi.
+1. Trece sistemul pe cheia nouă.
+1. Apasă **Revocă cheia** la cheia veche. Aserțiunile semnate cu ea sunt refuzate imediat.
+
+Un cont poate avea cel mult **2 chei active**.
+
+== Modificarea unui cont ==
+
+Apasă **Editează** pentru a redenumi contul, a-i schimba rolul sau rețelele permise. Dă un motiv; se păstrează în jurnalul de audit. Modificările se aplică la următorul apel al contului.
+
+== Revocarea unui cont ==
+
+1. Apasă **Revocă** pe rândul contului.
+1. Completează **Motiv** (obligatoriu; se înregistrează în jurnal).
+1. Apasă **Confirmă**.
+
+[[image:technical-revoke.ro.png||alt="Revocă contul tehnic" width="600"]]
+
+Sistemul pierde accesul imediat, cu toate cheile. Un cont revocat nu poate fi reactivat: creează unul nou.
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Dați un nume contului. / Alegeți un rol. / Dați un nume cheii. / Lipiți cheia publică.|Completează câmpul lipsă.
+|Nu este o adresă sau rețea IP: …|Corectează valorile afișate în **Rețele permise**.
+|Nu este o cheie publică în format PEM (-----BEGIN PUBLIC KEY-----).|Lipește întreaga cheie publică, cu prima și ultima linie.
+|Unele valori sunt invalide (de exemplu o cheie care nu este de tipul ales).|Verifică dacă **Tipul cheii** corespunde cheii.
+|Numele este folosit, aveți deja 10 conturi, cheia este înregistrată sau rolul nu poate fi dat.|Alege alt nume sau altă cheie; revocă un cont pe care nu îl mai folosești.
+|Contul are deja 2 chei active sau această cheie este înregistrată.|Revocă mai întâi cheia veche sau folosește o pereche nouă.
+|Nu puteți da un rol cu permisiuni pe care nu le aveți. / Acest rol nu poate fi dat unui cont tehnic.|Alege alt rol.
+|Modificarea nu a putut fi salvată; încercați din nou.|Încearcă din nou; dacă persistă, deschide un tichet.
+
+{{info}}
+**Pentru integratori:** ##POST /oauth/token## (autentificare, ##private_key_jwt##, RFC 7523); ##GET## / ##POST /technical-accounts##, ##PATCH /technical-accounts/{id}##, ##POST /technical-accounts/{id}/keys##, ##…/keys/{key_id}/revoke## și ##…/revoke##. Citirea necesită ##api_clients:read##, modificările ##api_clients:write##. Cel mult 10 conturi și 2 chei active pe cont.
+{{/info}}

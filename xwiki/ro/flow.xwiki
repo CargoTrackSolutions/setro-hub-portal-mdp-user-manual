@@ -1,0 +1,95 @@
+= Fluxul meu =
+
+**Fluxul meu** urmărește datele tale de la primire până la verdictul CNAIR și arată de ce a fost respins ceva și cum se rezolvă.
+
+{{toc depth="2"/}}
+
+== Pagina Fluxul meu ==
+
+Deschide **Fluxul meu** din meniu (grupul **Prezentare**).
+
+[[image:flow-page.ro.png||alt="Fluxul meu" width="900"]]
+
+**Perioadă** stabilește intervalul: **Azi** (de la 00:00, ora României), **Ultimele 24 h** sau **Ultimele 7 zile**.
+
+== Cei cinci pași ==
+
+Fiecare card este un pas al datelor tale. Apasă pe un card: tabelul de dedesubt arată detaliile acelui pas.
+
+|=Pas|=Ce arată|=Cu roșu / portocaliu
+|1. Ingestie|Pozițiile primite prin tunelul tău mTLS, de la un IP permis.|Refuzate la intrare.
+|2. Validare|Pozițiile verificate de regulile de validare; merg mai departe doar datele valide.|Respinse; păstrate cu avertisment.
+|3. Transmisie|Declarațiile construite din pozițiile valide și trimise sistemului de taxare CNAIR (STRR).|Netrimise; reținute, reîncercate sau doar validate.
+|4. Răspuns CNAIR|Verdictele CNAIR: AckAdu 2 (validă), 3 (invalidă), 4 (respinsă).|Respinse sau fără verdict.
+|5. Financiar|Km valizi și taxa estimată din ei.|—
+
+**p50** și **p95** sunt timpul tipic și cel mai lent (percentila 95) de procesare al pasului.
+
+{{info}}
+Suma de pe cardul **Financiar** este doar o estimare pentru reconciliere: CNAIR calculează taxa, iar valorile finale vin din extrasul CNAIR.
+{{/info}}
+
+== Tabelul de detalii ==
+
+Tabelul pasului selectat listează ce s-a întâmplat cu datele tale, câte un rând pe rezultat sau regulă. **Filtrează** caută în el; **CSV** îl descarcă.
+
+|=Coloană|=Semnificație
+|Regulă|Rezultatul sau regula de validare (de exemplu ##P-001##).
+|Ce înseamnă|O explicație scurtă.
+|Efect|Ce a făcut Hub-ul: a trimis mai departe, a păstrat cu avertisment, a respins, a refuzat.
+|Cum se rezolvă|Ce trebuie schimbat la tine.
+|Poziții / Declarații|Câte au fost afectate în perioadă.
+|Vehicule afectate|Numerele de înmatriculare în cauză.
+
+De exemplu, la **Ingestie**:
+
+[[image:flow-ingestion.ro.png||alt="Ingestie securizată" width="900"]]
+
+Cele mai frecvente rânduri:
+
+|=Rând|=Efect|=Cum se rezolvă
+|Adresă în afara listei de IP-uri a MDP-ului|refuzat la intrare (403)|Trimite de pe un IP permis sau cere adăugarea IP-ului (vezi Acces și clienți API).
+|Certificat client lipsă, necunoscut, expirat sau revocat|refuzat la intrare (403)|Folosește un certificat de client valid.
+|Cheie API necunoscută sau revocată|refuzat la intrare|Folosește o cheie API validă.
+|Corp ilizibil sau invalid|refuzat la intrare|Trimite pachetul în formatul documentat.
+|Poziții mai vechi decât ultima primită|refuzat la intrare|Trimite pozițiile în ordinea timpului.
+|Peste limita de debit a MDP-ului|refuzat (429)|Trimite mai rar; retrimite mai târziu pachetele refuzate.
+|Vehicul suspendat în TollRo|refuzat pentru vehicul|Rezolvă problema de registru a vehiculului.
+|Poziție respinsă de o regulă de validare|respinsă, netrimisă la CNAIR|Vezi regula în **Reguli de validare**.
+|Poziție păstrată cu avertisment de regulă|păstrată, trimisă la CNAIR|Vezi regula în **Reguli de validare**.
+|Doar validat: MDP-ul nu este încă în producție|stocat și evaluat, netrimis la CNAIR|Finalizează onboarding-ul.
+|Declarație respinsă de CNAIR (AckAdu 3 / 4)|netaxat|Verifică codul 10xxx în **Trasabilitate**.
+
+== Reguli de validare ==
+
+La **Validare**, tabelul **Reguli de validare** listează toate regulile pe care Hub-ul le aplică pozițiilor tale, cu parametrii lor și codul CNAIR de care te protejează.
+
+[[image:flow-rules.ro.png||alt="Reguli de validare" width="900"]]
+
+|=Efect|=Semnificație
+|Respinsă|Poziția nu se trimite la CNAIR (ar produce codul CNAIR afișat).
+|Avertisment|Poziția se păstrează și se trimite; rezolvă totuși cauza.
+|Carantină|Poziția este eliminată și nu se trimite la CNAIR.
+
+|=Regulă|=Semnificație|=Cum se rezolvă|=Cod CNAIR
+|C-001|OBU neînregistrat/neverificat în STRR|Finalizează înrolarea vehiculului.|10400
+|D-010|Ordine greșită seq / fixTime|Sincronizează ceasul OBU (NTP/GNSS).|10103
+|P-001|Viteză implicită > 200 km/h|Salt GNSS; corectează sursa.|10300
+|P-003|Viteză inconsecventă între puncte|Verifică filtrarea GNSS.|—
+|V-010|Marcaj de timp în viitor (> 10 min)|Sincronizează ceasul OBU (NTP/GNSS).|10102
+|V-020|Întârziere > 24 h (trimisă ca întârziată)|Golește mai des bufferul OBU.|10104
+|V-021|Întârziere > 7 zile|Contactează CargoTrack.|10104
+|V-041|GNSS slab (< 4 sateliți / precizie > 50 m)|Verifică antena și montajul OBU.|—
+
+Regulile și parametrii lor sunt stabilite de CargoTrack; tabelul arată mereu versiunea în vigoare.
+
+== Mesaje ==
+
+|=Mesaj|=Ce faci
+|Fluxul nu a putut fi încărcat.|Reîncarcă pagina. Dacă persistă, deschide un tichet.
+|Nimic în această perioadă.|Nu au sosit date în perioada aleasă; alege o perioadă mai lungă sau verifică trimiterea.
+|Regulile nu au putut fi încărcate.|Reîncarcă pagina.
+
+{{info}}
+**Pentru integratori:** ##GET /flow?period=…## (cei cinci pași și tabelele lor) și ##GET /flow/rejection-rules## (regulile de validare).
+{{/info}}
