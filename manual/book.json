@@ -7,7 +7,7 @@
   "pageNumbers": "n",
   "tocDepth": 2,
   "images": "screenshots/{chapter}",
-  "output": "dist/manual/SETRo-Hub-User-Manual-{LANG}.pdf",
+  "output": "dist/manual/SETRo_Hub_User_Manual_v{version}_{LANG}.pdf",
   "chapters": [
     "sign-in",
     "home",

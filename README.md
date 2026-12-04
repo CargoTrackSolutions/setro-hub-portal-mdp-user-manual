@@ -5,7 +5,7 @@ Three documents, each a "book": a folder with `book.json` (cover texts, chapter 
 
 | Book | Folder | Output in `dist/` |
 |---|---|---|
-| SETRo Hub user manual | `manual/` (+ `screenshots/`, `scenarios/`, `i18n/`) | `manual/SETRo-Hub-User-Manual-<EN\|RO>.pdf` |
+| SETRo Hub user manual | `manual/` (+ `screenshots/`, `scenarios/`, `i18n/`) | `manual/SETRo_Hub_User_Manual_v<version>_<EN\|RO>.pdf` |
 | SETRo Hub API integration guide | `api/hub/` (+ `openapi.json`) | `api/hub/SETRo_Hub_API_Integration_Guide_v<version>_<EN\|RO>.pdf` + `openapi.json` |
 | SETRo Positions API integration guide | `api/positions/` (+ `openapi.json`) | `api/positions/SETRo_Positions_API_Integration_Guide_v<version>_<EN\|RO>.pdf` + `openapi.json` |
 
