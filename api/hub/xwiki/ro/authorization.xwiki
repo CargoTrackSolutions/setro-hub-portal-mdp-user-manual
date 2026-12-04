@@ -1,6 +1,6 @@
 = Modelul de autorizare =
 
-Fiecare operație necesită o **permisiune**, numită în specificație (##x-permissions##) și în descrierea răspunsului ei 403. Cererea de token nu are ##scope##: permisiunile sunt cele ale rolului contului tehnic. Rolurile MDP sunt ##MDP_ADMIN##, ##MDP_FINANCE## și ##MDP_USER##; ##GET /roles## listează id-urile și permisiunile lor. Atribuirea unui rol unui utilizator sau unui cont are efect imediat.
+Fiecare operație necesită o **permisiune**, numită în specificație (##x-permissions##) și în descrierea răspunsului ei 403. Cererea de token nu are ##scope##: permisiunile sunt cele ale rolului contului tehnic. Rolurile MDP sunt ##MDP_ADMIN##, ##MDP_FINANCE## și ##MDP_USER##; ##GET /roles## listează id-urile, numele și descrierile lor. Atribuirea unui rol unui utilizator sau unui cont are efect imediat.
 
 |=Permisiune|=Acoperă
 |##dashboard:read##|Ce necesită atenție acum (inbox)

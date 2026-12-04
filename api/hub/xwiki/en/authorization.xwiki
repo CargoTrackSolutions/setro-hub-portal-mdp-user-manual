@@ -1,6 +1,6 @@
 = Authorization model =
 
-Each operation requires a **permission**, named in the specification (##x-permissions##) and in the description of its 403 answer. The token request has no ##scope##: the permissions are those of the role of the technical account. The MDP roles are ##MDP_ADMIN##, ##MDP_FINANCE## and ##MDP_USER##; ##GET /roles## lists their ids and permissions. Giving a role to a user or an account takes effect at once.
+Each operation requires a **permission**, named in the specification (##x-permissions##) and in the description of its 403 answer. The token request has no ##scope##: the permissions are those of the role of the technical account. The MDP roles are ##MDP_ADMIN##, ##MDP_FINANCE## and ##MDP_USER##; ##GET /roles## lists their ids, names and descriptions. Giving a role to a user or an account takes effect at once.
 
 |=Permission|=Covers
 |##dashboard:read##|What needs attention now (inbox)

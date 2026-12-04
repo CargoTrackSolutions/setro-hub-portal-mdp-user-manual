@@ -22,3 +22,17 @@
 - [ ] Hub spec (to report or document): the inbox description mentions certificates expiring within 30 days (`access:read`) and a
       `commercial:read` permission that is not in the guide's permission list (`finance:read` is). Decide which is right.
 - [ ] Hub spec: the access tunnels mention certificate expiry; the guide does not. Add it if mTLS certificates are real.
+- [ ] Hub API (to report): `GET /roles` is documented as returning each role's permissions (spec and `authorization.xwiki`),
+      but the answer carries only `id`, `name`, `label`, `description`, `scope`, `is_privileged` (seen 04.12.2026 on test).
+      Either add the permissions to the answer or fix the description (then fix the guide too). Also needed to tell
+      Razvan whether `MDP_FINANCE` / `MDP_USER` have `dashboard:read` (`MDP_ADMIN` has it, per `/me`).
+- [ ] Hub API (to report): `MDP_ADMIN` holds `control:stop` (per `/me`), but no operation of the spec requires it and the
+      manual says MDPs have no stop button. What is it for? Document it or remove it.
+- [ ] Hub API (to report): push to `push_url` (`GET /partner`) is not described anywhere: the spec's `webhooks` section is
+      empty. Needed: payload, HMAC-SHA256 signature header and how to verify it, expected answer, retries, and how an MDP
+      gets its url and secret set (today only CargoTrack sets them in the platform admin). Then add a chapter to the Hub guide
+      and list `push_url` / `push_secret_set` in the `/partner` row of `operations.xwiki`.
+- [ ] Hub API (to confirm): `master_stopped` – are the MDP's positions still accepted during a general stop, and are the
+      declarations sent later (the portal text says they wait and go in order; the spec only says "the whole transmission is stopped")?
+- [ ] Hub API (to confirm): does the Positions rule for incompatible changes (new path version, announced with an end date,
+      `X-API-Warning`, then 426) apply to the Hub API too? 1.1.2 made `POST /clients` fields required under the same `/api/1.1`.
