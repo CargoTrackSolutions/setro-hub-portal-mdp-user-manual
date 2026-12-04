@@ -26,13 +26,17 @@
       but the answer carries only `id`, `name`, `label`, `description`, `scope`, `is_privileged` (seen 04.12.2026 on test).
       Either add the permissions to the answer or fix the description (then fix the guide too). Also needed to tell
       Razvan whether `MDP_FINANCE` / `MDP_USER` have `dashboard:read` (`MDP_ADMIN` has it, per `/me`).
-- [ ] Hub API (to report): `MDP_ADMIN` holds `control:stop` (per `/me`), but no operation of the spec requires it and the
-      manual says MDPs have no stop button. What is it for? Document it or remove it.
+- [ ] Hub API (to report): `control:stop` is a leftover of the platform's permission catalogue: the MDP spec lists it
+      among the OAuth scopes ("Stop the transmission (master or per MDP, own pause)…") and `MDP_ADMIN` holds it (per `/me`),
+      but no MDP operation requires it. Remove it from the MDP spec and from the MDP roles. The guide already leaves it out.
 - [ ] Hub API (to report): push to `push_url` (`GET /partner`) is not described anywhere: the spec's `webhooks` section is
       empty. Needed: payload, HMAC-SHA256 signature header and how to verify it, expected answer, retries, and how an MDP
       gets its url and secret set (today only CargoTrack sets them in the platform admin). Then add a chapter to the Hub guide
       and list `push_url` / `push_secret_set` in the `/partner` row of `operations.xwiki`.
 - [ ] Hub API (to confirm): `master_stopped` – are the MDP's positions still accepted during a general stop, and are the
       declarations sent later (the portal text says they wait and go in order; the spec only says "the whole transmission is stopped")?
-- [ ] Hub API (to confirm): does the Positions rule for incompatible changes (new path version, announced with an end date,
-      `X-API-Warning`, then 426) apply to the Hub API too? 1.1.2 made `POST /clients` fields required under the same `/api/1.1`.
+- [ ] Hub API (to request): handle and announce changes the same way in the Hub and the Positions API – the Positions rule
+      (incompatible change = new path version, announced with the date the old one stops, `X-API-Warning` + `Link`, then 426;
+      dated `x-changelog`, incompatible changes marked) written into the Hub spec too, and every change announced to us so
+      the MDPs and the guides can follow. Reason: 1.1.2 made `POST /clients` fields required under the same `/api/1.1`.
+      When agreed, add the rule to the Hub guide (as in the Positions guide §2.1).
