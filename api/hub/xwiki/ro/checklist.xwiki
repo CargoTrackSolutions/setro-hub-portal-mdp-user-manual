@@ -1,0 +1,15 @@
+= Lista de verificare a integrării =
+
+(% class="checklist" %)
+* Cont tehnic creat cu propria pereche de chei; cheia privată nu părăsește niciodată sistemele tale
+* Client assertion semnat cu un ##jti## nou și un ##exp## de cel mult 5 minute; token nou cerut înainte să treacă cele 15 minute
+* Reînnoirea cheii planificată înainte să treacă cele 12 luni (adaugă cheia nouă, trece pe ea, revocă-o pe cea veche)
+* Cheia API păstrată în siguranță la creare (este afișată o singură dată); reînnoirea ei planificată înainte să treacă cele 12 luni
+* ##Idempotency-Key## la fiecare operație care creează ceva, și aceeași cheie la reîncercări
+* 202 tratat ca asincron: vehiculul citit până când starea lui este finală
+* Ferestrele respectă maximul de 7 zile; nu se așteaptă date mai vechi de 35 de zile
+* Fusurile orare verificate pentru fiecare parametru de zi (UTC sau Europe/Bucharest)
+* Clienții înregistrați înaintea vehiculelor lor; ##obu_no## construit din prefixul OBU din ##GET /partner##
+* 429 (##Retry-After##) și 503 tratate cu o întârziere crescătoare
+* Regulile de respingere preluate și puse în corespondență cu propriile tale mesaje
+* Monitorizare: încercări blocate, inbox, SLA și prospețime p95

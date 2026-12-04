@@ -1,0 +1,137 @@
+= Clients and vehicles =
+
+== Clients ==
+
+A client is the company, or the individual, whose vehicles you register. Register the client first: a vehicle needs the id of its client (##client_id##).
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/clients##|##clients:read##|Your clients. Filters: ##q## (name or tax id), ##sort## (##name## by default, ##country##, ##tax_id##, ##created_at##, ##status##), ##direction##, ##include_removed## (also the deleted clients, listed last)
+|##POST /api/1.1/clients##|##clients:write##|Add a client → 202 with its id; it is listed at once
+|##GET /api/1.1/clients/{client_id}##|##clients:read##|One client with its status and the counts of its vehicles
+|##PATCH /api/1.1/clients/{client_id}##|##clients:write##|Change a client, delete it or restore it → 202 with its id
+
+|=Field of a client|=Description
+|##name##|Required at creation, 1 to 255 characters.
+|##country##|Required at creation, two letters, for example ##RO##.
+|##tax_id##|Required at creation. Normalised to upper case without spaces. For a company, the VAT number with its two-letter country prefix and 2 to 14 letters or digits, for example ##RO18273641##; for an individual, the personal identification number: 13 digits, without a country prefix, for example ##1850101123456##.
+|##phone##|Required at creation, the contact phone, 1 to 50 characters.
+|##email##|Required at creation, the contact e-mail, 3 to 255 characters.
+|##city##, ##county##|Required at creation, 1 to 100 characters each.
+|##address##|Required at creation, 1 to 500 characters.
+|##status##|Read only in the list: ##ACTIVE##, or ##INACTIVE## for a deleted client.
+
+Clients added before these fields became required show ##null## for ##phone##, ##email##, ##city##, ##county## and ##address##.
+
+{{code language="bash"}}
+curl -X POST https://<host>/api/1.1/clients \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Idempotency-Key: 3b7e1d2a-5c4f-4e8a-9d21-7a6b0c3e4f58" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Example Transport SRL", "country": "RO", "tax_id": "RO18273641",
+        "phone": "+40721234567", "email": "office@example.ro",
+        "city": "Cluj-Napoca", "county": "Cluj", "address": "Str. Fabricii nr. 12" }'
+
+202 Accepted
+{ "id": "<client id>" }
+{{/code}}
+
+* 409 if your MDP already has an active client with this tax id; 422 on invalid fields.
+* A client shows how many vehicles it has: ##vehicles## (deregistered ones included), ##vehicles_active##, ##vehicles_registering## (VALIDATING and REGISTERING) and ##vehicles_with_errors## (ERROR and DUPLICATE), and ##can_delete##: true when it has no vehicle that is not DEREGISTERED.
+
+**Changing, deleting and restoring a client.** ##PATCH /clients/{client_id}## changes the fields sent (##name##, ##country##, ##tax_id##, ##phone##, ##email##, ##city##, ##county##, ##address##; none of them can be emptied), its ##status##, or both; it is saved at once (202 with the client's id).
+
+* ##status##: ##INACTIVE## deletes the client (soft delete). It leaves the list (it is shown again with ##include_removed=true##) and its tax id can be added again. It is refused (409) while the client has a vehicle that is not DEREGISTERED. Sent again for an inactive client, it changes nothing, so it is safe to retry.
+* ##status##: ##ACTIVE## restores an inactive client; 409 if another active client has its tax id. An inactive client can be edited only together with ##status##: ##ACTIVE## (404 otherwise).
+* A ##reason## (1 to 500 characters) is required with ##status## and is kept in the audit log. When fields and ##status## come in one request, the fields change first.
+* 409 if the new tax id belongs to another active client of your MDP; 422 on invalid fields or when there is nothing to change.
+
+{{code language="http"}}
+PATCH /api/1.1/clients/{client_id}
+{ "status": "INACTIVE", "reason": "Client contract ended" }
+{{/code}}
+
+== Vehicle states ==
+
+##status## is the state of the vehicle in the Hub and ##obu_status## the state of its OBU. The Positions API accepts positions only for ACTIVE vehicles; ##status_reason## says why a vehicle was refused or quarantined.
+
+|=Status|=OBU|=Meaning
+|**VALIDATING**|INACTIVE|Registration request received, waiting to be sent to TollRo.
+|**REGISTERING**|INACTIVE|Registration sent to TollRo, waiting for its answer.
+|**ACTIVE**|ACTIVE|Registered in TollRo; positions are accepted.
+|**SUSPENDED**|INACTIVE|Suspended in the Hub by the MDP, or quarantined by CargoTrack (##status_reason##).
+|**INACTIVE**|INACTIVE|Deactivated in the Hub by the MDP, or registration refused by TollRo (##status_reason##).
+|**ERROR**|unchanged|TollRo refused an edit or a deregistration (##status_reason##).
+|**DEREGISTERED**|INACTIVE|Deleted from TollRo; still listed, read only.
+|**DUPLICATE**|–|Reserved, not used: a vehicle TollRo already knows is refused as INACTIVE.
+
+== Endpoints ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/vehicles##|##vehicles:read##|List. Filters: ##status## (repeat the parameter), ##client_id##, ##q## (plate, VIN or OBU number). Sort: ##sort## (##updated_at## by default, ##plate##, ##client##, ##status##, ##obu_no##) and ##direction##; deregistered vehicles come last, except when sorted by status
+|##POST /api/1.1/vehicles##|##vehicles:write##|Register a vehicle → 202
+|##GET /api/1.1/vehicles/{vehicle_id}##|##vehicles:read##|One vehicle with its state, OBU state and last refusal
+|##PATCH /api/1.1/vehicles/{vehicle_id}##|##vehicles:write##|Edit (reason required) → 202
+|##DELETE /api/1.1/vehicles/{vehicle_id}##|##vehicles:write##|Deregister from TollRo (reason required) → 202
+|##PUT /api/1.1/vehicles/{vehicle_id}/hub-status##|##vehicles:write##|Activate, suspend or deactivate in the Hub (reason required) → 202
+|##POST /api/1.1/vehicles/{vehicle_id}/registration##|##vehicles:write##|Send the registration again → 202
+|##GET /api/1.1/vehicles/{vehicle_id}/documents##|##vehicles:read##|The documents of a vehicle
+|##POST /api/1.1/vehicles/{vehicle_id}/documents##|##vehicles:write##|Upload a document → 202
+|##GET /api/1.1/vehicles/{vehicle_id}/documents/{document_id}/content##|##vehicles:read##|Download a document
+
+== Registration ==
+
+##POST /vehicles## saves the request; the answer is **202** with the ##id## of the vehicle and the status VALIDATING. Keep the id: it identifies the vehicle in every later call and in the Positions API. The vehicle is listed at once, then goes:
+
+##VALIDATING## → ##REGISTERING## → ##ACTIVE## or ##INACTIVE## (refused by TollRo, with ##status_reason##)
+
+|=Field|=Description
+|##mdp_id##|Required. Your own id (##mdp_id## of ##GET /me##).
+|##client_id##|Required. One of your clients.
+|##plate##|Required. Normalised (upper case, no spaces or hyphens), 3 to 20 characters.
+|##country##|Required, two letters.
+|##vin##|Required, 17 characters, without I, O and Q.
+|##category##|Required: ##I## (3.5 to 7.5 t), ##II## (7.5 to 12 t) or ##III## (12 t and above). It must match the mass.
+|##euro_norm##|Required, one of ##EURO_6##, ##EURO_5##, ##EURO_4##, ##EURO_3##, ##EURO_2##, ##EURO_1##, ##EURO_0##, ##EEV##, ##NON_EURO##, ##ELECTRIC## (zero emission). Other spellings of a norm, such as ##Euro 6## or ##euro6##, are read and stored as the value of the list.
+|##obu_no##|Required, 5 to 64 characters, generated by your MDP: it starts with your OBU prefix (4 digits given by CargoTrack, ##obu_prefix## of ##GET /partner##); by CargoTrack's convention the rest is a counter of 8 upper-case hexadecimal digits, for example ##100100000A1F##. Only the prefix is checked: without it, or while your MDP has no prefix yet, the answer is 422.
+|##mass_kg##, ##axles##, ##certificate_series##, ##obu_model##, ##obu_valid_until##|Optional.
+
+* 409 if the VIN or the OBU number is held by another vehicle (the answer does not say by whom); your own DEREGISTERED vehicles are excepted.
+* 422 for invalid fields, for example a category that does not match the mass.
+* Follow the vehicle with ##GET /vehicles/{vehicle_id}## (##status##, ##obu_status##, ##status_reason##) until it is ACTIVE or INACTIVE. While TollRo is unavailable, the request waits and is retried.
+
+{{code language="bash"}}
+curl -X POST https://<host>/api/1.1/vehicles \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Idempotency-Key: 6f1c2a3e-9b1d-4c55-8a7e-2f0d5b1c9e11" \
+  -H "Content-Type: application/json" \
+  -d '{ "mdp_id": "<your mdp_id>", "client_id": "<client id>",
+        "plate": "B123ABC", "country": "RO", "vin": "WDB9634031L123456",
+        "category": "III", "mass_kg": 40000, "axles": 5,
+        "euro_norm": "EURO_6", "obu_no": "100100000A1F" }'
+
+202 Accepted
+Location: /api/1.1/vehicles/<id>
+{ "id": "<id>", "status": "VALIDATING" }
+{{/code}}
+
+== Editing ==
+
+##PATCH /vehicles/{vehicle_id}## changes the category, mass, Euro norm, certificate series or the OBU; a ##reason## and at least one field are required. Plate, VIN and country cannot be changed. A new OBU number follows the rule of the registration. The answer is 202; the vehicle shows the change once TollRo has accepted it, and a refusal sets it to ERROR with the reason. 409 if the vehicle is DEREGISTERED or the new OBU number belongs to another vehicle; 503 if the request could not be queued (retry).
+
+== Suspending, deactivating and deregistering ==
+
+* ##PUT /vehicles/{vehicle_id}/hub-status## sets whether the Hub accepts the positions of the vehicle: ACTIVE, SUSPENDED or INACTIVE (the last two make the OBU INACTIVE). A ##reason## is required. It is allowed for a vehicle registered in TollRo that is ACTIVE, SUSPENDED or INACTIVE; the new state shows within seconds.
+* ##DELETE /vehicles/{vehicle_id}## deletes the vehicle from TollRo; a ##reason## in the JSON body is required. It is allowed for a vehicle SUSPENDED, INACTIVE or ERROR whose OBU is inactive: suspend or deactivate it first. The vehicle then becomes DEREGISTERED, or ERROR with the reason when TollRo refuses (deregister it again). It stays listed and keeps its id.
+* A registration that has not reached TollRo a day after it was requested (still VALIDATING or REGISTERING) can be deregistered at once: it becomes DEREGISTERED in the Hub only.
+
+== Sending a registration again ==
+
+##POST /vehicles/{vehicle_id}/registration## sends again the registration of a vehicle that TollRo refused (INACTIVE) or that was deregistered (DEREGISTERED), with its stored data. It is the **same vehicle**: same id, history and positions. It goes back to VALIDATING and on as a new registration. 409 if the vehicle is neither INACTIVE nor DEREGISTERED.
+
+{{info title="Same vehicle or new vehicle"}}
+Registering a DEREGISTERED vehicle again with ##POST /vehicles## creates a **new** vehicle with a new id: the old one stays DEREGISTERED with its history, and you send the new positions under the new id. ##POST /vehicles/{vehicle_id}/registration## keeps the same vehicle.
+{{/info}}
+
+== Documents ==
+
+##POST /vehicles/{vehicle_id}/documents## uploads a document (multipart: ##document_type## and ##file##); it is stored and listed at once (202). Types: ##REGISTRATION_CERTIFICATE##, ##CONFORMITY_CERTIFICATE##, ##LEASING_CONTRACT##, ##OTHER##. The type of a file is detected from its content and must be PDF, PNG, JPEG, GIF, WebP or plain text; at most 10 MiB per file (413 above, 415 for another type). A file whose content is no longer available answers 410 ##stored-file-missing##.

@@ -1,0 +1,13 @@
+= Acces și autentificare =
+
+Fiecare încărcare se trimite prin **HTTPS** și are nevoie, în același timp, de două lucruri:
+
+(% class="steps" %)
+1. **O cheie API** a MDP-ului tău în headerul ##X-API-Key##. O creezi în SETRo Hub (##POST /api-keys##); are scope-ul ##positions:write##, este valabilă 12 luni și este afișată o singură dată, la creare. O cheie lipsă, necunoscută, revocată sau expirată, ori una fără acest scope, răspunde **401** ##invalid-api-key##.
+1. **O adresă IP înregistrată.** Cererile trebuie să vină de la una dintre adresele înregistrate ale MDP-ului tău; orice altă adresă răspunde **403** ##ip-not-allowed##. O adresă nouă o ceri în SETRo Hub (##POST /mdps/{mdp_id}/requests##, tipul ##IP_CHANGE##).
+
+În SETRo Hub, ##GET /access/tunnels## arată adresele IP permise, iar ##GET /access/blocked-attempts## cererile tale refuzate.
+
+== Ce vehicule pot primi poziții ==
+
+Doar vehiculele propriului MDP care sunt **ACTIVE** în SETRo Hub. Un pachet cu un vehicul necunoscut, care nu este al tău sau nu este activ este refuzat (capitolul 7).

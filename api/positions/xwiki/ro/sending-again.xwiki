@@ -1,0 +1,10 @@
+= Retrimiterea =
+
+Un pachet poate fi retrimis așa cum este: pozițiile nu sunt declarate niciodată de două ori. Ce retrimiți depinde de răspuns:
+
+|=Răspuns|=Ce faci
+|**503** ##package-not-received##|Retrimite doar vehiculele din ##not_received##; cele din ##received## au intrat.
+|**503** ##service-unavailable##, **429**|Nu s-a primit nimic: retrimite pachetul mai târziu (după ##Retry-After## la un 429).
+|**Niciun răspuns** (timeout)|Retrimite pachetul. Un vehicul ale cărui poziții au fost procesate între timp este refuzat cu ##vehicles-refused## / ##positions-already-processed##: pozițiile lui au intrat; retrimite pachetul fără el. Un packet primit de două ori înainte de procesare este păstrat o singură dată.
+
+Trimite pozițiile fiecărui vehicul în ordine cronologică și folosește o întârziere crescătoare între încercări.

@@ -1,0 +1,28 @@
+= Erori =
+
+Refuzurile sunt ##application/problem+json## (RFC 9457) cu un ##code## stabil, prezent și în ##type## (##urn:problem-type:<code>##). Testează ##code##; ##title## și ##detail## sunt texte pentru oameni și se pot schimba.
+
+|=Stare|=Cod|=Semnificație
+|**400**|##bad-request##|Corpul nu este JSON sau nu este valid pentru ##Content-Encoding##-ul lui.
+|**401**|##invalid-api-key##|Cheia API lipsește, este necunoscută, revocată, expirată sau nu are scope-ul ##positions:write##.
+|**403**|##ip-not-allowed##|Cererea nu vine de la una dintre adresele tale IP înregistrate.
+|**403**|##mdp-suspended##, ##mdp-on-hold##, ##mdp-quarantined##, ##mdp-dropped##|Starea MDP-ului tău nu permite trimiterea acum (vezi ##GET /control## în SETRo Hub).
+|**413**|##content-too-large##|Un corp de peste 1 MiB sau de peste 16 MiB după decomprimare.
+|**415**|##unsupported-media-type##|Un ##Content-Encoding## diferit de gzip sau zstd.
+|**422**|##invalid-request##|Câmpuri invalide (##errors##: ##loc##, ##msg##) sau un vehicul trimis de două ori în pachet (##detail##).
+|**422**|##vehicles-refused##|Unul sau mai multe vehicule au fost refuzate; ##vehicles## dă codul fiecăruia (tabelul de mai jos).
+|**429**|##rate-limited##|Peste numărul tău de pachete sau poziții pe secundă; ##detail## spune care. Așteaptă ##Retry-After## secunde.
+|**429**|##too-many-requests##|Peste 3000 de cereri pe minut de la adresa IP. Așteaptă ##Retry-After## secunde.
+|**503**|##package-not-received##|O parte din pachet nu a fost primită: ##received## listează packeturile primite (ca un 200), ##not_received## vehiculele de retrimis.
+|**503**|##service-unavailable##|Nu s-a primit nimic: retrimite pachetul mai târziu.
+
+== Vehicule refuzate ==
+
+La ##vehicles-refused##, fiecare intrare din ##vehicles## are un ##vehicle_id## și un ##code##:
+
+|=Codul vehiculului|=Semnificație|=Ce faci
+|##vehicle-unknown##|Nu este unul dintre vehiculele tale.|Verifică id-ul vehiculului.
+|##vehicle-not-active##|Vehiculul nu este ACTIVE în SETRo Hub.|Așteaptă înregistrarea lui sau activează-l în SETRo Hub.
+|##positions-already-processed##|Pozițiile lui încep înainte de ##after##, ultima poziție procesată a vehiculului: au fost deja procesate (de exemplu, un pachet retrimis).|Trimite doar poziții ulterioare lui ##after##.
+
+Ordinea în timp a pozițiilor se verifică la validare, nu la primire: pozițiile în afara ordinii sunt eliminate la validare. Prin urmare, codurile ##positions-out-of-order## și ##vehicles-busy##, descrise în specificație pentru o verificare la primire, nu sunt trimise.

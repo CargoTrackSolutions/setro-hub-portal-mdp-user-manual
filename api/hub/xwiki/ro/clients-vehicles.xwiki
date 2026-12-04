@@ -1,0 +1,137 @@
+= Clienți și vehicule =
+
+== Clienți ==
+
+Un client este compania sau persoana fizică ale cărei vehicule le înregistrezi. Înregistrează mai întâi clientul: un vehicul are nevoie de id-ul clientului său (##client_id##).
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/clients##|##clients:read##|Clienții tăi. Filtre: ##q## (nume sau cod fiscal), ##sort## (implicit ##name##, ##country##, ##tax_id##, ##created_at##, ##status##), ##direction##, ##include_removed## (și clienții șterși, listați la final)
+|##POST /api/1.1/clients##|##clients:write##|Adaugă un client → 202 cu id-ul lui; apare imediat în listă
+|##GET /api/1.1/clients/{client_id}##|##clients:read##|Un client cu starea lui și numărul vehiculelor sale
+|##PATCH /api/1.1/clients/{client_id}##|##clients:write##|Modifică un client, șterge-l sau restaurează-l → 202 cu id-ul lui
+
+|=Câmp al clientului|=Descriere
+|##name##|Obligatoriu la creare, 1 până la 255 de caractere.
+|##country##|Obligatoriu la creare, două litere, de exemplu ##RO##.
+|##tax_id##|Obligatoriu la creare. Normalizat la majuscule, fără spații. Pentru o companie, codul de TVA cu prefixul de țară din două litere și 2 până la 14 litere sau cifre, de exemplu ##RO18273641##; pentru o persoană fizică, codul numeric personal: 13 cifre, fără prefix de țară, de exemplu ##1850101123456##.
+|##phone##|Obligatoriu la creare, telefonul de contact, 1 până la 50 de caractere.
+|##email##|Obligatoriu la creare, e-mailul de contact, 3 până la 255 de caractere.
+|##city##, ##county##|Obligatorii la creare, 1 până la 100 de caractere fiecare.
+|##address##|Obligatoriu la creare, 1 până la 500 de caractere.
+|##status##|Doar citire, în listă: ##ACTIVE## sau ##INACTIVE## pentru un client șters.
+
+Clienții adăugați înainte ca aceste câmpuri să devină obligatorii au ##null## la ##phone##, ##email##, ##city##, ##county## și ##address##.
+
+{{code language="bash"}}
+curl -X POST https://<host>/api/1.1/clients \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Idempotency-Key: 3b7e1d2a-5c4f-4e8a-9d21-7a6b0c3e4f58" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Example Transport SRL", "country": "RO", "tax_id": "RO18273641",
+        "phone": "+40721234567", "email": "office@example.ro",
+        "city": "Cluj-Napoca", "county": "Cluj", "address": "Str. Fabricii nr. 12" }'
+
+202 Accepted
+{ "id": "<client id>" }
+{{/code}}
+
+* 409 dacă MDP-ul tău are deja un client activ cu acest cod fiscal; 422 pentru câmpuri invalide.
+* Un client arată câte vehicule are: ##vehicles## (inclusiv cele radiate), ##vehicles_active##, ##vehicles_registering## (VALIDATING și REGISTERING) și ##vehicles_with_errors## (ERROR și DUPLICATE), plus ##can_delete##: true când nu are niciun vehicul care să nu fie DEREGISTERED.
+
+**Modificarea, ștergerea și restaurarea unui client.** ##PATCH /clients/{client_id}## modifică câmpurile trimise (##name##, ##country##, ##tax_id##, ##phone##, ##email##, ##city##, ##county##, ##address##; niciunul nu poate fi golit), ##status##-ul lui sau ambele; se salvează imediat (202 cu id-ul clientului).
+
+* ##status##: ##INACTIVE## șterge clientul (ștergere logică). Iese din listă (reapare cu ##include_removed=true##), iar codul lui fiscal poate fi adăugat din nou. Este refuzat (409) cât timp clientul are un vehicul care nu este DEREGISTERED. Trimis din nou pentru un client inactiv, nu schimbă nimic, deci poate fi reîncercat în siguranță.
+* ##status##: ##ACTIVE## restaurează un client inactiv; 409 dacă alt client activ are codul lui fiscal. Un client inactiv poate fi editat doar împreună cu ##status##: ##ACTIVE## (altfel 404).
+* Un ##reason## (1 până la 500 de caractere) este obligatoriu împreună cu ##status## și se păstrează în jurnalul de audit. Când câmpurile și ##status## vin în aceeași cerere, câmpurile se modifică primele.
+* 409 dacă noul cod fiscal aparține altui client activ al MDP-ului tău; 422 pentru câmpuri invalide sau când nu există nimic de modificat.
+
+{{code language="http"}}
+PATCH /api/1.1/clients/{client_id}
+{ "status": "INACTIVE", "reason": "Client contract ended" }
+{{/code}}
+
+== Stările vehiculului ==
+
+##status## este starea vehiculului în Hub, iar ##obu_status## starea OBU-ului său. Positions API acceptă poziții doar pentru vehicule ACTIVE; ##status_reason## spune de ce un vehicul a fost refuzat sau pus în carantină.
+
+|=Stare|=OBU|=Semnificație
+|**VALIDATING**|INACTIVE|Cererea de înregistrare a fost primită și așteaptă să fie trimisă la TollRo.
+|**REGISTERING**|INACTIVE|Înregistrarea a fost trimisă la TollRo și așteaptă răspunsul.
+|**ACTIVE**|ACTIVE|Înregistrat în TollRo; pozițiile sunt acceptate.
+|**SUSPENDED**|INACTIVE|Suspendat în Hub de MDP sau pus în carantină de CargoTrack (##status_reason##).
+|**INACTIVE**|INACTIVE|Dezactivat în Hub de MDP sau înregistrare refuzată de TollRo (##status_reason##).
+|**ERROR**|neschimbat|TollRo a refuzat o editare sau o radiere (##status_reason##).
+|**DEREGISTERED**|INACTIVE|Șters din TollRo; apare încă în listă, doar pentru citire.
+|**DUPLICATE**|–|Rezervat, nefolosit: un vehicul pe care TollRo îl cunoaște deja este refuzat ca INACTIVE.
+
+== Endpointuri ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/vehicles##|##vehicles:read##|Listă. Filtre: ##status## (repetă parametrul), ##client_id##, ##q## (număr de înmatriculare, VIN sau număr OBU). Sortare: ##sort## (implicit ##updated_at##, ##plate##, ##client##, ##status##, ##obu_no##) și ##direction##; vehiculele radiate apar la final, cu excepția sortării după stare
+|##POST /api/1.1/vehicles##|##vehicles:write##|Înregistrează un vehicul → 202
+|##GET /api/1.1/vehicles/{vehicle_id}##|##vehicles:read##|Un vehicul cu starea lui, starea OBU și ultimul refuz
+|##PATCH /api/1.1/vehicles/{vehicle_id}##|##vehicles:write##|Editează (motiv obligatoriu) → 202
+|##DELETE /api/1.1/vehicles/{vehicle_id}##|##vehicles:write##|Radiază din TollRo (motiv obligatoriu) → 202
+|##PUT /api/1.1/vehicles/{vehicle_id}/hub-status##|##vehicles:write##|Activează, suspendă sau dezactivează în Hub (motiv obligatoriu) → 202
+|##POST /api/1.1/vehicles/{vehicle_id}/registration##|##vehicles:write##|Retrimite înregistrarea → 202
+|##GET /api/1.1/vehicles/{vehicle_id}/documents##|##vehicles:read##|Documentele unui vehicul
+|##POST /api/1.1/vehicles/{vehicle_id}/documents##|##vehicles:write##|Încarcă un document → 202
+|##GET /api/1.1/vehicles/{vehicle_id}/documents/{document_id}/content##|##vehicles:read##|Descarcă un document
+
+== Înregistrarea ==
+
+##POST /vehicles## salvează cererea; răspunsul este **202** cu ##id##-ul vehiculului și starea VALIDATING. Păstrează id-ul: identifică vehiculul în toate apelurile ulterioare și în Positions API. Vehiculul apare imediat în listă, apoi trece prin:
+
+##VALIDATING## → ##REGISTERING## → ##ACTIVE## sau ##INACTIVE## (refuzat de TollRo, cu ##status_reason##)
+
+|=Câmp|=Descriere
+|##mdp_id##|Obligatoriu. Id-ul tău (##mdp_id## din ##GET /me##).
+|##client_id##|Obligatoriu. Unul dintre clienții tăi.
+|##plate##|Obligatoriu. Normalizat (majuscule, fără spații sau cratime), 3 până la 20 de caractere.
+|##country##|Obligatoriu, două litere.
+|##vin##|Obligatoriu, 17 caractere, fără I, O și Q.
+|##category##|Obligatoriu: ##I## (3,5 până la 7,5 t), ##II## (7,5 până la 12 t) sau ##III## (12 t și peste). Trebuie să corespundă masei.
+|##euro_norm##|Obligatoriu, unul dintre ##EURO_6##, ##EURO_5##, ##EURO_4##, ##EURO_3##, ##EURO_2##, ##EURO_1##, ##EURO_0##, ##EEV##, ##NON_EURO##, ##ELECTRIC## (zero emisii). Alte scrieri ale unei norme, ca ##Euro 6## sau ##euro6##, sunt citite și salvate ca valoarea din listă.
+|##obu_no##|Obligatoriu, 5 până la 64 de caractere, generat de MDP-ul tău: începe cu prefixul tău OBU (4 cifre date de CargoTrack, ##obu_prefix## din ##GET /partner##); prin convenția CargoTrack, restul este un contor de 8 cifre hexazecimale majuscule, de exemplu ##100100000A1F##. Se verifică doar prefixul: fără el, sau cât timp MDP-ul tău nu are încă prefix, răspunsul este 422.
+|##mass_kg##, ##axles##, ##certificate_series##, ##obu_model##, ##obu_valid_until##|Opționale.
+
+* 409 dacă VIN-ul sau numărul OBU aparține altui vehicul (răspunsul nu spune cui); fac excepție propriile vehicule DEREGISTERED.
+* 422 pentru câmpuri invalide, de exemplu o categorie care nu corespunde masei.
+* Urmărește vehiculul cu ##GET /vehicles/{vehicle_id}## (##status##, ##obu_status##, ##status_reason##) până devine ACTIVE sau INACTIVE. Cât timp TollRo nu este disponibil, cererea așteaptă și este reîncercată.
+
+{{code language="bash"}}
+curl -X POST https://<host>/api/1.1/vehicles \
+  -H "Authorization: Bearer <access_token>" \
+  -H "Idempotency-Key: 6f1c2a3e-9b1d-4c55-8a7e-2f0d5b1c9e11" \
+  -H "Content-Type: application/json" \
+  -d '{ "mdp_id": "<your mdp_id>", "client_id": "<client id>",
+        "plate": "B123ABC", "country": "RO", "vin": "WDB9634031L123456",
+        "category": "III", "mass_kg": 40000, "axles": 5,
+        "euro_norm": "EURO_6", "obu_no": "100100000A1F" }'
+
+202 Accepted
+Location: /api/1.1/vehicles/<id>
+{ "id": "<id>", "status": "VALIDATING" }
+{{/code}}
+
+== Editarea ==
+
+##PATCH /vehicles/{vehicle_id}## modifică categoria, masa, norma Euro, seria certificatului sau OBU-ul; sunt obligatorii un ##reason## și cel puțin un câmp. Numărul de înmatriculare, VIN-ul și țara nu pot fi modificate. Un număr OBU nou respectă regula de la înregistrare. Răspunsul este 202; vehiculul arată modificarea după ce TollRo a acceptat-o, iar un refuz îl trece în ERROR cu motivul. 409 dacă vehiculul este DEREGISTERED sau noul număr OBU aparține altui vehicul; 503 dacă cererea nu a putut fi pusă în coadă (reîncearcă).
+
+== Suspendare, dezactivare și radiere ==
+
+* ##PUT /vehicles/{vehicle_id}/hub-status## stabilește dacă Hub-ul acceptă pozițiile vehiculului: ACTIVE, SUSPENDED sau INACTIVE (ultimele două fac OBU-ul INACTIVE). Un ##reason## este obligatoriu. Este permis pentru un vehicul înregistrat în TollRo care este ACTIVE, SUSPENDED sau INACTIVE; noua stare apare în câteva secunde.
+* ##DELETE /vehicles/{vehicle_id}## șterge vehiculul din TollRo; un ##reason## în corpul JSON este obligatoriu. Este permis pentru un vehicul SUSPENDED, INACTIVE sau ERROR al cărui OBU este inactiv: suspendă-l sau dezactivează-l mai întâi. Vehiculul devine apoi DEREGISTERED, sau ERROR cu motivul când TollRo refuză (radiază-l din nou). Rămâne în listă și își păstrează id-ul.
+* O înregistrare care nu a ajuns la TollRo la o zi după ce a fost cerută (încă VALIDATING sau REGISTERING) poate fi radiată imediat: devine DEREGISTERED doar în Hub.
+
+== Retrimiterea unei înregistrări ==
+
+##POST /vehicles/{vehicle_id}/registration## retrimite, cu datele salvate, înregistrarea unui vehicul pe care TollRo l-a refuzat (INACTIVE) sau care a fost radiat (DEREGISTERED). Este **același vehicul**: același id, istoric și poziții. Revine în VALIDATING și continuă ca o înregistrare nouă. 409 dacă vehiculul nu este nici INACTIVE, nici DEREGISTERED.
+
+{{info title="Același vehicul sau vehicul nou"}}
+Înregistrarea din nou a unui vehicul DEREGISTERED cu ##POST /vehicles## creează un vehicul **nou**, cu un id nou: cel vechi rămâne DEREGISTERED cu istoricul lui, iar pozițiile noi le trimiți sub id-ul nou. ##POST /vehicles/{vehicle_id}/registration## păstrează același vehicul.
+{{/info}}
+
+== Documente ==
+
+##POST /vehicles/{vehicle_id}/documents## încarcă un document (multipart: ##document_type## și ##file##); este salvat și listat imediat (202). Tipuri: ##REGISTRATION_CERTIFICATE##, ##CONFORMITY_CERTIFICATE##, ##LEASING_CONTRACT##, ##OTHER##. Tipul unui fișier se detectează din conținut și trebuie să fie PDF, PNG, JPEG, GIF, WebP sau text simplu; cel mult 10 MiB per fișier (413 peste, 415 pentru alt tip). Un fișier al cărui conținut nu mai este disponibil răspunde 410 ##stored-file-missing##.

@@ -1,0 +1,15 @@
+= Integration checklist =
+
+(% class="checklist" %)
+* Technical account created with its own key pair; the private key never leaves your systems
+* Client assertion signed with a new ##jti## and an ##exp## of at most 5 minutes; a new token requested before the 15 minutes end
+* Key renewal planned before the 12 months end (add the new key, switch, revoke the old one)
+* API key stored securely at creation (it is shown once); renewal planned before its 12 months end
+* ##Idempotency-Key## on every creating operation, and the same key on retries
+* 202 handled as asynchronous: the vehicle read until its status is final
+* Windows respect the 7-day maximum; data older than 35 days is not expected
+* Time zones checked for every day parameter (UTC or Europe/Bucharest)
+* Clients registered before their vehicles; ##obu_no## built from the OBU prefix of ##GET /partner##
+* 429 (##Retry-After##) and 503 handled with a growing delay
+* Rejection rules fetched and mapped to your own messages
+* Monitoring: blocked attempts, inbox, SLA and p95 freshness

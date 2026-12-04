@@ -1,0 +1,9 @@
+= Typical integration journey =
+
+(% class="steps" %)
+1. **Onboard:** CargoTrack whitelists your MDP, gives you the addresses of the environments and registers your IP addresses.
+1. **Sign in** to the SETRo Hub API with a technical account (see the SETRo Hub API Integration Guide).
+1. **Create an API key** in the SETRo Hub (##POST /api-keys##) and store it safely.
+1. **Register your clients and vehicles** in the SETRo Hub and wait until the vehicles are ACTIVE. Keep the id of every vehicle: it is the ##vehicle_id## of the packages.
+1. **Send positions** to the Positions API (chapter 5).
+1. **Follow the results** in the SETRo Hub: the timeline of a package (##correlation_id##), the declarations and the validation rules (chapter 6).

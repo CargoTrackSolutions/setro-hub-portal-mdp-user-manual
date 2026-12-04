@@ -1,0 +1,22 @@
+= Declarations and traceability =
+
+A //declaration// is a toll declaration built from the positions of a vehicle and sent to CNAIR. Positions and declarations are kept **35 days**; the valid kilometres per day are kept 5 years.
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/declarations##|##vehicles:read##|Declarations whose first position is in ##[from, to)##, latest first: sent, accepted, rejected or dropped. Filters: ##vehicle_id##, ##status##. Window at most 7 days (default: the last 24 hours)
+|##GET /api/1.1/declarations/{declaration_id}##|##vehicles:read##|A declaration with its evidence: its packets, the packages they were sent in, the processing steps and everything CNAIR answered
+|##GET /api/1.1/vehicles/{vehicle_id}/declarations##|##vehicles:read##|The declarations of one vehicle with the last outcome of each
+|##GET /api/1.1/vehicles/{vehicle_id}/timeline##|##vehicles:read##|The steps the positions of a vehicle went through: received, validated, rejected, declared. Filters: ##declaration_id##, ##correlation_id##
+|##GET /api/1.1/vehicles/{vehicle_id}/packages##|##vehicles:read##|The packets of a vehicle with positions measured on a UTC day (default today)
+|##GET /api/1.1/vehicles/{vehicle_id}/route##|##vehicles:read##|The validated positions in ##[from, to)##, at most 7 days, for a map. Filter: ##packet_id##
+|##GET /api/1.1/vehicles/{vehicle_id}/tolls##|##vehicles:read##|The valid kilometres per Romanian calendar day for the last days (1 to 366, default 30)
+
+{{info title="Package and packet"}}
+A **package** is one ##POST /positions## request to the Positions API, identified by the ##X-Correlation-ID## of its answer. A **packet** is the share of one vehicle in a package, identified by the ##packet_id## the answer gives per vehicle. ##correlation_id## of ##/timeline## takes a package id, ##packet_id## of ##/route## a packet id; ##source_correlation_ids## of a declaration are the packages it declares.
+{{/info}}
+
+* A declaration still being built is not listed; 404 if it is not stored or older than 35 days.
+* Declaration statuses: ##sent## (waiting for CNAIR's verdict), ##accepted## (verdict VALID, AckAdu code 2), ##rejected## (AckAdu 3 or 4, or a refused send; ##reason## says why) and ##dropped## (never sent because the MDP's transmission was stopped).
+* ##/route##: above 3000 positions the route is thinned evenly (first and last kept) and ##sampled## is true. Each point has the ##state## of its declaration when available.
+* ##/tolls## counts the declarations accepted by CNAIR per day; days without one are left out. The distance is an estimate (straight legs between positions).
+* 503 means temporarily unavailable: retry later.

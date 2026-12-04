@@ -1,0 +1,55 @@
+{
+  "id": "positions-api",
+  "version": "1.3",
+  "date": "04.12.2026",
+  "layout": "continuous",
+  "header": "title",
+  "pageNumbers": "of",
+  "tocDepth": 1,
+  "output": "dist/api/positions/SETRo_Positions_API_Integration_Guide_v{version}_{LANG}.pdf",
+  "openapi": {
+    "url": "https://test-hub-positions-api.setreportal.ro/openapi.json",
+    "reviewed": "1.0.5",
+    "prefix": "/api/v1_0",
+    "checkAgainst": ["positions-api", "hub-api"]
+  },
+  "chapters": ["overview", "conventions", "access", "journey", "sending", "answer", "errors", "sending-again", "checklist", "contacts"],
+  "en": {
+    "docName": "SETRo Positions API · Integration Guide · v{version}",
+    "pdfTitle": "SETRo Positions API – Integration Guide v{version}",
+    "eyebrow": "Integration guide for MDP · Main Data Providers",
+    "title": "SETRo Positions API",
+    "subtitle": "Access, package formats, answers, errors and sending again: how an MDP (Main Data Provider) uploads the positions of its vehicles to CargoTrack's TollRo platform.",
+    "meta": {
+      "Version": "{version} · {dateText}",
+      "API version covered": "Positions API {api} (path version v1_0)",
+      "Audience": "Developers of MDPs (Main Data Providers) sending vehicle positions to CargoTrack",
+      "Test environment": "{host}",
+      "Production environment": "Address given by your CargoTrack contact during onboarding",
+      "Specification": "openapi.json, delivered together with this guide",
+      "Availability": "Not public: for whitelisted MDPs only"
+    },
+    "toc": "Contents",
+    "footerLeft": "CARGO TRACK SOLUTIONS SRL · SETRo Positions API · Integration Guide · v{version}",
+    "dateText": "December 2026"
+  },
+  "ro": {
+    "docName": "SETRo Positions API · Ghid de integrare · v{version}",
+    "pdfTitle": "SETRo Positions API – Ghid de integrare v{version}",
+    "eyebrow": "Ghid de integrare pentru MDP · Main Data Providers",
+    "title": "SETRo Positions API",
+    "subtitle": "Acces, formatele pachetelor, răspunsuri, erori și retrimitere: cum încarcă un MDP (Main Data Provider) pozițiile vehiculelor sale în platforma TollRo a CargoTrack.",
+    "meta": {
+      "Versiune": "{version} · {dateText}",
+      "Versiunea API": "Positions API {api} (versiunea din cale v1_0)",
+      "Public": "Dezvoltatorii MDP-urilor (Main Data Providers) care trimit pozițiile vehiculelor către CargoTrack",
+      "Mediu de test": "{host}",
+      "Mediu de producție": "Adresa primită de la persoana de contact CargoTrack la onboarding",
+      "Specificație": "openapi.json, livrat împreună cu acest ghid",
+      "Disponibilitate": "Nepublic: doar pentru MDP-urile aprobate (whitelist)"
+    },
+    "toc": "Cuprins",
+    "footerLeft": "CARGO TRACK SOLUTIONS SRL · SETRo Positions API · Ghid de integrare · v{version}",
+    "dateText": "Decembrie 2026"
+  }
+}

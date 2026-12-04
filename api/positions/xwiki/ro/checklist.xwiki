@@ -1,0 +1,12 @@
+= Lista de verificare a integrării =
+
+(% class="checklist" %)
+* Cheia API păstrată în siguranță și trimisă în ##X-API-Key##; reînnoirea ei planificată înainte să treacă cele 12 luni
+* Cereri trimise prin HTTPS, doar de la adrese IP înregistrate
+* Poziții trimise doar pentru vehicule ACTIVE, în ordine cronologică pe vehicul, cu viteză
+* Pachete în limita a 100 de vehicule, 1000 de poziții pe vehicul și 1 MiB (16 MiB decomprimat); forma compactă cu gzip pentru volume mari
+* Momente de timp în UTC sau cu offset explicit
+* Refuzurile tratate după ##code##; ##vehicles-refused## tratat vehicul cu vehicul
+* 429 (##Retry-After##) și 503 tratate; retrimise doar vehiculele din ##not_received##
+* ##X-Correlation-ID## și ##packet_id## înregistrate pentru fiecare pachet
+* Rezultatele validării urmărite în SETRo Hub și puse în corespondență cu propriile tale mesaje (regulile de respingere)

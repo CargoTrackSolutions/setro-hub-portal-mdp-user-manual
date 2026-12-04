@@ -1,0 +1,56 @@
+= Suport, amenzi și financiar =
+
+== Tichete ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/tickets##|##tickets:read##|Tichetele tale, cele mai noi primele. Filtre: ##status## (repetă), ##priority##, ##category##, ##overdue##, ##q##
+|##POST /api/1.1/tickets##|##tickets:write##|Deschide un tichet (multipart) → 202 cu id-ul lui și termenul primului răspuns
+|##GET /api/1.1/tickets/{ticket_id}##|##tickets:read##|Un tichet cu numărul de înmatriculare al vehiculului și fișierele lui
+|##PATCH /api/1.1/tickets/{ticket_id}##|##tickets:write##|Marchează ca RESOLVED unul dintre tichetele tale deschise
+|##GET /api/1.1/tickets/{ticket_id}/messages##|##tickets:read##|Conversația, cele mai vechi mesaje primele
+|##POST /api/1.1/tickets/{ticket_id}/messages##|##tickets:write##|Răspunde (multipart: ##body##, opțional ##files##) → 202
+|##GET /api/1.1/tickets/{ticket_id}/attachments/{attachment_id}/content##|##tickets:read##|Descarcă un fișier
+
+* Stări: ##NEW##, ##IN_PROGRESS##, ##AWAITING_MDP##, ##RESOLVED##, ##CLOSED##. Termenul primului răspuns (##due_at##) după prioritate: URGENT 2 ore, HIGH 8 ore, NORMAL 24 de ore.
+* ##body## are cel puțin 10 caractere (opțional, ca note, pentru FINE); cel mult 5 fișiere, PDF, PNG, JPEG, GIF, WebP sau text simplu, de 10 MiB fiecare.
+* Un răspuns redeschide un tichet RESOLVED, iar unul AWAITING_MDP revine în IN_PROGRESS; un tichet CLOSED refuză răspunsurile (409).
+
+|=Categorie|=vehicle_id|=title|=Obligatoriu în plus
+|**FINE**|obligatoriu|opțional|##fine## (suma, numărul procesului-verbal, data, locul) și un fișier: documentul amenzii
+|**VEHICLE_REGISTRATION**|obligatoriu|opțional|–
+|**TOLLING_AMOUNT**|obligatoriu|opțional|–
+|**INVOICE_FINANCE**|opțional|opțional|–
+|**TECHNICAL_API**|opțional|obligatoriu|–
+|**ACCOUNT_ACCESS**|opțional|obligatoriu|–
+|**OTHER**|opțional|obligatoriu|–
+
+Nicio categorie nu definește câmpuri ##details##: trimite ##{}## sau omite-l. ##fine##-ul unui tichet FINE este un obiect JSON trimis ca text:
+
+{{code language="json"}}
+{"amount": {"amount": "250.00", "currency": "RON"}, "notice_number": "AB123456",
+ "occurred_at": "2026-11-20", "location": "DN1 km 32"}
+{{/code}}
+
+== Amenzi și reclamații ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/fines##|##fines:read##|Amenzile tale, cele mai recente primele. Filtru: ##status## (NEW, CLAIM, CLOSED)
+|##GET /api/1.1/fines/{fine_id}##|##fines:read##|O amendă
+|##GET /api/1.1/claims##|##fines:read##|Reclamațiile tale, cu termenul de contestare cel mai târziu primele, fără dovezi
+|##GET /api/1.1/claims/{claim_id}##|##fines:read##|O reclamație cu dovezile ei
+|##POST /api/1.1/claims/{claim_id}/evidence##|##fines:write##|Încarcă un document doveditor (multipart: ##file##) → 202; 409 dacă reclamația este închisă
+|##GET /api/1.1/claims/{claim_id}/evidence/{evidence_id}/content##|##fines:read##|Descarcă o dovadă
+|##POST /api/1.1/claims/{claim_id}/contest##|##fines:write##|Contestă cauza o singură dată, cu un motiv → 202; reclamația revine în EVIDENCE
+
+Contestarea este permisă cât timp reclamația este atribuită MDP-ului tău, nu a mai fost contestată și nu este încă RESOLVED.
+
+== Poziția comercială, facturi și onboarding ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/partner/commercial##|##finance:read##|Expunerea ta și componentele ei față de limita de avertizare și limita de credit (RON), plus perioada de preaviz, dacă una este în curs
+|##GET /api/1.1/partner/invoices##|##finance:read##|Facturile CargoTrack către MDP-ul tău, cu scadența cea mai târzie primele
+|##GET /api/1.1/onboarding##|##requests:read##|Etapa ta de onboarding, fișa de evaluare și jurnalul pașilor ei
+
+== Căutare ==
+
+##GET /search?q=## (2 până la 64 de caractere) returnează cel mult 5 rezultate pe tip: vehicule (număr de înmatriculare, VIN sau număr OBU), declarații (id-ul care începe cu textul, cel puțin 8 caractere), amenzi și reclamații (un număr ca 1001, FN-1001, CLM-1001, numărul de înmatriculare sau numărul procesului-verbal al unei amenzi, subiectul unei reclamații). Un tip pentru care nu ai permisiune nu dă rezultate, nu o eroare.

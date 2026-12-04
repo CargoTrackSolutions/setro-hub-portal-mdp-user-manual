@@ -1,0 +1,56 @@
+= Support, fines and finance =
+
+== Tickets ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/tickets##|##tickets:read##|Your tickets, newest first. Filters: ##status## (repeat), ##priority##, ##category##, ##overdue##, ##q##
+|##POST /api/1.1/tickets##|##tickets:write##|Open a ticket (multipart) → 202 with its id and the first reply deadline
+|##GET /api/1.1/tickets/{ticket_id}##|##tickets:read##|One ticket with its vehicle plate and files
+|##PATCH /api/1.1/tickets/{ticket_id}##|##tickets:write##|Mark one of your open tickets RESOLVED
+|##GET /api/1.1/tickets/{ticket_id}/messages##|##tickets:read##|The conversation, oldest first
+|##POST /api/1.1/tickets/{ticket_id}/messages##|##tickets:write##|Reply (multipart: ##body##, optional ##files##) → 202
+|##GET /api/1.1/tickets/{ticket_id}/attachments/{attachment_id}/content##|##tickets:read##|Download a file
+
+* Statuses: ##NEW##, ##IN_PROGRESS##, ##AWAITING_MDP##, ##RESOLVED##, ##CLOSED##. First reply deadline (##due_at##) by priority: URGENT 2 hours, HIGH 8 hours, NORMAL 24 hours.
+* ##body## has at least 10 characters (optional notes for FINE); at most 5 files, PDF, PNG, JPEG, GIF, WebP or plain text, 10 MiB each.
+* A reply reopens a RESOLVED ticket, and one AWAITING_MDP goes back to IN_PROGRESS; a CLOSED ticket refuses replies (409).
+
+|=Category|=vehicle_id|=title|=Also required
+|**FINE**|required|optional|##fine## (amount, notice number, date, location) and a file: the fine's document
+|**VEHICLE_REGISTRATION**|required|optional|–
+|**TOLLING_AMOUNT**|required|optional|–
+|**INVOICE_FINANCE**|optional|optional|–
+|**TECHNICAL_API**|optional|required|–
+|**ACCOUNT_ACCESS**|optional|required|–
+|**OTHER**|optional|required|–
+
+No category defines ##details## fields: send ##{}## or leave it out. The ##fine## of a FINE ticket is a JSON object sent as text:
+
+{{code language="json"}}
+{"amount": {"amount": "250.00", "currency": "RON"}, "notice_number": "AB123456",
+ "occurred_at": "2026-11-20", "location": "DN1 km 32"}
+{{/code}}
+
+== Fines and claims ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/fines##|##fines:read##|Your fines, latest first. Filter: ##status## (NEW, CLAIM, CLOSED)
+|##GET /api/1.1/fines/{fine_id}##|##fines:read##|One fine
+|##GET /api/1.1/claims##|##fines:read##|Your claims, latest contest deadline first, without the evidence
+|##GET /api/1.1/claims/{claim_id}##|##fines:read##|One claim with its evidence
+|##POST /api/1.1/claims/{claim_id}/evidence##|##fines:write##|Upload an evidence document (multipart: ##file##) → 202; 409 if the claim is closed
+|##GET /api/1.1/claims/{claim_id}/evidence/{evidence_id}/content##|##fines:read##|Download evidence
+|##POST /api/1.1/claims/{claim_id}/contest##|##fines:write##|Contest the cause once, with a reason → 202; the claim goes back to EVIDENCE
+
+Contesting is allowed while the claim is attributed to your MDP, not contested before and not yet RESOLVED.
+
+== Commercial position, invoices and onboarding ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/partner/commercial##|##finance:read##|Your exposure and its components against the warning and credit limits (RON), and the notice period if one is running
+|##GET /api/1.1/partner/invoices##|##finance:read##|CargoTrack's invoices to your MDP, latest due date first
+|##GET /api/1.1/onboarding##|##requests:read##|Your onboarding stage, scorecard and the log of its steps
+
+== Search ==
+
+##GET /search?q=## (2 to 64 characters) returns at most 5 results per kind: vehicles (plate, VIN or OBU number), declarations (the id starting with the text, at least 8 characters), fines and claims (a number such as 1001, FN-1001, CLM-1001, a fine's plate or notice number, a claim's subject). A kind you have no permission for gives no results, not an error.

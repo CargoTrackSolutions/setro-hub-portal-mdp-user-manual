@@ -1,0 +1,15 @@
+= Conventions =
+
+|=Topic|=Rule
+|**Environments**|Test (staging): ##{{{https://test-hub-positions-api.setreportal.ro}}}##. The production address is given to you by your CargoTrack contact during onboarding. In the examples, ##<host>## stands for the address of the environment. The machine-readable specification (##openapi.json##) is delivered together with this guide; it is also served at ##/openapi.json## on the API host (test: ##{{{https://test-hub-positions-api.setreportal.ro/openapi.json}}}##).
+|**Versioned path**|##/api/v1_0/…##. ##GET /health## gives the current path version (##api_version##) and the release (##version##)
+|**Format**|JSON. Large bodies are compressed with gzip or zstd
+|**IDs**|UUIDs
+|**Date and time**|Standard package: ISO 8601; a value without an offset is read as UTC. Compact package: epoch milliseconds (UTC)
+|**Package limits**|At most 100 vehicles per package and 1000 positions per vehicle; a body of at most 1 MiB, 16 MiB once decompressed
+|**Errors**|##application/problem+json## with a stable ##code## (chapter 7)
+|**Rate limits**|By default 20 packages and 2000 positions per second per MDP (a package counts its positions); your own limits, if agreed with CargoTrack, are in ##GET /partner## of the SETRo Hub API. Per IP address: at most 3000 requests per minute
+
+== Versions ==
+
+The path carries the API version. The changes of every release are listed in ##info.x-changelog## of the specification. An incompatible change comes with a new path version, announced to the MDPs together with the date the previous one stops being served. Until then, calls to an outdated version are answered with an ##X-API-Warning## header and a ##Link## to the successor (##rel="successor-version"##); after that date with **426** (##upgrade-required##).

@@ -7,8 +7,10 @@ import { demoAnswer } from './demo-data.mjs';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const HUB_URL = (process.env.HUB_URL ?? 'https://test-hub.setreportal.ro/').replace(/\/?$/, '/');
 export const STATE_FILE = path.join(ROOT, 'auth', 'state.json');      // session cookie – NOT to be committed
-export const SHOTS_DIR = path.join(ROOT, 'screenshots');
-export const I18N_DIR = path.join(ROOT, 'i18n');
+export const MANUAL_DIR = path.join(ROOT, 'manual');                    // the user manual: xwiki/, screenshots/, scenarios/, i18n/
+export const SHARED_DIR = path.join(ROOT, 'shared');                    // brand: fonts, logos, print.css, brand.css
+export const SHOTS_DIR = path.join(MANUAL_DIR, 'screenshots');
+export const I18N_DIR = path.join(MANUAL_DIR, 'i18n');
 
 // Portal language ids (localStorage key `hub.lang`, file i18n/<id>.json) -> suffix used in file names / XWiki
 export const LANGS = { en: 'en_US', ro: 'ro_RO' };

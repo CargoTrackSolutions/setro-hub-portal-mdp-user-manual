@@ -1,0 +1,23 @@
+= Răspunsul și ce urmează =
+
+Un pachet acceptat răspunde **200** cu câte o intrare pe vehicul: ##vehicle_id##, ##packet_id##, ##positions_count## și ##status## (##received##). Headerul de răspuns ##X-Correlation-ID## este id-ul întregului pachet: păstrează-l pentru fiecare pachet.
+
+{{code language="http"}}
+200 OK
+X-Correlation-ID: <package id>
+
+[{ "vehicle_id": "<vehicle id>", "packet_id": "<packet id>",
+   "positions_count": 3, "status": "received" }]
+{{/code}}
+
+{{info title="Acceptat nu înseamnă păstrat"}}
+Pachetul este verificat ca întreg la primire: un singur refuz refuză toate vehiculele pachetului și nimic din el nu se păstrează. După acceptare, pozițiile sunt validate: valorile, ordinea în timp după ultima poziție validată a vehiculului, încadrarea pe teritoriul României. Pozițiile care nu trec sunt eliminate atunci, inclusiv o poziție fără viteză. Prin urmare, un 200 nu înseamnă că fiecare poziție va fi declarată.
+{{/info}}
+
+După acceptare, pozițiile trec prin trei pași; pe fiecare îl poți urmări în SETRo Hub:
+
+* **Validare**, în câteva secunde: ##GET /vehicles/{vehicle_id}/timeline## cu ##correlation_id## = ##X-Correlation-ID## arată ce poziții au fost validate sau eliminate și de ce. ##GET /flow/rejection-rules## explică fiecare regulă și cum se corectează.
+* **Declarare:** pozițiile validate sunt declarate la CNAIR. ##GET /declarations## arată fiecare declarație.
+* **Verdictul CNAIR:** cod AckAdu 2 (VALID), 3 (INVALID) sau 4 (REJECTED), afișat pe declarație și în ##GET /flow##.
+
+Pozițiile nu sunt declarate niciodată de două ori. În mediul de producție, pozițiile unui MDP care nu este încă în producție (limitată) sunt validate și salvate, dar nu sunt declarate la CNAIR.

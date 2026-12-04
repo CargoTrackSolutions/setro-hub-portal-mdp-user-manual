@@ -1,0 +1,31 @@
+= Overview =
+
+The SETRo Positions API is the interface through which an MDP (Main Data Provider) uploads the GNSS positions of its vehicles to CargoTrack's TollRo service provider platform. CargoTrack validates the positions, builds toll declarations and sends them to CNAIR. Through the Positions API an MDP can:
+
+* upload packages of positions in a standard or a compact format,
+* receive, for every vehicle, the id of the accepted packet,
+* learn at once why a package was refused, vehicle by vehicle.
+
+Every request is scoped to the MDP of the API key: only its own vehicles can receive positions.
+
+{{info title="Access"}}
+The SETRo Positions API and this documentation are **not public**. They are available only to MDPs whitelisted by CargoTrack. Do not share this guide or the API addresses with third parties.
+{{/info}}
+
+== Two services ==
+
+|=Service|=Used for|=Guide
+|**SETRo Hub API**|Technical accounts, API keys, clients, vehicles, declarations, monitoring, support and finance|**SETRo Hub API Integration Guide**
+|**SETRo Positions API**|Uploading the positions of the vehicles|This guide
+
+The two services are used together. The API key and the vehicle ids used here come from the SETRo Hub, and what happened to the positions (validation, declarations, CNAIR's verdict) is read there. ##sales_partner_id##, where it appears, is your MDP's id: ##mdp_id## in the SETRo Hub API.
+
+== Package and packet ==
+
+A **package** is one upload request, identified by the ##X-Correlation-ID## header of its answer (given by the server). A **packet** is the share of one vehicle in a package; its id is the ##packet_id## the answer gives per vehicle. The same ids are used in the SETRo Hub API:
+
+|=Positions API|=SETRo Hub API
+|##X-Correlation-ID## (answer header): the package|##correlation_id## of ##GET /vehicles/{vehicle_id}/timeline##; ##source_correlation_ids## of ##GET /declarations/{declaration_id}##
+|##packet_id## (answer, per vehicle): the packet|##packet_id## of ##GET /vehicles/{vehicle_id}/packages## and ##GET /vehicles/{vehicle_id}/route##
+|##vehicle_id##|##vehicle_id## (the id returned when the vehicle was registered)
+|the MDP of the API key|##mdp_id##

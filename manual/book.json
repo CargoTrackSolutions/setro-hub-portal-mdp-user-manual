@@ -1,29 +1,68 @@
 {
+  "id": "manual",
   "version": "1.0",
   "date": "03.12.2026",
-  "chapters": ["sign-in", "home", "flow", "clients", "vehicles", "traceability", "declarations", "tickets", "finance", "fines", "control", "onboarding", "contracts", "access", "technical", "users", "audit", "evidence", "password"],
+  "layout": "chapters",
+  "header": "numbered",
+  "pageNumbers": "n",
+  "tocDepth": 2,
+  "images": "screenshots/{chapter}",
+  "output": "dist/manual/SETRo-Hub-User-Manual-{LANG}.pdf",
+  "chapters": [
+    "sign-in",
+    "home",
+    "flow",
+    "clients",
+    "vehicles",
+    "traceability",
+    "declarations",
+    "tickets",
+    "finance",
+    "fines",
+    "control",
+    "onboarding",
+    "contracts",
+    "access",
+    "technical",
+    "users",
+    "audit",
+    "evidence",
+    "password"
+  ],
   "en": {
     "docName": "SETRo Hub · User manual",
     "eyebrow": "User manual · MDP portal",
     "title": "SETRo Hub",
     "subtitle": "How an MDP (Main Data Provider) manages its clients, vehicles, declarations, tickets and finances in the SETRo Hub portal.",
-    "meta": { "Version": "{version}", "Web app": "SETRo Hub web app, build {build} of {released} · API {api}", "Audience": "The users of an MDP (Main Data Provider) in the SETRo Hub portal", "Date": "{date}" },
+    "meta": {
+      "Version": "{version}",
+      "Web app": "SETRo Hub web app, build {build} of {released} · API {api}",
+      "Audience": "The users of an MDP (Main Data Provider) in the SETRo Hub portal",
+      "Date": "{date}"
+    },
     "draftLabel": "Demo data",
     "draft": "The screenshots show demo data, not real clients or vehicles. Your screens can differ slightly if your web app is newer than the build above.",
     "toc": "Contents",
     "footerLeft": "CargoTrack · cargotrack.ro",
-    "dateText": "December 2026"
+    "dateText": "December 2026",
+    "pdfTitle": "SETRo Hub – User manual"
   },
   "ro": {
     "docName": "SETRo Hub · Manual de utilizare",
     "eyebrow": "Manual de utilizare · Portal MDP",
     "title": "SETRo Hub",
     "subtitle": "Cum își gestionează un MDP (Main Data Provider) clienții, vehiculele, declarațiile, tichetele și situația financiară în portalul SETRo Hub.",
-    "meta": { "Versiune": "{version}", "Aplicația web": "Aplicația web SETRo Hub, build {build} din {released} · API {api}", "Public": "Utilizatorii unui MDP (Main Data Provider) în portalul SETRo Hub", "Data": "{date}" },
+    "meta": {
+      "Versiune": "{version}",
+      "Aplicația web": "Aplicația web SETRo Hub, build {build} din {released} · API {api}",
+      "Public": "Utilizatorii unui MDP (Main Data Provider) în portalul SETRo Hub",
+      "Data": "{date}"
+    },
     "draftLabel": "Date demonstrative",
     "draft": "Capturile de ecran arată date demonstrative, nu clienți sau vehicule reale. Ecranele tale pot diferi puțin dacă aplicația ta web este mai nouă decât build-ul de mai sus.",
     "toc": "Cuprins",
     "footerLeft": "CargoTrack · cargotrack.ro",
-    "dateText": "Decembrie 2026"
+    "dateText": "Decembrie 2026",
+    "pdfTitle": "SETRo Hub – Manual de utilizare"
   }
 }

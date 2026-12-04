@@ -1,0 +1,36 @@
+= Convenții =
+
+|=Subiect|=Regulă
+|**Medii**|Test (staging): ##{{{https://test-hub-api.setreportal.ro}}}##. Adresa de producție o primești de la persoana de contact CargoTrack la onboarding. În exemple, ##<host>## ține locul adresei mediului. Specificația în format mașină (##openapi.json##) este livrată împreună cu acest ghid; este servită și la ##/openapi.json## pe hostul API (test: ##{{{https://test-hub-api.setreportal.ro/openapi.json}}}##).
+|**Cale cu versiune**|##/api/1.1/…##; endpointul de token este ##/oauth/token##
+|**Format**|JSON; cererea de token este form-encoded; încărcările sunt ##multipart/form-data##
+|**ID-uri**|UUID-uri
+|**Dată și oră**|ISO 8601 cu offset (##Z## este UTC). O fereastră este ##[from, to)##: începutul este inclus, sfârșitul nu
+|**Paginare**|##limit## (1 până la 500, implicit 50) și ##offset## (implicit 0); răspunsul este ##{items, total}##
+|**Erori**|##application/problem+json## cu un ##code## stabil (capitolul 10)
+|**Limite de rată**|Vezi secțiunea 2.4
+
+== Fusuri orare ==
+
+Fiecare parametru de zi sau oră și fiecare câmp de dată își numește fusul orar în specificație (##x-time-zone##). Fusurile diferă, așa că verifică-le:
+
+|=Parametru|=Fus orar
+|##from##, ##to##|Offsetul propriu al valorii (##Z##: UTC)
+|##day## din ##GET /vehicles/{id}/packages##|Zi UTC
+|##days## din ##GET /vehicles/{id}/tolls## și ##GET /partner##|Zile calendaristice românești (Europe/Bucharest)
+|##period## din ##GET /flow##|##today##: ziua românească de până acum, pe ore UTC; ##24h##: ore UTC; ##7d##: zile UTC
+
+== Operații asincrone ==
+
+Înregistrarea, editarea, suspendarea și radierea unui vehicul răspund **202 Accepted**: cererea este salvată și procesată în fundal. Headerul ##Location## al răspunsului este calea vehiculului (##GET /vehicles/{vehicle_id}##). Citește-o la câteva secunde, în limita de rată, până când starea este finală. Nu există un timp garantat: cât timp TollRo nu este disponibil, cererea așteaptă și este reîncercată.
+
+== Idempotență ==
+
+Trimite un header ##Idempotency-Key## (un UUID ales de tine) la fiecare operație care creează ceva și trimite aceeași cheie din nou când reîncerci după un timeout sau un răspuns 5xx: resursa este creată o singură dată, iar reîncercarea răspunde cu ea. Folosește o cheie nouă pentru fiecare resursă nouă. Operațiile: ##POST /vehicles##, ##/clients##, ##/tickets##, ##/tickets/{id}/messages##, ##/vehicles/{id}/documents##, ##/claims/{id}/evidence##, ##/claims/{id}/contest##, ##/mdps/{mdp_id}/requests##, ##/api-keys##, ##/technical-accounts## și ##/technical-accounts/{id}/keys##. O cheie deja folosită pentru resursa altei cereri răspunde 409 ##idempotency-key-reused##.
+
+== Limite de rată ==
+
+* ##POST /oauth/token##: cel mult 10 cereri pe minut per IP apelant.
+* Orice altă operație: cel mult 100 de cereri pe minut per IP apelant și operație.
+* Peste limită, răspunsul este 429 cu un header ##Retry-After## (secunde de așteptat).
+* Limitele de ingestie ale MDP-ului tău în Positions API sunt în ##GET /partner## (##rate_limits##; implicit 2000 de poziții și 20 de pachete pe secundă).

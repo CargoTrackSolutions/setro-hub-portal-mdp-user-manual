@@ -1,0 +1,9 @@
+= Parcursul tipic al integrării =
+
+(% class="steps" %)
+1. **Onboarding:** CargoTrack aprobă MDP-ul tău, îți dă adresele mediilor și îți înregistrează adresele IP.
+1. **Autentifică-te** în SETRo Hub API cu un cont tehnic (vezi SETRo Hub API – Ghid de integrare).
+1. **Creează o cheie API** în SETRo Hub (##POST /api-keys##) și păstreaz-o în siguranță.
+1. **Înregistrează-ți clienții și vehiculele** în SETRo Hub și așteaptă până când vehiculele sunt ACTIVE. Păstrează id-ul fiecărui vehicul: este ##vehicle_id##-ul din pachete.
+1. **Trimite pozițiile** către Positions API (capitolul 5).
+1. **Urmărește rezultatele** în SETRo Hub: cronologia unui pachet (##correlation_id##), declarațiile și regulile de validare (capitolul 6).

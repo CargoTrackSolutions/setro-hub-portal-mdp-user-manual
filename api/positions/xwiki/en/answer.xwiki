@@ -1,0 +1,23 @@
+= The answer and what follows =
+
+An accepted package answers **200** with one entry per vehicle: ##vehicle_id##, ##packet_id##, ##positions_count## and ##status## (##received##). The ##X-Correlation-ID## response header is the id of the whole package: keep it for every package.
+
+{{code language="http"}}
+200 OK
+X-Correlation-ID: <package id>
+
+[{ "vehicle_id": "<vehicle id>", "packet_id": "<packet id>",
+   "positions_count": 3, "status": "received" }]
+{{/code}}
+
+{{info title="Accepted is not kept"}}
+The package is checked as a whole when it is received: one refusal refuses every vehicle of the package, and nothing of it is kept. After acceptance the positions are validated: values, time order after the vehicle's last validated position, inside Romania. Positions that fail are dropped then, a position without speed included. A 200 therefore does not mean that every position will be declared.
+{{/info}}
+
+After acceptance, the positions go through three steps; you can follow each of them in the SETRo Hub:
+
+* **Validation**, within seconds: ##GET /vehicles/{vehicle_id}/timeline## with ##correlation_id## = the ##X-Correlation-ID## shows which positions were validated or dropped, and why. ##GET /flow/rejection-rules## explains every rule and how to fix it.
+* **Declaration:** the validated positions are declared to CNAIR. ##GET /declarations## shows each declaration.
+* **CNAIR's verdict:** AckAdu code 2 (VALID), 3 (INVALID) or 4 (REJECTED), shown on the declaration and in ##GET /flow##.
+
+Positions are never declared twice. On the production environment, the positions of an MDP not yet in (limited) production are validated and stored, but not declared to CNAIR.

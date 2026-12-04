@@ -77,3 +77,24 @@ p:has(> img) { break-inside: avoid; }
 .toc-row.l1 .n { color: var(--orange); margin-right: 4pt; }
 .toc-row.l2 { padding-left: 16pt; font-size: 9.5pt; }
 .toc-row.l2 .n { color: var(--blue); margin-right: 4pt; }
+
+/* ---- API guides (layout "continuous", see tools/books.mjs) ---- */
+main.continuous h1 { margin-top: 26pt; break-after: avoid; }
+main.continuous:first-child h1 { margin-top: 0; }
+a { color: var(--blue); text-decoration: none; }
+td code, th code { font-size: 8pt; overflow-wrap: normal; word-break: normal; }
+pre.code { font-size: 8.5pt; line-height: 12pt; }
+pre.code code { color: var(--deep); font-size: 8.5pt; }
+/* (% class="steps" %): numbered steps, orange number, thin line between */
+ol.steps { list-style: none; counter-reset: step; padding-left: 0; margin: 6pt 0 12pt; }
+ol.steps > li { counter-increment: step; position: relative; padding: 6pt 0 6pt 30pt; margin: 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 5pt; font-weight: 800; font-size: 11pt; color: var(--orange); }
+/* (% class="checklist" %): an empty box before every item */
+ul.checklist { list-style: none; padding-left: 0; margin: 6pt 0 12pt; }
+ul.checklist > li { position: relative; padding: 5pt 0 5pt 20pt; margin: 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+ul.checklist > li::before { content: ''; position: absolute; left: 0; top: 7.5pt; width: 9pt; height: 9pt; border: 1.2pt solid var(--blue); border-radius: 2pt; }
+/* contents with chapters only: larger rows with a line between */
+.toc-list.depth-1 .toc-row.l1 { font-size: 12pt; margin: 0; padding: 10pt 0; border-bottom: 1px solid var(--line); }
+.toc-list.depth-1 .toc-row .dots { border: 0; }
+.toc-list.depth-1 .toc-row .p { font-weight: 500; font-size: 9.5pt; }
+.toc-list.depth-1 .toc-row.l1 .n { display: inline-block; width: 28pt; }

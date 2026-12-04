@@ -1,0 +1,61 @@
+= Sending positions =
+
+== Standard package ==
+
+##POST /api/v1_0/positions##. The body is a JSON array of 1 to 100 vehicles; each vehicle carries 1 to 1000 positions.
+
+|=Field|=Type|=Description
+|##vehicle_id##|UUID, required|The vehicle's id in the SETRo Hub.
+|##positions##|array, required|1 to 1000 positions of the vehicle.
+|##latitude##, ##longitude##|number, required|Degrees.
+|##timestamp##|ISO 8601, required|Device time. A value without an offset is read as UTC.
+|##speed##|number|km/h, at least 0. Needed for the position to be kept: a position without it is accepted, then dropped at validation.
+|##altitude##|number|Meters.
+|##heading##|number|Degrees.
+|##horizontal_accuracy##|number|Meters.
+|##satellites##|integer|Satellites used. The misspelled ##satelites## is deprecated: accepted until the next API version, and ignored when ##satellites## is sent too.
+
+Only the types are checked when the package is received. The values are validated after acceptance (chapter 6).
+
+{{code language="bash"}}
+curl -X POST https://<host>/api/v1_0/positions \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '[{
+    "vehicle_id": "<vehicle id>",
+    "positions": [{
+      "latitude": 44.4268, "longitude": 26.1025, "altitude": 80,
+      "timestamp": "2026-11-10T10:00:00Z",
+      "heading": 90, "speed": 72.5,
+      "horizontal_accuracy": 3.5, "satellites": 9
+    }]
+  }]'
+{{/code}}
+
+== Compact package ==
+
+##POST /api/v1_0/positions/compact## takes the same package in a smaller form: per vehicle, one column per value, so each name is sent once instead of once per position. The n-th value of every column belongs to the n-th position. Access, checks, answer, refusals and sending again are those of the standard package.
+
+|=Column|=Description
+|##vehicle_id##|UUID, required.
+|##t##|Required. Device times as epoch milliseconds (UTC), 1 to 1000 values.
+|##lat##, ##lng##|Required. Latitudes and longitudes, degrees.
+|##spd##|Speeds, km/h, at least 0. A position without its speed is dropped at validation.
+|##alt##, ##hdg##, ##acc##, ##sat##|Optional: altitudes (m), headings (degrees), horizontal accuracies (m), satellites used.
+
+Leave out a column the device never measures, or put ##null## for the positions without the value. Every column present holds exactly one value per timestamp of ##t##, otherwise the answer is **422** ##invalid-request##.
+
+{{code language="json"}}
+[{
+  "vehicle_id": "<vehicle id>",
+  "t":   [1794304800000, 1794304801000, 1794304802000],
+  "lat": [44.4268, 44.4269, 44.4270],
+  "lng": [26.1025, 26.1027, 26.1029],
+  "hdg": [90, null, 90.5],
+  "spd": [72.5, 72.7, 72.9]
+}]
+{{/code}}
+
+== Compression ==
+
+Send large bodies with ##Content-Encoding: gzip## (or ##zstd##); the compact form compresses well. Another coding answers **415** ##unsupported-media-type##, a body that is not valid JSON or not valid for its coding **400** ##bad-request##, and a body over 1 MiB, or over 16 MiB once decompressed, **413** ##content-too-large##.

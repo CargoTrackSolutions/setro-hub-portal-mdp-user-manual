@@ -1,0 +1,31 @@
+= Prezentare generală =
+
+SETRo Positions API este interfața prin care un MDP (Main Data Provider) încarcă pozițiile GNSS ale vehiculelor sale în platforma TollRo a CargoTrack, furnizor de servicii de taxare. CargoTrack validează pozițiile, construiește declarațiile de taxare și le trimite la CNAIR. Prin Positions API, un MDP poate:
+
+* încărca pachete de poziții în format standard sau compact,
+* primi, pentru fiecare vehicul, id-ul packetului acceptat,
+* afla imediat, vehicul cu vehicul, de ce a fost refuzat un pachet.
+
+Fiecare cerere se limitează la MDP-ul cheii API: doar vehiculele lui proprii pot primi poziții.
+
+{{info title="Acces"}}
+SETRo Positions API și această documentație **nu sunt publice**. Sunt disponibile doar MDP-urilor aprobate (whitelist) de CargoTrack. Nu transmite acest ghid sau adresele API către terți.
+{{/info}}
+
+== Două servicii ==
+
+|=Serviciu|=Folosit pentru|=Ghid
+|**SETRo Hub API**|Conturi tehnice, chei API, clienți, vehicule, declarații, monitorizare, suport și financiar|**SETRo Hub API – Ghid de integrare**
+|**SETRo Positions API**|Încărcarea pozițiilor vehiculelor|Acest ghid
+
+Cele două servicii se folosesc împreună. Cheia API și id-urile vehiculelor folosite aici vin din SETRo Hub, iar ce s-a întâmplat cu pozițiile (validare, declarații, verdictul CNAIR) se citește acolo. ##sales_partner_id##, acolo unde apare, este id-ul MDP-ului tău: ##mdp_id## în SETRo Hub API.
+
+== Pachet și packet ==
+
+Un **pachet** este o cerere de încărcare, identificată prin headerul ##X-Correlation-ID## al răspunsului ei (dat de server). Un **packet** este partea unui vehicul dintr-un pachet; id-ul lui este ##packet_id##-ul pe care răspunsul îl dă pentru fiecare vehicul. Aceleași id-uri se folosesc în SETRo Hub API:
+
+|=Positions API|=SETRo Hub API
+|##X-Correlation-ID## (header al răspunsului): pachetul|##correlation_id## din ##GET /vehicles/{vehicle_id}/timeline##; ##source_correlation_ids## din ##GET /declarations/{declaration_id}##
+|##packet_id## (răspuns, pe vehicul): packetul|##packet_id## din ##GET /vehicles/{vehicle_id}/packages## și ##GET /vehicles/{vehicle_id}/route##
+|##vehicle_id##|##vehicle_id## (id-ul returnat la înregistrarea vehiculului)
+|MDP-ul cheii API|##mdp_id##

@@ -1,0 +1,11 @@
+= Parcursul tipic al integrării =
+
+(% class="steps" %)
+1. **Onboarding:** CargoTrack aprobă și creează MDP-ul tău și îți dă adresele mediilor; urmărește progresul cu ##GET /onboarding##.
+1. **Creează un cont tehnic** (secțiunea 3.2) și **autentifică-te**; verifică accesul cu ##GET /me##.
+1. **Creează o cheie API** (##POST /api-keys##) pentru Positions API. Păstreaz-o imediat: este afișată o singură dată.
+1. **Înregistrează-ți clienții** (##POST /clients##): fiecare vehicul aparține unui client.
+1. **Înregistrează vehiculele** (##POST /vehicles##) și încarcă documentele lor. Prefixul OBU îl găsești în ##GET /partner##.
+1. **Trimite pozițiile** către Positions API cu cheia API (vezi SETRo Positions API – Ghid de integrare).
+1. **Urmărește rezultatele:** cronologia, declarațiile, respingerile și starea de sănătate (##/vehicles/{id}/timeline##, ##/declarations##, ##/flow##, ##/partner##).
+1. **Operează:** tichete, amenzi și reclamații, cereri către CargoTrack, facturi.

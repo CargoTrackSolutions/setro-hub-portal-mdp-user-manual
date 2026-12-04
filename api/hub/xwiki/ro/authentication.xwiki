@@ -1,0 +1,72 @@
+= Autentificare =
+
+== Principii ==
+
+* API-ul este apelat de **conturile tehnice** ale sistemelor MDP-ului: mașină la mașină, fără persoană, fără parolă și fără al doilea factor.
+* Un cont tehnic se autentifică prin **OAuth 2.0 client credentials** și un client assertion semnat cu cheia sa privată (##private_key_jwt##, RFC 7523). Cheia privată nu părăsește niciodată sistemele tale.
+* Tokenul de acces este valabil **15 minute**. Nu există refresh token: autentifică-te din nou cu puțin înainte să expire.
+* Persoanele din MDP se autentifică în portalul SETRo Hub cu o parolă și o aplicație de autentificare. Acea autentificare nu face parte din acest API.
+
+== Creează un cont tehnic ==
+
+Generează o pereche de chei pentru sistemul tău: Ed25519 (##EdDSA##), P-256 (##ES256##) sau RSA de cel puțin 2048 de biți (##RS256##). Apoi un MDP Admin creează contul cu cheia **publică** (##POST /technical-accounts##, permisiunea ##api_clients:write##) și îi dă sistemului ##client_id##-ul și ##id##-ul cheii (##kid##).
+
+|=Câmp|=Descriere
+|##name##|Unic între conturile active ale MDP-ului, 1 până la 100 de caractere.
+|##role_id##|Unul dintre rolurile MDP din ##GET /roles##, ale cărui permisiuni le are și autorul. Contul poate face ce poate face un utilizator cu acel rol.
+|##allowed_networks##|Până la 20 de adrese sau rețele IPv4 ori IPv6 din care se conectează sistemul; absent sau gol: orice rețea.
+|##key##|##name##, ##algorithm## (##RS256##, ##ES256## sau ##EdDSA##) și ##public_key## (PEM, ##{{{-----BEGIN PUBLIC KEY-----}}}##).
+
+{{code language="http"}}
+POST /api/1.1/technical-accounts
+{
+  "name": "Fleet system production",
+  "role_id": "<role id from GET /roles>",
+  "allowed_networks": ["203.0.113.0/28"],
+  "key": { "name": "2026", "algorithm": "EdDSA",
+           "public_key": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----\n" }
+}
+{{/code}}
+
+* Cel mult 10 conturi active per MDP și 2 chei active per cont.
+* O cheie este valabilă 12 luni; inboxul din Hub te avertizează cu 30 de zile înainte să expire.
+* Acțiunile unui cont sunt înregistrate în jurnalul de audit sub numele lui.
+
+== Autentificarea ==
+
+(% class="steps" %)
+1. Construiește un **client assertion**: un JWT semnat cu cheia privată. Header: ##alg## (algoritmul cheii) și ##kid## (##id##-ul cheii). Claims: ##iss## și ##sub## = ##client_id##; ##aud## = URL-ul endpointului de token (##{{{https://<host>/oauth/token}}}##); ##iat## = acum; ##exp## = cel mult 5 minute mai târziu; ##jti## = o valoare nouă, unică (un assertion funcționează o singură dată).
+1. Trimite-l form-encoded la ##POST /oauth/token##.
+1. Apelează API-ul cu ##access_token##-ul din răspuns, ca ##Authorization: Bearer <access_token>##.
+
+{{code language="bash"}}
+curl -X POST https://<host>/oauth/token \
+  -d grant_type=client_credentials \
+  -d client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer \
+  -d client_assertion=<the signed JWT>
+
+{ "access_token": "eyJ...", "token_type": "bearer", "expires_in": 900 }
+{{/code}}
+
+Mai multe procese se pot autentifica în paralel, fiecare cu propriile assertion-uri. Cu puțin înainte să expire tokenul, semnează un assertion nou și cere din nou. Tokenul poartă permisiunile rolului contului; ##GET /me## le listează. O schimbare a rolului sau a rețelelor și o revocare se aplică chiar de la următorul apel, inclusiv pentru tokenurile curente.
+
+|=Stare|=Semnificație
+|**200**|Autentificat.
+|**401** ##invalid-client##|Assertion-ul a fost refuzat: semnătura, cheia, ##aud##, expirarea, un ##jti## deja folosit, rețeaua sau starea contului. Răspunsul nu spune care.
+|**422**|Câmpuri de formular invalide: alt ##grant_type## sau o valoare prea lungă.
+|**429**|Peste 10 cereri pe minut per IP apelant: așteaptă ##Retry-After## secunde.
+
+== Administrarea conturilor și cheilor ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/technical-accounts##|##api_clients:read##|Conturile tale tehnice cu cheile lor, cele mai noi primele
+|##POST /api/1.1/technical-accounts##|##api_clients:write##|Creează un cont cu prima lui cheie → 201
+|##GET /api/1.1/technical-accounts/{id}##|##api_clients:read##|Un cont cu cheile lui
+|##PATCH /api/1.1/technical-accounts/{id}##|##api_clients:write##|Redenumește, schimbă rolul sau rețelele permise (motiv obligatoriu)
+|##POST /api/1.1/technical-accounts/{id}/keys##|##api_clients:write##|Adaugă o cheie: pentru reînnoire sau rotație, adaugă cheia nouă, trece sistemul pe ea, apoi revocă-o pe cea veche
+|##POST /api/1.1/technical-accounts/{id}/keys/{key_id}/revoke##|##api_clients:write##|Revocă imediat o cheie (motiv obligatoriu)
+|##POST /api/1.1/technical-accounts/{id}/revoke##|##api_clients:write##|Revocă imediat contul și cheile lui (motiv obligatoriu); nu poate fi reactivat
+
+== Cine apelează ==
+
+##GET /me## returnează contul autentificat: MDP-ul lui (##mdp_id##), rolul și toate permisiunile pe care le acordă rolul. Nu necesită nicio permisiune.

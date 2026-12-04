@@ -1,0 +1,28 @@
+= Errors =
+
+Refusals are ##application/problem+json## (RFC 9457) with a stable ##code##, also in ##type## (##urn:problem-type:<code>##). Test the ##code##; ##title## and ##detail## are texts for people and may change.
+
+|=Status|=Code|=Meaning
+|**400**|##bad-request##|The body is not JSON, or not valid for its ##Content-Encoding##.
+|**401**|##invalid-api-key##|The API key is missing, unknown, revoked, expired or without the scope ##positions:write##.
+|**403**|##ip-not-allowed##|The request does not come from one of your registered IP addresses.
+|**403**|##mdp-suspended##, ##mdp-on-hold##, ##mdp-quarantined##, ##mdp-dropped##|The state of your MDP does not allow sending now (see ##GET /control## in the SETRo Hub).
+|**413**|##content-too-large##|A body over 1 MiB, or over 16 MiB once decompressed.
+|**415**|##unsupported-media-type##|A ##Content-Encoding## other than gzip or zstd.
+|**422**|##invalid-request##|Invalid fields (##errors##: ##loc##, ##msg##), or a vehicle sent twice in the package (##detail##).
+|**422**|##vehicles-refused##|One or more vehicles were refused; ##vehicles## gives the code of each (table below).
+|**429**|##rate-limited##|Over your packages or positions per second; ##detail## says which. Wait ##Retry-After## seconds.
+|**429**|##too-many-requests##|Over 3000 requests per minute from the IP address. Wait ##Retry-After## seconds.
+|**503**|##package-not-received##|Part of the package was not received: ##received## lists the packets that were (as a 200 does), ##not_received## the vehicles to send again.
+|**503**|##service-unavailable##|Nothing was received: send the package again later.
+
+== Refused vehicles ==
+
+With ##vehicles-refused##, each entry of ##vehicles## has a ##vehicle_id## and a ##code##:
+
+|=Vehicle code|=Meaning|=What to do
+|##vehicle-unknown##|Not one of your vehicles.|Check the vehicle id.
+|##vehicle-not-active##|The vehicle is not ACTIVE in the SETRo Hub.|Wait for its registration, or activate it in the SETRo Hub.
+|##positions-already-processed##|Its positions start before ##after##, the vehicle's last processed position: they were already processed (for example, a package sent again).|Send only positions later than ##after##.
+
+Positions are checked for time order at validation, not at reception: out-of-order positions are dropped at validation. The codes ##positions-out-of-order## and ##vehicles-busy##, described in the specification for a reception-time check, are therefore not sent.

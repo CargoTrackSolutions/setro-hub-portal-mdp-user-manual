@@ -1,0 +1,28 @@
+= Prezentare generală =
+
+SETRo Hub este portalul și nivelul de administrare al platformei TollRo a CargoTrack, furnizor de servicii de taxare. Prin Hub API, sistemele unui MDP (Main Data Provider) pot:
+
+* înregistra clienții finali ai MDP-ului și vehiculele lor și urmări ciclul de viață al fiecărui vehicul,
+* urmări declarațiile de taxare și pozițiile din spatele lor,
+* monitoriza starea transmisiei datelor și vedea dacă CargoTrack acceptă datele,
+* trimite cereri către CargoTrack (cotă de vehicule, adresă IP, înrolarea unui vehicul),
+* deschide și urmări tichete de suport, amenzi și reclamații,
+* citi poziția comercială și facturile,
+* administra conturile tehnice, cheile API și utilizatorii MDP-ului.
+
+Fiecare apel se limitează la MDP-ul apelant. Datele altui MDP nu sunt returnate niciodată: o cerere pentru ele răspunde **404**.
+
+{{info title="Acces"}}
+SETRo Hub API și această documentație **nu sunt publice**. Sunt disponibile doar MDP-urilor aprobate (whitelist) de CargoTrack. Nu transmite acest ghid sau adresele API către terți.
+{{/info}}
+
+== Trei moduri de conectare ==
+
+|=Ce|=Folosit pentru|=Identificare
+|**SETRo Hub API (acest ghid)**|Clienți, vehicule, declarații, monitorizare, suport, financiar|Un cont tehnic se autentifică la ##POST /oauth/token## și trimite tokenul de acces ca ##Authorization: Bearer##
+|**SETRo Positions API**|Trimiterea pozițiilor vehiculelor|O cheie API în headerul ##X-API-Key##; descris în **SETRo Positions API – Ghid de integrare**
+|**Portalul SETRo Hub**|Persoanele din MDP|O parolă și o aplicație de autentificare
+
+== Cum citești căile ==
+
+Căile sunt relative la ##/api/1.1##: ##GET /vehicles## înseamnă ##GET /api/1.1/vehicles##. Singura excepție este ##/oauth/token##. Versiunea anterioară a căii, ##/api/1.0##, este încă servită; pentru integrări noi folosește ##/api/1.1##. ##mdp_id## este id-ul MDP-ului; acolo unde apare ##sales_partner_id## (de exemplu în Positions API) este același id. Modificările fiecărei versiuni sunt listate în ##info.x-changelog## din specificație.

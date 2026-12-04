@@ -1,0 +1,55 @@
+{
+  "id": "hub-api",
+  "version": "1.4",
+  "date": "04.12.2026",
+  "layout": "continuous",
+  "header": "title",
+  "pageNumbers": "of",
+  "tocDepth": 1,
+  "output": "dist/api/hub/SETRo_Hub_API_Integration_Guide_v{version}_{LANG}.pdf",
+  "openapi": {
+    "url": "https://test-hub-api.setreportal.ro/openapi.json",
+    "reviewed": "1.1.2",
+    "prefix": "/api/1.1",
+    "checkAgainst": ["hub-api", "positions-api"]
+  },
+  "chapters": ["overview", "conventions", "authentication", "authorization", "journey", "clients-vehicles", "declarations", "operations", "support-finance", "errors", "checklist", "contacts"],
+  "en": {
+    "docName": "SETRo Hub API · Integration Guide · v{version}",
+    "pdfTitle": "SETRo Hub API – Integration Guide v{version}",
+    "eyebrow": "Integration guide for MDP · Main Data Providers",
+    "title": "SETRo Hub API",
+    "subtitle": "Authentication, clients and vehicles, declarations, monitoring, support and finance: how an MDP (Main Data Provider) connects to CargoTrack's TollRo platform.",
+    "meta": {
+      "Version": "{version} · {dateText}",
+      "API version covered": "SETRo Hub API for MDPs {api}",
+      "Audience": "Developers of MDPs (Main Data Providers) integrating with the SETRo Hub",
+      "Test environment": "{host}",
+      "Production environment": "Address given by your CargoTrack contact during onboarding",
+      "Specification": "openapi.json, delivered together with this guide",
+      "Availability": "Not public: for whitelisted MDPs only"
+    },
+    "toc": "Contents",
+    "footerLeft": "CARGO TRACK SOLUTIONS SRL · SETRo Hub API · Integration Guide · v{version}",
+    "dateText": "December 2026"
+  },
+  "ro": {
+    "docName": "SETRo Hub API · Ghid de integrare · v{version}",
+    "pdfTitle": "SETRo Hub API – Ghid de integrare v{version}",
+    "eyebrow": "Ghid de integrare pentru MDP · Main Data Providers",
+    "title": "SETRo Hub API",
+    "subtitle": "Autentificare, clienți și vehicule, declarații, monitorizare, suport și finanțe: cum se conectează un MDP (Main Data Provider) la platforma TollRo a CargoTrack.",
+    "meta": {
+      "Versiune": "{version} · {dateText}",
+      "Versiunea API": "SETRo Hub API for MDPs {api}",
+      "Public": "Dezvoltatorii MDP-urilor (Main Data Providers) care se integrează cu SETRo Hub",
+      "Mediu de test": "{host}",
+      "Mediu de producție": "Adresa primită de la persoana de contact CargoTrack la onboarding",
+      "Specificație": "openapi.json, livrat împreună cu acest ghid",
+      "Disponibilitate": "Nepublic: doar pentru MDP-urile aprobate (whitelist)"
+    },
+    "toc": "Cuprins",
+    "footerLeft": "CARGO TRACK SOLUTIONS SRL · SETRo Hub API · Ghid de integrare · v{version}",
+    "dateText": "Decembrie 2026"
+  }
+}

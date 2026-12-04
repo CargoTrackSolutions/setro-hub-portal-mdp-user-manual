@@ -1,8 +1,8 @@
-"""PDF post-processing for the manual (PyMuPDF).
+"""PDF post-processing for the books (PyMuPDF): manual and API guides.
   analyze <job.json>  -> prints JSON: page count of every PDF and the page of every heading
   assemble <job.json> -> merges cover + contents + chapters, stamps the brand header/footer, bookmarks, metadata
-Header (Brand Guide 04): left the chapter, 8 pt uppercase #60697B; right the color logo, 5 mm high.
-Footer: thin #E3EAF6 line, document name left, page number right, 7.5 pt. No header/footer on the cover.
+Header (Brand Guide 04): left the chapter (part["header"], or part["pageHeaders"][i] per page), 8 pt uppercase #60697B; right the color logo, 5 mm high.
+Footer: thin #E3EAF6 line, document name left, page number right ("n", or "n / total" with pageNumbers "of"), 7.5 pt. No header/footer on the cover.
 """
 import json
 import sys
@@ -58,6 +58,8 @@ def assemble(job):
             continue
         for pno in range(*part["range"]):
             page = final[pno]
+            headers = part.get("pageHeaders")
+            header = headers[pno - part["range"][0]] if headers else part.get("header", "")
             page.wrap_contents()         # Chrome leaves its own transformation open; isolate it before stamping
             W, H = page.rect.width, page.rect.height
             left, right = 20 * MM, W - 20 * MM
@@ -65,7 +67,7 @@ def assemble(job):
             reg = dict(fontname="MRreg", fontfile=job["fonts"]["500"], color=SECONDARY)
             # header: chapter left (8 pt bold, uppercase, letter spacing +20 %), logo right (5 mm high)
             x, y = left, 12 * MM
-            for ch in part["header"].upper():
+            for ch in header.upper():
                 page.insert_text((x, y), ch, fontsize=8, **bold)
                 x += font_bold.text_length(ch, fontsize=8) + 8 * 0.2
             h = 5 * MM
@@ -75,12 +77,12 @@ def assemble(job):
             y_line = H - 11 * MM
             page.draw_line((left, y_line), (right, y_line), color=LINE, width=0.6)
             page.insert_text((left, H - 7.2 * MM), job["docName"], fontsize=7.5, **reg)
-            num = str(pno + 1)
+            num = f"{pno + 1} / {final.page_count}" if job.get("pageNumbers") == "of" else str(pno + 1)
             page.insert_text((right - font_regular.text_length(num, fontsize=7.5), H - 7.2 * MM), num, fontsize=7.5, **reg)
 
     final.set_toc(toc)
     final.set_metadata({"title": job["title"], "author": "CargoTrack", "subject": job["subject"],
-                        "creator": "SETRo Hub manual build", "producer": "PyMuPDF"})
+                        "creator": "SETRo Hub documentation build", "producer": "PyMuPDF"})
     final.save(job["out"], garbage=4, deflate=True)
     print(json.dumps({"out": job["out"], "pages": final.page_count}))
 

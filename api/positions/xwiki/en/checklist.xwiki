@@ -1,0 +1,12 @@
+= Integration checklist =
+
+(% class="checklist" %)
+* API key stored securely and sent in ##X-API-Key##; its renewal planned before the 12 months end
+* Requests sent over HTTPS, only from registered IP addresses
+* Positions sent only for ACTIVE vehicles, in time order per vehicle, with speed
+* Packages within 100 vehicles, 1000 positions per vehicle and 1 MiB (16 MiB decompressed); compact form with gzip for large volumes
+* Timestamps in UTC, or with an explicit offset
+* Refusals handled by ##code##; ##vehicles-refused## handled vehicle by vehicle
+* 429 (##Retry-After##) and 503 handled; only the vehicles of ##not_received## sent again
+* ##X-Correlation-ID## and ##packet_id## logged for every package
+* Validation results followed in the SETRo Hub and mapped to your own messages (rejection rules)

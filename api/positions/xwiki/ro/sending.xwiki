@@ -1,0 +1,61 @@
+= Trimiterea pozițiilor =
+
+== Pachet standard ==
+
+##POST /api/v1_0/positions##. Corpul este un array JSON de 1 până la 100 de vehicule; fiecare vehicul are 1 până la 1000 de poziții.
+
+|=Câmp|=Tip|=Descriere
+|##vehicle_id##|UUID, obligatoriu|Id-ul vehiculului în SETRo Hub.
+|##positions##|array, obligatoriu|1 până la 1000 de poziții ale vehiculului.
+|##latitude##, ##longitude##|număr, obligatoriu|Grade.
+|##timestamp##|ISO 8601, obligatoriu|Ora dispozitivului. O valoare fără offset este citită ca UTC.
+|##speed##|număr|km/h, cel puțin 0. Necesar pentru ca poziția să fie păstrată: o poziție fără viteză este acceptată, apoi eliminată la validare.
+|##altitude##|număr|Metri.
+|##heading##|număr|Grade.
+|##horizontal_accuracy##|număr|Metri.
+|##satellites##|întreg|Sateliți folosiți. Varianta greșit scrisă ##satelites## este depreciată: acceptată până la următoarea versiune API și ignorată când se trimite și ##satellites##.
+
+La primire se verifică doar tipurile. Valorile sunt validate după acceptare (capitolul 6).
+
+{{code language="bash"}}
+curl -X POST https://<host>/api/v1_0/positions \
+  -H "X-API-Key: <your API key>" \
+  -H "Content-Type: application/json" \
+  -d '[{
+    "vehicle_id": "<vehicle id>",
+    "positions": [{
+      "latitude": 44.4268, "longitude": 26.1025, "altitude": 80,
+      "timestamp": "2026-11-10T10:00:00Z",
+      "heading": 90, "speed": 72.5,
+      "horizontal_accuracy": 3.5, "satellites": 9
+    }]
+  }]'
+{{/code}}
+
+== Pachet compact ==
+
+##POST /api/v1_0/positions/compact## primește același pachet într-o formă mai mică: pentru fiecare vehicul, câte o coloană pe valoare, astfel încât fiecare nume se trimite o singură dată în loc de o dată pe poziție. A n-a valoare din fiecare coloană aparține celei de-a n-a poziții. Accesul, verificările, răspunsul, refuzurile și retrimiterea sunt cele ale pachetului standard.
+
+|=Coloană|=Descriere
+|##vehicle_id##|UUID, obligatoriu.
+|##t##|Obligatoriu. Orele dispozitivului în milisecunde epoch (UTC), 1 până la 1000 de valori.
+|##lat##, ##lng##|Obligatorii. Latitudini și longitudini, grade.
+|##spd##|Viteze, km/h, cel puțin 0. O poziție fără viteză este eliminată la validare.
+|##alt##, ##hdg##, ##acc##, ##sat##|Opționale: altitudini (m), direcții (grade), precizii orizontale (m), sateliți folosiți.
+
+Omite o coloană pe care dispozitivul nu o măsoară niciodată sau pune ##null## la pozițiile fără valoare. Fiecare coloană prezentă are exact o valoare pentru fiecare moment din ##t##; altfel răspunsul este **422** ##invalid-request##.
+
+{{code language="json"}}
+[{
+  "vehicle_id": "<vehicle id>",
+  "t":   [1794304800000, 1794304801000, 1794304802000],
+  "lat": [44.4268, 44.4269, 44.4270],
+  "lng": [26.1025, 26.1027, 26.1029],
+  "hdg": [90, null, 90.5],
+  "spd": [72.5, 72.7, 72.9]
+}]
+{{/code}}
+
+== Compresie ==
+
+Trimite corpurile mari cu ##Content-Encoding: gzip## (sau ##zstd##); forma compactă se comprimă bine. O altă codare răspunde **415** ##unsupported-media-type##, un corp care nu este JSON valid sau nu este valid pentru codarea lui **400** ##bad-request##, iar un corp de peste 1 MiB, sau de peste 16 MiB după decomprimare, **413** ##content-too-large##.

@@ -1,0 +1,72 @@
+= Authentication =
+
+== Principles ==
+
+* The API is called by the **technical accounts** of the MDP's systems: machine-to-machine, no person, no password and no second factor.
+* A technical account signs in with **OAuth 2.0 client credentials** and a client assertion signed with its private key (##private_key_jwt##, RFC 7523). The private key never leaves your systems.
+* The access token is valid **15 minutes**. There is no refresh token: sign in again shortly before it expires.
+* The people of the MDP sign in to the SETRo Hub portal with a password and an authenticator app. That sign-in is not part of this API.
+
+== Create a technical account ==
+
+Generate a key pair for your system: Ed25519 (##EdDSA##), P-256 (##ES256##) or RSA of at least 2048 bits (##RS256##). An MDP Admin then creates the account with the **public** key (##POST /technical-accounts##, permission ##api_clients:write##) and hands the system its ##client_id## and the key's ##id## (##kid##).
+
+|=Field|=Description
+|##name##|Unique among the active accounts of the MDP, 1 to 100 characters.
+|##role_id##|One of the MDP roles of ##GET /roles##, whose permissions the author also holds. The account can do what a user with that role can.
+|##allowed_networks##|Up to 20 IPv4 or IPv6 addresses or networks the system connects from; absent or empty: any network.
+|##key##|##name##, ##algorithm## (##RS256##, ##ES256## or ##EdDSA##) and ##public_key## (PEM, ##{{{-----BEGIN PUBLIC KEY-----}}}##).
+
+{{code language="http"}}
+POST /api/1.1/technical-accounts
+{
+  "name": "Fleet system production",
+  "role_id": "<role id from GET /roles>",
+  "allowed_networks": ["203.0.113.0/28"],
+  "key": { "name": "2026", "algorithm": "EdDSA",
+           "public_key": "-----BEGIN PUBLIC KEY-----\n...\n-----END PUBLIC KEY-----\n" }
+}
+{{/code}}
+
+* At most 10 active accounts per MDP and 2 active keys per account.
+* A key is valid 12 months; the Hub inbox warns 30 days before it expires.
+* The actions of an account are recorded in the audit log under its name.
+
+== Sign in ==
+
+(% class="steps" %)
+1. Build a **client assertion**: a JWT signed with the private key. Header: ##alg## (the key's algorithm) and ##kid## (the key's ##id##). Claims: ##iss## and ##sub## = the ##client_id##; ##aud## = the URL of the token endpoint (##{{{https://<host>/oauth/token}}}##); ##iat## = now; ##exp## = at most 5 minutes later; ##jti## = a new unique value (an assertion works once).
+1. Send it form-encoded to ##POST /oauth/token##.
+1. Call the API with the ##access_token## of the answer as ##Authorization: Bearer <access_token>##.
+
+{{code language="bash"}}
+curl -X POST https://<host>/oauth/token \
+  -d grant_type=client_credentials \
+  -d client_assertion_type=urn:ietf:params:oauth:client-assertion-type:jwt-bearer \
+  -d client_assertion=<the signed JWT>
+
+{ "access_token": "eyJ...", "token_type": "bearer", "expires_in": 900 }
+{{/code}}
+
+Several processes may sign in in parallel, each with its own assertions. Shortly before the token expires, sign a new assertion and ask again. The token carries the permissions of the account's role; ##GET /me## lists them. A change of the role or the networks, and a revocation, apply to the very next call, current tokens included.
+
+|=Status|=Meaning
+|**200**|Signed in.
+|**401** ##invalid-client##|The assertion was refused: signature, key, ##aud##, expiry, an already used ##jti##, the network or the state of the account. The answer does not say which.
+|**422**|Invalid form fields: another ##grant_type##, or a value too long.
+|**429**|More than 10 requests per minute per caller IP: wait ##Retry-After## seconds.
+
+== Manage accounts and keys ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/technical-accounts##|##api_clients:read##|Your technical accounts with their keys, newest first
+|##POST /api/1.1/technical-accounts##|##api_clients:write##|Create an account with its first key → 201
+|##GET /api/1.1/technical-accounts/{id}##|##api_clients:read##|One account with its keys
+|##PATCH /api/1.1/technical-accounts/{id}##|##api_clients:write##|Rename, change the role or the allowed networks (reason required)
+|##POST /api/1.1/technical-accounts/{id}/keys##|##api_clients:write##|Add a key: to renew or rotate, add the new key, switch the system to it, then revoke the old one
+|##POST /api/1.1/technical-accounts/{id}/keys/{key_id}/revoke##|##api_clients:write##|Revoke a key at once (reason required)
+|##POST /api/1.1/technical-accounts/{id}/revoke##|##api_clients:write##|Revoke the account and its keys at once (reason required); it cannot be reactivated
+
+== Who is calling ==
+
+##GET /me## returns the signed-in account: its MDP (##mdp_id##), its role and every permission the role grants. It needs no permission.

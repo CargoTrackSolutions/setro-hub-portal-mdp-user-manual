@@ -1,0 +1,22 @@
+= Declarații și trasabilitate =
+
+O //declarație// este o declarație de taxare construită din pozițiile unui vehicul și trimisă la CNAIR. Pozițiile și declarațiile se păstrează **35 de zile**; kilometrii valizi pe zi se păstrează 5 ani.
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/declarations##|##vehicles:read##|Declarațiile a căror primă poziție este în ##[from, to)##, cele mai recente primele: trimise, acceptate, respinse sau abandonate. Filtre: ##vehicle_id##, ##status##. Fereastră de cel mult 7 zile (implicit: ultimele 24 de ore)
+|##GET /api/1.1/declarations/{declaration_id}##|##vehicles:read##|O declarație cu dovezile ei: packeturile, pachetele în care au fost trimise, pașii de procesare și tot ce a răspuns CNAIR
+|##GET /api/1.1/vehicles/{vehicle_id}/declarations##|##vehicles:read##|Declarațiile unui vehicul, cu ultimul rezultat al fiecăreia
+|##GET /api/1.1/vehicles/{vehicle_id}/timeline##|##vehicles:read##|Pașii prin care au trecut pozițiile unui vehicul: primite, validate, respinse, declarate. Filtre: ##declaration_id##, ##correlation_id##
+|##GET /api/1.1/vehicles/{vehicle_id}/packages##|##vehicles:read##|Packeturile unui vehicul cu poziții măsurate într-o zi UTC (implicit azi)
+|##GET /api/1.1/vehicles/{vehicle_id}/route##|##vehicles:read##|Pozițiile validate din ##[from, to)##, cel mult 7 zile, pentru o hartă. Filtru: ##packet_id##
+|##GET /api/1.1/vehicles/{vehicle_id}/tolls##|##vehicles:read##|Kilometrii valizi pe zi calendaristică românească pentru ultimele zile (1 până la 366, implicit 30)
+
+{{info title="Pachet și packet"}}
+Un **pachet** este o cerere ##POST /positions## către Positions API, identificată prin ##X-Correlation-ID##-ul răspunsului ei. Un **packet** este partea unui vehicul dintr-un pachet, identificată prin ##packet_id##-ul pe care răspunsul îl dă pentru fiecare vehicul. ##correlation_id## din ##/timeline## primește un id de pachet, ##packet_id## din ##/route## un id de packet; ##source_correlation_ids## ale unei declarații sunt pachetele pe care le declară.
+{{/info}}
+
+* O declarație aflată încă în construcție nu este listată; 404 dacă nu este salvată sau este mai veche de 35 de zile.
+* Stările declarației: ##sent## (așteaptă verdictul CNAIR), ##accepted## (verdict VALID, cod AckAdu 2), ##rejected## (AckAdu 3 sau 4, sau o trimitere refuzată; ##reason## spune de ce) și ##dropped## (netrimisă niciodată, pentru că transmisia MDP-ului a fost oprită).
+* ##/route##: peste 3000 de poziții, traseul este rărit uniform (prima și ultima se păstrează), iar ##sampled## este true. Fiecare punct are ##state##-ul declarației sale, când este disponibil.
+* ##/tolls## numără declarațiile acceptate de CNAIR pe zi; zilele fără niciuna sunt omise. Distanța este o estimare (segmente drepte între poziții).
+* 503 înseamnă indisponibil temporar: reîncearcă mai târziu.

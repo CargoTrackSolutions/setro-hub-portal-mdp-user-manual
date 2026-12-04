@@ -1,0 +1,21 @@
+= Authorization model =
+
+Each operation requires a **permission**, named in the specification (##x-permissions##) and in the description of its 403 answer. The token request has no ##scope##: the permissions are those of the role of the technical account. The MDP roles are ##MDP_ADMIN##, ##MDP_FINANCE## and ##MDP_USER##; ##GET /roles## lists their ids and permissions. Giving a role to a user or an account takes effect at once.
+
+|=Permission|=Covers
+|##dashboard:read##|What needs attention now (inbox)
+|##flow:read##|Processing counts, validation rules and the health card of the MDP
+|##clients:read##, ##clients:write##|End clients: list, read, add, edit, delete and restore
+|##vehicles:read##|Vehicles, their documents, positions and declarations
+|##vehicles:write##|Vehicles: register, edit, activate, suspend, deregister; vehicle documents
+|##tickets:read##, ##tickets:write##|Support tickets: read; open, reply, mark resolved
+|##fines:read##, ##fines:write##|Fines and claims: read; add evidence, contest
+|##finance:read##|Commercial position and invoices
+|##control:read##|Transmission state of the MDP
+|##access:read##|Ingestion tunnel, allowed IPs, blocked attempts
+|##requests:read##, ##requests:write##|Requests to CargoTrack and onboarding: read; submit
+|##api_clients:read##, ##api_clients:write##|Technical accounts and API keys: read; create, change, revoke
+|##users:read##, ##users:write##|Users and roles: read; invite, change role or status, remove, reset access
+|##audit:read##|Audit log of the MDP's users and technical accounts
+
+Some operations need no permission: ##GET /me##, ##GET /search## (each kind of result needs its own permission) and ##GET /system/status##.

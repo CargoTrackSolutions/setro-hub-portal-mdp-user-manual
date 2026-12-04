@@ -1,7 +1,7 @@
 // DEMO DATA for screens the read-only account has no data for (it cannot create any: nothing may be changed).
 // Used ONLY when the real answer is empty, ONLY in the browser of the screenshot run (nothing reaches the server),
 // and the PDF cover says that the screenshots show demo data. DEMO=0 turns it off.
-// Shapes follow Docs/openapi.json (Fine, Claim, ClaimEvidence). Dates are relative to "now" so deadlines stay realistic.
+// Shapes follow api/hub/openapi.json (Fine, Claim, ClaimEvidence). Dates are relative to "now" so deadlines stay realistic.
 import crypto from 'node:crypto';
 
 const day = 864e5;

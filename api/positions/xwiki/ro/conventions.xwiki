@@ -1,0 +1,15 @@
+= Convenții =
+
+|=Subiect|=Regulă
+|**Medii**|Test (staging): ##{{{https://test-hub-positions-api.setreportal.ro}}}##. Adresa de producție o primești de la persoana de contact CargoTrack la onboarding. În exemple, ##<host>## ține locul adresei mediului. Specificația în format mașină (##openapi.json##) este livrată împreună cu acest ghid; este servită și la ##/openapi.json## pe hostul API (test: ##{{{https://test-hub-positions-api.setreportal.ro/openapi.json}}}##).
+|**Cale cu versiune**|##/api/v1_0/…##. ##GET /health## dă versiunea curentă a căii (##api_version##) și versiunea lansării (##version##)
+|**Format**|JSON. Corpurile mari se comprimă cu gzip sau zstd
+|**ID-uri**|UUID-uri
+|**Dată și oră**|Pachet standard: ISO 8601; o valoare fără offset este citită ca UTC. Pachet compact: milisecunde epoch (UTC)
+|**Limitele pachetului**|Cel mult 100 de vehicule pe pachet și 1000 de poziții pe vehicul; un corp de cel mult 1 MiB, 16 MiB după decomprimare
+|**Erori**|##application/problem+json## cu un ##code## stabil (capitolul 7)
+|**Limite de rată**|Implicit 20 de pachete și 2000 de poziții pe secundă per MDP (un pachet contează cu pozițiile lui); limitele tale proprii, dacă au fost convenite cu CargoTrack, sunt în ##GET /partner## din SETRo Hub API. Per adresă IP: cel mult 3000 de cereri pe minut
+
+== Versiuni ==
+
+Calea poartă versiunea API. Modificările fiecărei lansări sunt listate în ##info.x-changelog## din specificație. O modificare incompatibilă vine cu o nouă versiune de cale, anunțată MDP-urilor împreună cu data de la care cea anterioară nu mai este servită. Până atunci, apelurile către o versiune depășită primesc un header ##X-API-Warning## și un ##Link## către succesoare (##rel="successor-version"##); după acea dată, **426** (##upgrade-required##).

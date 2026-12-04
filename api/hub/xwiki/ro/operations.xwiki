@@ -1,0 +1,81 @@
+= Operare și monitorizare =
+
+== Sănătatea fluxului ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/flow##|##flow:read##|Contoarele pozițiilor tale pe pas de procesare, rezultat și regulă într-o perioadă (##today##, ##24h## sau ##7d##), cu vehiculele afectate și kilometrii valizi acceptați de CNAIR
+|##GET /api/1.1/flow/rejection-rules##|##flow:read##|Regulile de validare: semnificație, efect, cum se corectează, codul CNAIR și configurația în vigoare
+|##GET /api/1.1/partner##|##flow:read##|MDP-ul tău: prefixul OBU, limitele de ingestie, SLA-ul din ultima zi măsurată și prospețimea p95 zilnică a pozițiilor tale
+|##GET /api/1.1/system/status##|–|Starea conexiunii cu sistemul de taxare (STRR) și a modulului de semnare (HSM)
+
+Folosește ##rejection-rules## ca să pui în corespondență fiecare respingere cu ce trebuie să corectezi la tine. În ##/flow##, ##available## este false când contoarele nu pot fi citite.
+
+== Accesul la ingestie ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/access/tunnels##|##access:read##|Tunelul tău de ingestie către Positions API: transportul și starea, IP-urile permise și schimbările de IP care așteaptă aprobare
+|##GET /api/1.1/access/blocked-attempts##|##access:read##|Cererile tale refuzate către Positions API, grupate pe IP, motiv și oră, cele mai noi primele. Fereastră: ##from## (implicit acum 7 zile), ##to##
+
+== Chei API pentru Positions API ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/api-keys##|##api_clients:read##|Cheile tale API: nume, primele caractere, scope-uri, valabilitate, stare, ultima folosire. Cheile în sine nu sunt listate niciodată
+|##POST /api/1.1/api-keys##|##api_clients:write##|Creează o cheie → 202
+|##POST /api/1.1/api-keys/{mdp_api_key_id}/revoke##|##api_clients:write##|Revocă o cheie (motiv obligatoriu); nu poate fi reactivată
+
+* Răspunsul la creare este **singura dată când cheia este afișată**: păstreaz-o în siguranță. O cheie pierdută nu mai poate fi afișată: creează una nouă, trece pe ea, apoi revocă-o pe cea veche.
+* Cheia se pune în headerul ##X-API-Key## al Positions API. Este valabilă 12 luni (inboxul te avertizează înainte să expire) și are scope-ul ##positions:write##, cerut de Positions API.
+* Cel mult 5 chei active, cu nume distincte. Cu un Idempotency-Key, o reîncercare afișează din nou aceeași cheie, aceluiași apelant, în 24 de ore.
+* ##idle## marchează o cheie activă nefolosită de 30 de zile; ##last_used_at## este momentul în care Positions API a acceptat-o ultima dată.
+
+== Inbox ==
+
+##GET /dashboard/inbox## (permisiunea ##dashboard:read##) returnează ce necesită atenția ta acum, cele mai urgente primele. Fiecare tip de element apare doar cu permisiunea lui de citire: o transmisie oprită, vehicule duplicate și suspendate și înregistrări nerezolvate, tichete care așteaptă răspunsul tău, avertizări comerciale, cererile tale, amenzi noi și termene ale reclamațiilor, chei API și chei de cont tehnic care expiră și încercări de ingestie refuzate în ultimele 24 de ore.
+
+== Utilizatori și roluri ==
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##GET /api/1.1/users##|##users:read##|Utilizatorii tăi, sortați după nume. Filtre: ##q##, ##include_removed## (utilizatorii eliminați listați la final)
+|##POST /api/1.1/users/invitations##|##users:write##|Invită o persoană prin e-mail (care este și numele de utilizator) cu un rol MDP → 201 INVITED; persoana primește un link pentru a-și alege parola în portalul SETRo Hub
+|##PATCH /api/1.1/users/{user_id}##|##users:write##|Schimbă rolul sau starea (ACTIVE sau BLOCKED); motiv obligatoriu. Blocarea deconectează imediat utilizatorul
+|##DELETE /api/1.1/users/{user_id}##|##users:write##|Elimină un utilizator (motiv în corpul JSON, obligatoriu); accesul încetează imediat
+|##POST /api/1.1/users/{user_id}/reset-access##|##users:write##|Deconectează utilizatorul, elimină aplicația de autentificare și trimite pe e-mail un link de resetare a parolei (valabil 60 de minute)
+|##POST /api/1.1/users/{user_id}/resend-invite##|##users:write##|Trimite pe e-mail un nou link de invitație (valabil 72 de ore)
+|##GET /api/1.1/roles##|##users:read##|Rolurile MDP: id, permisiuni
+
+* Invitațiile și schimbările de rol au efect imediat.
+* MDP-ul tău trebuie să păstreze cel puțin un MDP Admin activ. Nu îți poți modifica sau elimina propriul cont.
+* Coduri: ##self-change## (propriul cont), ##role-scope-mismatch## (nu este un rol MDP), ##last-mdp-admin##; 403 dacă rolul are permisiuni pe care autorul nu le are. Un link nou poate fi trimis cel mult o dată la 5 minute (429).
+
+== Cereri către CargoTrack ==
+
+Unele schimbări sunt decise de CargoTrack. Trimiți o cerere și îi urmărești starea.
+
+|=Metodă și cale|=Permisiune|=Descriere
+|##POST /api/1.1/mdps/{mdp_id}/requests##|##requests:write##|Înregistrează o cerere ca PENDING → 202 cu id-ul ei; ##mdp_id## este propriul tău MDP
+|##GET /api/1.1/mdps/requests##|##requests:read##|Cererile tale, cele mai noi primele
+
+|=Tip|=Câmp|=Regulă
+|**QUOTA_EXTENSION**|##quota##|Noul număr de vehicule, peste cel curent. Doar în producție limitată, o singură cerere odată.
+|**IP_CHANGE**|##ip##|O adresă IPv4 sau o rețea de cel mult /24 de permis. O singură cerere odată per adresă.
+|**VEHICLE_ENROLMENT**|##vehicle##|Numărul de înmatriculare sau VIN-ul vehiculului.
+
+* ##reason## este obligatoriu (1 până la 1000 de caractere).
+* Stare: ##PENDING## (în așteptare), ##FOR_APPROVAL## (în aprobare la CargoTrack), ##APPROVED##, ##REJECTED##.
+* 409 dacă o extindere de cotă este cerută în afara producției limitate sau cât timp una așteaptă, ori dacă o cerere pentru aceeași adresă IP așteaptă deja.
+
+== Starea transmisiei ==
+
+##GET /control## (permisiunea ##control:read##) îți spune dacă CargoTrack acceptă datele MDP-ului tău.
+
+|=Câmp|=Descriere
+|##status##|RUNNING sau o oprire: HOLD, QUARANTINE, DROP.
+|##stopped##|True pentru orice oprire.
+|##master_stopped##|True când întreaga transmisie este oprită.
+|##transmission##|Ce se întâmplă acum cu datele tale: RUNNING; VALIDATE_ONLY (validate și salvate, nedeclarate la CNAIR: o etapă înainte de producția limitată); SUSPENDED (refuzate); sau o oprire: HOLD, DROP, QUARANTINE.
+
+O oprire îți refuză datele la ingestie și abandonează declarațiile aflate încă în coadă. Doar CargoTrack ridică o oprire. O schimbare are efect la ingestie în câteva secunde.
+
+== Jurnalul de audit ==
+
+##GET /audit## (permisiunea ##audit:read##) returnează modificările făcute de utilizatorii și conturile tale tehnice, cele mai noi primele; valorile secrete nu sunt returnate niciodată. Fiecare intrare își are locul într-un lanț de hash-uri care face vizibilă orice alterare (##seq##, ##prev_hash##, ##hash##). Filtre: ##user_id##, ##entity_table##, ##operation##, ##from##, ##to##.

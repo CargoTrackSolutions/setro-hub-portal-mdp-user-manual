@@ -1,0 +1,21 @@
+= Errors =
+
+Errors are ##application/problem+json## (RFC 9457): ##type##, ##title##, ##status##, ##detail## and a stable ##code##. Test the ##code##: ##detail## is a text for people and may change. A 422 lists the invalid fields in ##errors## (##loc##, ##msg##, ##type##).
+
+|=Status|=Code|=Meaning
+|**400**|##bad-request##|Malformed request body.
+|**401**|##unauthorized##|Missing, invalid or expired access token.
+|**401**|##invalid-client##|The client assertion was refused (token endpoint).
+|**403**|##forbidden##|The role lacks the permission, or holds permissions the author does not hold.
+|**404**|##not-found##|No such resource, or one of another MDP.
+|**409**|##conflict##|State conflict: duplicate VIN or OBU number, a wrong state, a closed ticket. Specific codes: ##idempotency-key-reused##, ##self-change##, ##role-scope-mismatch##, ##last-mdp-admin##.
+|**410**|##stored-file-missing##|The content of a file is no longer available.
+|**413**|##content-too-large##|A file is larger than 10 MiB.
+|**415**|##unsupported-media-type##|The file type (detected from the content) is not accepted.
+|**422**|##unprocessable-content##|Invalid fields: see ##errors##.
+|**426**|##upgrade-required##|The API version is no longer supported.
+|**429**|##too-many-requests##|Rate limit: wait ##Retry-After## seconds.
+|**500**|##internal-server-error##|Retry later; open a ticket if it persists.
+|**503**|##service-unavailable##|Retry later.
+
+Retry 429 and 503 with a growing delay. For creating operations, always send an ##Idempotency-Key##.

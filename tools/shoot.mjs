@@ -1,4 +1,4 @@
-// Runs the scenarios in scenarios/*.mjs in every language and writes
+// Runs the scenarios in manual/scenarios/*.mjs in every language and writes
 //   screenshots/<chapter>/<chapter>-<name>.<en|ro>.png
 // Usage: npm run shoot                 (all scenarios)
 //        npm run shoot -- vehicles      (only scenarios whose file name contains "vehicles")
@@ -7,13 +7,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
-import { HUB_URL, ROOT, SHOTS_DIR, LANGS, loadI18n, translator, launchOptions,
+import { HUB_URL, ROOT, MANUAL_DIR, SHOTS_DIR, LANGS, loadI18n, translator, launchOptions,
   openSession, saveSession, setLang, spaGo, newPublicContext, blocked } from './config.mjs';
 
 const filter = process.argv[2] ?? '';
-const files = fs.readdirSync(path.join(ROOT, 'scenarios')).filter(f => f.endsWith('.mjs') && f.includes(filter)).sort();
+const files = fs.readdirSync(path.join(MANUAL_DIR, 'scenarios')).filter(f => f.endsWith('.mjs') && f.includes(filter)).sort();
 const scenarios = [];
-for (const f of files) scenarios.push({ file: f, ...(await import(new URL(`../scenarios/${f}`, import.meta.url))).default });
+for (const f of files) scenarios.push({ file: f, ...(await import(new URL(`../manual/scenarios/${f}`, import.meta.url))).default });
 
 // CSS applied before every screenshot: no blinking caret, no animations
 const STABLE_CSS = `*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}`;

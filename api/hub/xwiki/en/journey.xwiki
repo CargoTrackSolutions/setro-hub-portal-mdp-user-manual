@@ -1,0 +1,11 @@
+= Typical integration journey =
+
+(% class="steps" %)
+1. **Onboard:** CargoTrack whitelists and creates your MDP and gives you the addresses of the environments; follow the progress with ##GET /onboarding##.
+1. **Create a technical account** (section 3.2) and **sign in**; check the access with ##GET /me##.
+1. **Create an API key** (##POST /api-keys##) for the Positions API. Store it at once: it is shown only once.
+1. **Register your clients** (##POST /clients##): every vehicle belongs to a client.
+1. **Register vehicles** (##POST /vehicles##) and upload their documents. Read your OBU prefix in ##GET /partner##.
+1. **Send positions** to the Positions API with the API key (see the SETRo Positions API Integration Guide).
+1. **Follow the results:** timeline, declarations, rejections and health (##/vehicles/{id}/timeline##, ##/declarations##, ##/flow##, ##/partner##).
+1. **Operate:** tickets, fines and claims, requests to CargoTrack, invoices.

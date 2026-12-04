@@ -1,0 +1,21 @@
+= Modelul de autorizare =
+
+Fiecare operație necesită o **permisiune**, numită în specificație (##x-permissions##) și în descrierea răspunsului ei 403. Cererea de token nu are ##scope##: permisiunile sunt cele ale rolului contului tehnic. Rolurile MDP sunt ##MDP_ADMIN##, ##MDP_FINANCE## și ##MDP_USER##; ##GET /roles## listează id-urile și permisiunile lor. Atribuirea unui rol unui utilizator sau unui cont are efect imediat.
+
+|=Permisiune|=Acoperă
+|##dashboard:read##|Ce necesită atenție acum (inbox)
+|##flow:read##|Contoarele de procesare, regulile de validare și fișa de sănătate a MDP-ului
+|##clients:read##, ##clients:write##|Clienți finali: listare, citire, adăugare, editare, ștergere și restaurare
+|##vehicles:read##|Vehicule, documentele, pozițiile și declarațiile lor
+|##vehicles:write##|Vehicule: înregistrare, editare, activare, suspendare, radiere; documentele vehiculelor
+|##tickets:read##, ##tickets:write##|Tichete de suport: citire; deschidere, răspuns, marcare ca rezolvat
+|##fines:read##, ##fines:write##|Amenzi și reclamații: citire; adăugare de dovezi, contestare
+|##finance:read##|Poziția comercială și facturile
+|##control:read##|Starea transmisiei MDP-ului
+|##access:read##|Tunelul de ingestie, IP-urile permise, încercările blocate
+|##requests:read##, ##requests:write##|Cereri către CargoTrack și onboarding: citire; trimitere
+|##api_clients:read##, ##api_clients:write##|Conturi tehnice și chei API: citire; creare, modificare, revocare
+|##users:read##, ##users:write##|Utilizatori și roluri: citire; invitare, schimbarea rolului sau a stării, eliminare, resetarea accesului
+|##audit:read##|Jurnalul de audit al utilizatorilor și conturilor tehnice ale MDP-ului
+
+Unele operații nu necesită nicio permisiune: ##GET /me##, ##GET /search## (fiecare tip de rezultat necesită propria permisiune) și ##GET /system/status##.

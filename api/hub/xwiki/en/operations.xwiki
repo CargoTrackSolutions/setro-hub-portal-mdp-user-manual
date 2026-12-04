@@ -1,0 +1,81 @@
+= Operations and monitoring =
+
+== Pipeline health ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/flow##|##flow:read##|Counts of your positions by processing step, outcome and rule over a period (##today##, ##24h## or ##7d##), with the affected vehicles and the valid kilometres accepted by CNAIR
+|##GET /api/1.1/flow/rejection-rules##|##flow:read##|The validation rules: meaning, effect, how to fix, CNAIR code and the configuration in effect
+|##GET /api/1.1/partner##|##flow:read##|Your MDP: OBU prefix, ingestion limits, SLA on the latest measured day and the daily p95 freshness of your positions
+|##GET /api/1.1/system/status##|–|The state of the connection to the toll system (STRR) and of the signing module (HSM)
+
+Use ##rejection-rules## to map every rejection to what you must fix on your side. In ##/flow##, ##available## is false when the counters cannot be read.
+
+== Ingestion access ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/access/tunnels##|##access:read##|Your ingestion tunnel to the Positions API: transport and state, allowed IPs and IP changes waiting for approval
+|##GET /api/1.1/access/blocked-attempts##|##access:read##|Your refused Positions API requests grouped by IP, reason and hour, newest first. Window: ##from## (default 7 days ago), ##to##
+
+== API keys for the Positions API ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/api-keys##|##api_clients:read##|Your API keys: name, first characters, scopes, validity, state, last use. The keys themselves are never listed
+|##POST /api/1.1/api-keys##|##api_clients:write##|Create a key → 202
+|##POST /api/1.1/api-keys/{mdp_api_key_id}/revoke##|##api_clients:write##|Revoke a key (reason required); it cannot be reactivated
+
+* The answer to the creation is **the only time the key is shown**: store it safely. A lost key cannot be shown again: create a new one, switch to it, then revoke the old one.
+* The key goes in the ##X-API-Key## header of the Positions API. It is valid 12 months (the inbox warns before it expires) and holds the scope ##positions:write##, which the Positions API requires.
+* At most 5 active keys, with distinct names. With an Idempotency-Key, a retry shows the same key again, to the same caller, within 24 hours.
+* ##idle## marks an active key unused for 30 days; ##last_used_at## is when the Positions API last accepted it.
+
+== Inbox ==
+
+##GET /dashboard/inbox## (permission ##dashboard:read##) returns what needs your attention now, most urgent first. Each kind of item appears only with its read permission: a stopped transmission, duplicate and suspended vehicles and unsolved registrations, tickets waiting for your reply, commercial warnings, your requests, new fines and claim deadlines, expiring API keys and technical account keys and refused ingestion attempts of the last 24 hours.
+
+== Users and roles ==
+
+|=Method and path|=Permission|=Description
+|##GET /api/1.1/users##|##users:read##|Your users, sorted by name. Filters: ##q##, ##include_removed## (removed users listed last)
+|##POST /api/1.1/users/invitations##|##users:write##|Invite a person by e-mail (also the username) with an MDP role → 201 INVITED; the person receives a link to choose a password in the SETRo Hub portal
+|##PATCH /api/1.1/users/{user_id}##|##users:write##|Change the role or the status (ACTIVE or BLOCKED); reason required. Blocking signs the user out at once
+|##DELETE /api/1.1/users/{user_id}##|##users:write##|Remove a user (reason in the JSON body, required); the access stops at once
+|##POST /api/1.1/users/{user_id}/reset-access##|##users:write##|Sign the user out, remove the authenticator app and e-mail a password reset link (valid 60 minutes)
+|##POST /api/1.1/users/{user_id}/resend-invite##|##users:write##|E-mail a new invitation link (valid 72 hours)
+|##GET /api/1.1/roles##|##users:read##|The MDP roles: id, permissions
+
+* Invitations and role changes take effect at once.
+* Your MDP must keep at least one active MDP Admin. You cannot change or remove your own account.
+* Codes: ##self-change## (own account), ##role-scope-mismatch## (not an MDP role), ##last-mdp-admin##; 403 if the role holds permissions the author does not hold. A new link can be sent at most every 5 minutes (429).
+
+== Requests to CargoTrack ==
+
+Some changes are decided by CargoTrack. You send a request and follow its status.
+
+|=Method and path|=Permission|=Description
+|##POST /api/1.1/mdps/{mdp_id}/requests##|##requests:write##|Record a request as PENDING → 202 with its id; ##mdp_id## is your own MDP
+|##GET /api/1.1/mdps/requests##|##requests:read##|Your requests, newest first
+
+|=Type|=Field|=Rule
+|**QUOTA_EXTENSION**|##quota##|The new number of vehicles, above the current one. Only in limited production, one request at a time.
+|**IP_CHANGE**|##ip##|An IPv4 address or a network of /24 at most to allow. One request at a time per address.
+|**VEHICLE_ENROLMENT**|##vehicle##|The plate or the VIN of the vehicle.
+
+* ##reason## is required (1 to 1000 characters).
+* Status: ##PENDING## (waiting), ##FOR_APPROVAL## (under approval at CargoTrack), ##APPROVED##, ##REJECTED##.
+* 409 if a quota extension is requested outside limited production or while one is waiting, or if a request for the same IP address is already waiting.
+
+== Transmission state ==
+
+##GET /control## (permission ##control:read##) tells whether CargoTrack accepts the data of your MDP.
+
+|=Field|=Description
+|##status##|RUNNING, or a stop: HOLD, QUARANTINE, DROP.
+|##stopped##|True for any stop.
+|##master_stopped##|True when the whole transmission is stopped.
+|##transmission##|What happens to your data now: RUNNING; VALIDATE_ONLY (validated and stored, not declared to CNAIR: a stage before limited production); SUSPENDED (refused); or a stop: HOLD, DROP, QUARANTINE.
+
+A stop refuses your data at ingestion and drops the declarations still queued. Only CargoTrack lifts a stop. A change takes effect at ingestion within seconds.
+
+== Audit log ==
+
+##GET /audit## (permission ##audit:read##) returns the changes made by your users and technical accounts, newest first; secret values are never returned. Each entry has its place in a tamper-evident hash chain (##seq##, ##prev_hash##, ##hash##). Filters: ##user_id##, ##entity_table##, ##operation##, ##from##, ##to##.

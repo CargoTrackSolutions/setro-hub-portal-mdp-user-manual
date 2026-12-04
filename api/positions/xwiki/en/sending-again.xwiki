@@ -1,0 +1,10 @@
+= Sending again =
+
+A package may be sent again as it is: positions are never declared twice. What to send again depends on the answer:
+
+|=Answer|=What to do
+|**503** ##package-not-received##|Send again only the vehicles of ##not_received##; those of ##received## are in.
+|**503** ##service-unavailable##, **429**|Nothing was received: send the package again later (after ##Retry-After## for a 429).
+|**No answer** (timeout)|Send the package again. A vehicle whose positions were processed meanwhile is refused with ##vehicles-refused## / ##positions-already-processed##: its positions are in; send the package again without it. A packet received twice before processing is kept once.
+
+Send the positions of every vehicle in time order, and use a growing delay between attempts.

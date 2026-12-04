@@ -1,0 +1,13 @@
+= Access and authentication =
+
+Every upload is sent over **HTTPS** and needs two things at once:
+
+(% class="steps" %)
+1. **An API key** of your MDP in the ##X-API-Key## header. You create it in the SETRo Hub (##POST /api-keys##); it holds the scope ##positions:write##, is valid 12 months and is shown only once, at its creation. A missing, unknown, revoked or expired key, or one without the scope, answers **401** ##invalid-api-key##.
+1. **A registered IP address.** Requests must come from one of your MDP's registered addresses; any other answers **403** ##ip-not-allowed##. You request a new address in the SETRo Hub (##POST /mdps/{mdp_id}/requests##, type ##IP_CHANGE##).
+
+In the SETRo Hub, ##GET /access/tunnels## shows your allowed IP addresses, and ##GET /access/blocked-attempts## your refused requests.
+
+== Which vehicles can receive positions ==
+
+Only vehicles of your own MDP that are **ACTIVE** in the SETRo Hub. A package with a vehicle that is unknown, not yours or not active is refused (chapter 7).

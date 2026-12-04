@@ -1,0 +1,36 @@
+= Conventions =
+
+|=Topic|=Rule
+|**Environments**|Test (staging): ##{{{https://test-hub-api.setreportal.ro}}}##. The production address is given to you by your CargoTrack contact during onboarding. In the examples, ##<host>## stands for the address of the environment. The machine-readable specification (##openapi.json##) is delivered together with this guide; it is also served at ##/openapi.json## on the API host (test: ##{{{https://test-hub-api.setreportal.ro/openapi.json}}}##).
+|**Versioned path**|##/api/1.1/…##; the token endpoint is ##/oauth/token##
+|**Format**|JSON; the token request is form-encoded; uploads are ##multipart/form-data##
+|**IDs**|UUIDs
+|**Date and time**|ISO 8601 with an offset (##Z## is UTC). A window is ##[from, to)##: the start is included, the end is not
+|**Paging**|##limit## (1 to 500, default 50) and ##offset## (default 0); the answer is ##{items, total}##
+|**Errors**|##application/problem+json## with a stable ##code## (chapter 10)
+|**Rate limits**|See section 2.4
+
+== Time zones ==
+
+Every day or time parameter and date field names its time zone in the specification (##x-time-zone##). The zones differ, so check them:
+
+|=Parameter|=Time zone
+|##from##, ##to##|The value's own offset (##Z##: UTC)
+|##day## of ##GET /vehicles/{id}/packages##|UTC day
+|##days## of ##GET /vehicles/{id}/tolls## and ##GET /partner##|Romanian calendar days (Europe/Bucharest)
+|##period## of ##GET /flow##|##today##: the Romanian day so far, by UTC hour; ##24h##: UTC hours; ##7d##: UTC days
+
+== Asynchronous operations ==
+
+Registering, editing, suspending and deregistering a vehicle answer **202 Accepted**: the request is saved and processed in the background. The ##Location## header of the answer is the path of the vehicle (##GET /vehicles/{vehicle_id}##). Read it every few seconds, within the rate limit, until the status is final. There is no guaranteed time: while TollRo is unavailable, the request waits and is retried.
+
+== Idempotency ==
+
+Send an ##Idempotency-Key## header (a UUID you choose) with every operation that creates something, and send the same key again when you retry after a timeout or a 5xx answer: the resource is created once, and the retry answers with it. Use a new key for every new resource. The operations: ##POST /vehicles##, ##/clients##, ##/tickets##, ##/tickets/{id}/messages##, ##/vehicles/{id}/documents##, ##/claims/{id}/evidence##, ##/claims/{id}/contest##, ##/mdps/{mdp_id}/requests##, ##/api-keys##, ##/technical-accounts## and ##/technical-accounts/{id}/keys##. A key already used for a resource of another request answers 409 ##idempotency-key-reused##.
+
+== Rate limits ==
+
+* ##POST /oauth/token##: at most 10 requests per minute per caller IP.
+* Every other operation: at most 100 requests per minute per caller IP and operation.
+* Over the limit the answer is 429 with a ##Retry-After## header (seconds to wait).
+* The ingestion limits of your MDP in the Positions API are in ##GET /partner## (##rate_limits##; by default 2000 positions and 20 packages per second).

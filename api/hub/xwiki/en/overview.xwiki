@@ -1,0 +1,28 @@
+= Overview =
+
+The SETRo Hub is the portal and management layer of CargoTrack's TollRo service provider platform. Through the Hub API, the systems of an MDP (Main Data Provider) can:
+
+* register the MDP's end clients and their vehicles, and follow the life cycle of every vehicle,
+* follow the toll declarations and the positions behind them,
+* monitor the health of the data transmission and see whether CargoTrack accepts the data,
+* send requests to CargoTrack (vehicle quota, IP address, vehicle enrolment),
+* open and follow support tickets, fines and claims,
+* read the commercial position and the invoices,
+* manage the technical accounts, API keys and users of the MDP.
+
+Every call is scoped to the calling MDP. Data of another MDP is never returned: requests for it answer **404**.
+
+{{info title="Access"}}
+The SETRo Hub API and this documentation are **not public**. They are available only to MDPs whitelisted by CargoTrack. Do not share this guide or the API addresses with third parties.
+{{/info}}
+
+== Three ways to connect ==
+
+|=What|=Used for|=Identification
+|**SETRo Hub API (this guide)**|Clients, vehicles, declarations, monitoring, support, finance|A technical account signs in at ##POST /oauth/token## and sends the access token as ##Authorization: Bearer##
+|**SETRo Positions API**|Sending the positions of the vehicles|An API key in the ##X-API-Key## header; described in the **SETRo Positions API Integration Guide**
+|**SETRo Hub portal**|The people of the MDP|A password and an authenticator app
+
+== How to read the paths ==
+
+Paths are relative to ##/api/1.1##: ##GET /vehicles## is ##GET /api/1.1/vehicles##. The only exception is ##/oauth/token##. The earlier path version ##/api/1.0## is still served; use ##/api/1.1## for new integrations. ##mdp_id## is the id of the MDP; where ##sales_partner_id## appears (for example in the Positions API) it is the same id. The changes of every version are listed in ##info.x-changelog## of the specification.

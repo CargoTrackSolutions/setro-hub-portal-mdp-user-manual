@@ -1,0 +1,21 @@
+= Erori =
+
+Erorile sunt ##application/problem+json## (RFC 9457): ##type##, ##title##, ##status##, ##detail## și un ##code## stabil. Testează ##code##: ##detail## este un text pentru oameni și se poate schimba. Un 422 listează câmpurile invalide în ##errors## (##loc##, ##msg##, ##type##).
+
+|=Stare|=Cod|=Semnificație
+|**400**|##bad-request##|Corp al cererii malformat.
+|**401**|##unauthorized##|Token de acces lipsă, invalid sau expirat.
+|**401**|##invalid-client##|Client assertion-ul a fost refuzat (endpointul de token).
+|**403**|##forbidden##|Rolul nu are permisiunea sau are permisiuni pe care autorul nu le are.
+|**404**|##not-found##|Resursa nu există sau aparține altui MDP.
+|**409**|##conflict##|Conflict de stare: VIN sau număr OBU duplicat, o stare greșită, un tichet închis. Coduri specifice: ##idempotency-key-reused##, ##self-change##, ##role-scope-mismatch##, ##last-mdp-admin##.
+|**410**|##stored-file-missing##|Conținutul unui fișier nu mai este disponibil.
+|**413**|##content-too-large##|Un fișier mai mare de 10 MiB.
+|**415**|##unsupported-media-type##|Tipul fișierului (detectat din conținut) nu este acceptat.
+|**422**|##unprocessable-content##|Câmpuri invalide: vezi ##errors##.
+|**426**|##upgrade-required##|Versiunea API nu mai este suportată.
+|**429**|##too-many-requests##|Limită de rată: așteaptă ##Retry-After## secunde.
+|**500**|##internal-server-error##|Reîncearcă mai târziu; deschide un tichet dacă persistă.
+|**503**|##service-unavailable##|Reîncearcă mai târziu.
+
+Reîncearcă 429 și 503 cu o întârziere crescătoare. Pentru operațiile care creează ceva, trimite întotdeauna un ##Idempotency-Key##.
